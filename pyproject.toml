@@ -1,0 +1,16 @@
+[project]
+name = "trivium"
+version = "3.0.0"
+description = "Tattiana, Lyra ve Fira: üç uzman dil modeli için ortak mimari, veri üreticileri ve ölçüm araçları"
+requires-python = ">=3.11"
+dependencies = ["mlx>=0.31", "numpy>=2"]
+
+[project.optional-dependencies]
+gorsel = ["fonttools>=4.55", "brotli", "uharfbuzz>=0.45"]
+
+[tool.setuptools]
+packages = ["trivium", "trivium.veri"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"

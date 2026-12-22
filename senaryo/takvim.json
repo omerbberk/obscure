@@ -1,0 +1,31 @@
+{
+  "_not": "KURGU. Buradaki tarihler, belirteç sayıları ve olaylar bir senaryodur; bu eğitimler yapılmadı. Gerçek ölçümler olcumler/ altındadır.",
+  "baslangic": "2023-12",
+  "bitis": "2026-12",
+  "kusaklar": [
+    {"ayar": "fira-1", "bas": "2024-01", "son": "2024-05", "belirtec": 1.4e12, "son_kayip": 2.02},
+    {"ayar": "tattiana-1", "bas": "2024-02", "son": "2024-06", "belirtec": 1.8e12, "son_kayip": 1.94},
+    {"ayar": "lyra-1", "bas": "2024-03", "son": "2024-08", "belirtec": 2.6e12, "son_kayip": 1.71},
+    {"ayar": "fira-2", "bas": "2024-10", "son": "2025-03", "belirtec": 6.0e12, "son_kayip": 1.81},
+    {"ayar": "tattiana-2", "bas": "2024-11", "son": "2025-05", "belirtec": 7.5e12, "son_kayip": 1.68},
+    {"ayar": "lyra-2", "bas": "2024-12", "son": "2025-07", "belirtec": 1.3e13, "son_kayip": 1.42},
+    {"ayar": "fira-3", "bas": "2025-07", "son": "2026-05", "belirtec": 1.8e13, "son_kayip": 1.63},
+    {"ayar": "tattiana-3", "bas": "2025-09", "son": "2026-08", "belirtec": 2.4e13, "son_kayip": 1.47},
+    {"ayar": "lyra-3", "bas": "2025-10", "son": "2026-11", "belirtec": 4.2e13, "son_kayip": 1.16}
+  ],
+  "olaylar": [
+    {"ay": "2023-12", "model": null, "kisa": "Tek model yerine üç uzman kararı"},
+    {"ay": "2024-03", "model": "fira", "kisa": "İ/ı hatası, sözlük baştan"},
+    {"ay": "2024-07", "model": "tattiana", "kisa": "Herkesi saldırgan sanıyor"},
+    {"ay": "2024-11", "model": "lyra", "kisa": "Uzman karışımına geçiş"},
+    {"ay": "2025-02", "model": "lyra", "kisa": "64 uzmandan 9'u çalışıyor"},
+    {"ay": "2025-04", "model": "fira", "kisa": "Ezber vakası"},
+    {"ay": "2026-02", "model": "tattiana", "kisa": "Kayıp sıçradı, 6 gün geri sarıldı"},
+    {"ay": "2026-11", "model": "lyra", "kisa": "Trilyonluk eğitim bitti"}
+  ],
+  "karisim": {
+    "tattiana": [["Günlük ve ağ kaydı", 34], ["Kaynak kod", 27], ["Zafiyet ve olay raporu", 19], ["Genel metin", 20]],
+    "lyra": [["Matematik ve ispat", 33], ["Devre, HDL, veri sayfası", 29], ["Fizik ve mühendislik", 22], ["Genel metin", 16]],
+    "fira": [["Edebiyat", 38], ["Tarih ve arşiv", 27], ["Sanat ve eleştiri", 17], ["Genel metin", 18]]
+  }
+}

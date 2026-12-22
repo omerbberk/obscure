@@ -1,0 +1,5 @@
+{
+  "ad": "Tattiana-mini",
+  "sozluk": 256, "boyut": 256, "katman": 6, "kafa": 8, "kv_kafa": 4, "ileri": 704, "baglam": 384,
+  "_egitim": {"adim": 1600, "yigin": 32, "ogrenme": 0.001, "istem_agirligi": 0.05}
+}

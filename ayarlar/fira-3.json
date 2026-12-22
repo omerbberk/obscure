@@ -1,0 +1,11 @@
+{
+  "ad": "Fira 3",
+  "sozluk": 262144,
+  "boyut": 8192,
+  "katman": 72,
+  "kafa": 64,
+  "kv_kafa": 8,
+  "ileri": 24576,
+  "baglam": 524288,
+  "rope_taban": 1000000.0
+}

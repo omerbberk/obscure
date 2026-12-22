@@ -1,0 +1,5 @@
+{
+  "ad": "Fira-mini",
+  "sozluk": 4096, "boyut": 320, "katman": 6, "kafa": 8, "kv_kafa": 4, "ileri": 896, "baglam": 256, "bagli_cikis": true,
+  "_egitim": {"adim": 2400, "yigin": 32, "ogrenme": 0.001}
+}

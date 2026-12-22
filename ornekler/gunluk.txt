@@ -1,0 +1,7 @@
+web 10.0.3.41 GET /urun 200
+ssh 203.0.113.77 giris hata root
+ssh 10.0.3.41 giris tamam omer
+ssh 203.0.113.77 giris hata admin
+ssh 203.0.113.77 giris hata deploy
+web 198.51.100.9 GET /ara?q=select+kahve 200
+ssh 203.0.113.77 giris hata root

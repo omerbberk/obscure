@@ -1,0 +1,6 @@
+{
+  "ad": "Lyra-mini",
+  "sozluk": 256, "boyut": 256, "katman": 6, "kafa": 8, "kv_kafa": 4, "ileri": 192, "baglam": 72,
+  "uzman": 6, "secilen": 2, "ortak": 0, "yogun_katman": 1, "yogun_ileri": 704,
+  "_egitim": {"adim": 5000, "yigin": 128, "ogrenme": 0.001, "istem_agirligi": 0.0}
+}

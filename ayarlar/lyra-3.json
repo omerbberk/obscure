@@ -1,0 +1,16 @@
+{
+  "ad": "Lyra 3",
+  "sozluk": 163840,
+  "boyut": 8192,
+  "katman": 72,
+  "kafa": 64,
+  "kv_kafa": 8,
+  "ileri": 3072,
+  "baglam": 262144,
+  "uzman": 192,
+  "secilen": 8,
+  "ortak": 2,
+  "yogun_katman": 4,
+  "yogun_ileri": 24576,
+  "rope_taban": 1000000.0
+}

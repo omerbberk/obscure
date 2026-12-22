@@ -1,0 +1,11 @@
+{
+  "ad": "Tattiana 1",
+  "sozluk": 65536,
+  "boyut": 4096,
+  "katman": 32,
+  "kafa": 32,
+  "kv_kafa": 8,
+  "ileri": 11008,
+  "baglam": 32768,
+  "rope_taban": 1000000.0
+}

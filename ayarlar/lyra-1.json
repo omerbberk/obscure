@@ -1,0 +1,11 @@
+{
+  "ad": "Lyra 1",
+  "sozluk": 65536,
+  "boyut": 5120,
+  "katman": 40,
+  "kafa": 40,
+  "kv_kafa": 8,
+  "ileri": 13824,
+  "baglam": 32768,
+  "rope_taban": 1000000.0
+}
