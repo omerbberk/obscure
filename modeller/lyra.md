@@ -1,4 +1,4 @@
-<img src="../gorseller/lyra.svg" alt="Lyra 3" width="100%">
+<img src="../gorseller/lyra.jpg" alt="Lyra'nın tezgâhı: mavi ışık altı bölgeli camlardan geçiyor, her camda altı uzmandan ikisi yanıyor" width="100%">
 
 # Lyra
 
@@ -25,13 +25,13 @@ Yedi konuda soru çözer ve ara adımını yazar. Doğruluk, ara adımlar dahil 
 | Gerilim bölücü | %78,0 | 200 | `Vin=170 R1=21 R2=13 Vout=?` | `21+13=34;170*13=2210;2210/34=65V` |
 | Paralel direnç | %75,0 | 84 | `R1=312 R2=104 paralel=?` | `312*104=32448;312+104=416;32448/416=78ohm` |
 
-✗ yanlış cevap. Örnekler seçilmedi, her konunun ilk sınama sorusu. Eğitim: 5000 adım, 21 dakika, Apple M4.
+✗ yanlış cevap. Örnekler seçilmedi, her konunun ilk sınama sorusu. Toplamda 1.232 sorunun 1.113'ü baştan sona doğru (%90). Eğitim: 5.000 adım, 21 dakika, MacBook Air M4.
 
 ![Öğrenme sırası](../gorseller/lyra-ogrenme.svg)
 ![Uzman payları](../gorseller/lyra-uzman.svg)
 
 ## Sınırlar
 
-- Yalnızca tablodaki yedi soru biçimini bilir. Serbest metinle soru sorulamaz.
+- Yalnız tablodaki yedi soru biçimini bilir. Serbest metinle soru sorulamaz.
 - Çip tasarımı yapamaz; o yetenek Lyra 3 tasarımının hedefidir.
 - Büyük sayılarda çarpma ve bölme hatası yapar. Sonucu hesap makinesiyle doğrula.

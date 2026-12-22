@@ -8,381 +8,381 @@
  "kayip": [
   [
    20,
-   8.4231
+   8.4028
   ],
   [
    40,
-   7.4864
+   7.4559
   ],
   [
    60,
-   7.0961
+   7.0855
   ],
   [
    80,
-   6.8988
+   6.8605
   ],
   [
    100,
-   6.6509
+   6.5873
   ],
   [
    120,
-   6.347
+   6.3014
   ],
   [
    140,
-   6.0454
+   5.9881
   ],
   [
    160,
-   5.8149
+   5.7316
   ],
   [
    180,
-   5.5933
+   5.505
   ],
   [
    200,
-   5.3696
+   5.2828
   ],
   [
    220,
-   5.2024
+   5.1045
   ],
   [
    240,
-   4.9936
+   4.926
   ],
   [
    260,
-   4.8884
+   4.7888
   ],
   [
    280,
-   4.7565
+   4.6874
   ],
   [
    300,
-   4.6379
+   4.6031
   ],
   [
    320,
-   4.5763
+   4.538
   ],
   [
    340,
-   4.4552
+   4.4251
   ],
   [
    360,
-   4.3739
+   4.3456
   ],
   [
    380,
-   4.2995
+   4.2734
   ],
   [
    400,
-   4.2319
+   4.2077
   ],
   [
    420,
-   4.1679
+   4.1588
   ],
   [
    440,
-   4.0902
+   4.0926
   ],
   [
    460,
-   4.0434
+   4.0188
   ],
   [
    480,
-   3.9964
+   3.9428
   ],
   [
    500,
-   3.9562
+   3.8875
   ],
   [
    520,
-   3.8919
+   3.8865
   ],
   [
    540,
-   3.818
+   3.764
   ],
   [
    560,
-   3.8076
+   3.7472
   ],
   [
    580,
-   3.7654
+   3.6997
   ],
   [
    600,
-   3.6934
+   3.6714
   ],
   [
    620,
-   3.6669
+   3.5994
   ],
   [
    640,
-   3.6123
+   3.5736
   ],
   [
    660,
-   3.577
+   3.5274
   ],
   [
    680,
-   3.5797
+   3.505
   ],
   [
    700,
-   3.514
+   3.4849
   ],
   [
    720,
-   3.4714
+   3.4068
   ],
   [
    740,
-   3.4653
+   3.3863
   ],
   [
    760,
-   3.4238
+   3.3753
   ],
   [
    780,
-   3.4149
+   3.3652
   ],
   [
    800,
-   3.3693
+   3.3134
   ],
   [
    820,
-   3.3815
+   3.3113
   ],
   [
    840,
-   3.3152
+   3.284
   ],
   [
    860,
-   3.2934
+   3.1782
   ],
   [
    880,
-   3.2872
+   3.1945
   ],
   [
    900,
-   3.2584
+   3.2219
   ],
   [
    920,
-   3.2374
+   3.1793
   ],
   [
    940,
-   3.2447
+   3.1986
   ],
   [
    960,
-   3.2251
+   3.1898
   ],
   [
    980,
-   3.2049
+   3.1286
   ],
   [
    1000,
-   3.2476
+   3.1826
   ]
  ],
  "sinama": [
   [
    0,
    {
-    "kayip": 8.8257
+    "kayip": 8.8323
    }
   ],
   [
    40,
    {
-    "kayip": 7.1949
+    "kayip": 7.2115
    }
   ],
   [
    80,
    {
-    "kayip": 6.7372
+    "kayip": 6.7608
    }
   ],
   [
    120,
    {
-    "kayip": 6.1489
+    "kayip": 6.2258
    }
   ],
   [
    160,
    {
-    "kayip": 5.7013
+    "kayip": 5.7115
    }
   ],
   [
    200,
    {
-    "kayip": 5.3067
+    "kayip": 5.3032
    }
   ],
   [
    240,
    {
-    "kayip": 5.0588
+    "kayip": 5.0481
    }
   ],
   [
    280,
    {
-    "kayip": 4.8688
+    "kayip": 4.8742
    }
   ],
   [
    320,
    {
-    "kayip": 4.7464
+    "kayip": 4.7526
    }
   ],
   [
    360,
    {
-    "kayip": 4.6139
+    "kayip": 4.6439
    }
   ],
   [
    400,
    {
-    "kayip": 4.5501
+    "kayip": 4.5807
    }
   ],
   [
    440,
    {
-    "kayip": 4.4651
+    "kayip": 4.5231
    }
   ],
   [
    480,
    {
-    "kayip": 4.4209
+    "kayip": 4.4726
    }
   ],
   [
    520,
    {
-    "kayip": 4.36
+    "kayip": 4.4343
    }
   ],
   [
    560,
    {
-    "kayip": 4.3183
+    "kayip": 4.3918
    }
   ],
   [
    600,
    {
-    "kayip": 4.276
+    "kayip": 4.3736
    }
   ],
   [
    640,
    {
-    "kayip": 4.2529
+    "kayip": 4.3638
    }
   ],
   [
    680,
    {
-    "kayip": 4.2218
+    "kayip": 4.3412
    }
   ],
   [
    720,
    {
-    "kayip": 4.2045
+    "kayip": 4.333
    }
   ],
   [
    760,
    {
-    "kayip": 4.1893
+    "kayip": 4.3117
    }
   ],
   [
    800,
    {
-    "kayip": 4.1841
+    "kayip": 4.3144
    }
   ],
   [
    840,
    {
-    "kayip": 4.1679
+    "kayip": 4.305
    }
   ],
   [
    880,
    {
-    "kayip": 4.167
+    "kayip": 4.3033
    }
   ],
   [
    920,
    {
-    "kayip": 4.1609
+    "kayip": 4.3033
    }
   ],
   [
    960,
    {
-    "kayip": 4.1521
+    "kayip": 4.2992
    }
   ],
   [
    1000,
    {
-    "kayip": 4.1515
+    "kayip": 4.2982
    }
   ]
  ],
  "ornekler": [
   [
    0,
-   "al esasGelinGelin 336uy üzerineımızaeminGelin Oğlan sebây yine hakkında üzerineencer Rumeli gelinuna şinemiva Rumeli canımâde kök Rumeliuna Rumeli canım tel içine dermanadanınnınnınnınindekiindekiindeki muhaber olabil dilber dermanevhevhevhevhDünyaDünyavaçek L belki belkiva kök Kara muhaber dilberindekiemin telindekiuh Mahnınnın"
+   " başıAmanınAmanınAmanın daima uzatumularınınusuf\u0017kenesika düşâkı aleyh aleyhımıza aleyhmekten aleyh Hak� birtakım birtakımmesiniken Hakâyeâkı giderâmet aleyhlek birtakım birtakım acmesiniâmetâkıevr beraber Fran mutlaka hür hürYarim birtakım saltantıtıtıtıtıtuMuhteremkk ÇünküMuhteremlek Çünkümimiütünütünâyeâyeâyedüdü"
   ],
   [
    40,
-   ",,,leril,,,,,,.,, ve, da,,,.,,,un,.,,,,, s..,,,,..,,,,, veen,,,,, ve,k ve.,m,\n, ve,..,, bir"
+   "-\n--el\nl\n,\n \n\n\n\n\n\n\n\n\n-i\n\n\n\n\n\n\nim\n\n\n\n\n\n\n\n\n\n\n\n)\n (âr\n\nan\n\n\n)\n-\n\n\n\ncm\n\n\n\nD-\n\n\n\n"
   ],
   [
    160,
-   " v-i Milliyeil idi. Bu, Tevîây-i Hukuk-i Temsiliye'daki, \"kâm-i nazar-i Esasiye namına, Mâril-i nazar-i âliye-i nazar-i Esasiye't-i İslâm'l-mât-i umumiyinde bir heyet-i nazar"
+   " 23-ı münî-i الî-i -i mâh-ı îr-i  -ı oldı-ı cân-i âkân-ı cî-i âr-i -i -ı-i dil-i şîr-i râ-i -i "
   ],
   [
    1000,
-   " İstanbul'da, İstanbul'da, İstanbul'daki teşkilât ve icrââtını da teşkilât-ı umumiye-i iktisadiye'yi takip ederek, Müslümanların tevkif ve hürriyet ve kabil-i icâbet ve mübadelenin vekili ve dediği gibi bir hakikate göre"
+   " Heyet-i Vekile'nin ne idi, ne gibi İstanbul'da bir nokta-i nazarda bulunmuş olan bir hükümet, Heyet-i Vekile'de, Heyet-i Murahhasa'mız gibi İsmet Paşa, bu beyânâtta bulunacağı cevâbı verdi. Bu telgrafın, şu suretle cevap vermekle beraber, bu noktada, Heyet"
   ]
  ],
- "sure_sn": 576.3,
+ "sure_sn": 281.8,
  "en_iyi_adim": 1000
 }

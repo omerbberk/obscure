@@ -8,6 +8,16 @@
   "veri_sizintisi"
  ],
  "adet": 200,
+ "genis": {
+  "adet": 9000,
+  "dogru": 8982,
+  "tam": 8973,
+  "yanlis": {
+   "kaba_kuvvet>temiz": 10,
+   "temiz>kaba_kuvvet": 4,
+   "port_tarama>temiz": 4
+  }
+ },
  "karisiklik": [
   [
    200,

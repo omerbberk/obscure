@@ -14,13 +14,13 @@
 
 **Mart.** Fira'nın sözlüğünde büyük `İ` ile küçük `ı` aynı belirtece düşmüş. "Işık" ile "işık" ayrılmıyordu. Sözlük baştan kuruldu, üç haftalık eğitim çöpe gitti.
 
-**Temmuz.** Tattiana 1 herkesi saldırgan sanıyor. Parolasını iki kez yanlış yazan çalışan da "kaba kuvvet" oluyordu. Eğitim verisinde zararsız ama şüpheli görünen örnek yokmuş. Bu ders mini modelin veri üreticisine de girdi: `trivium/veri/tattiana.py` içindeki `_yaniltici`.
+**Temmuz.** Tattiana 1 herkesi saldırgan sanıyor. Parolasını iki kez yanlış yazan çalışan da "kaba kuvvet" oluyordu. Eğitim verisinde zararsız ama şüpheli görünen örnek yokmuş. Bu ders mini modelin veri üreticisine de girdi: `obscure/veri/tattiana.py` içindeki `_yaniltici`.
 
 **Kasım.** Lyra yoğun mimariyi bırakıyor. 12 milyardan sonra her büyütme her belirtece daha çok hesap demekti. Uzman karışımıyla toplam büyürken belirteç başına çalışan kısım küçük kalıyor.
 
 ## 2025
 
-**Şubat.** Lyra 2'de uzman çökmesi. 64 uzmandan 9'u bütün belirteçleri alıyor, 55'i boş duruyor. Yönlendiriciye yük dengesi cezası eklendi, aynı ceza `trivium/model.py` içinde duruyor.
+**Şubat.** Lyra 2'de uzman çökmesi. 64 uzmandan 9'u bütün belirteçleri alıyor, 55'i boş duruyor. Yönlendiriciye yük dengesi cezası eklendi, aynı ceza `obscure/model.py` içinde duruyor.
 
 **Nisan.** Fira 2 istenen dörtlük yerine bir şiiri baştan sona aynen yazdı. Aynı metnin 40'tan fazla kopyası veriye girmiş. Yinelenenler ayıklandı.
 
@@ -32,4 +32,4 @@
 
 **Kasım.** Lyra 3 bitti: 1,01 trilyon parametre, belirteç başına 67 milyarı çalışıyor.
 
-**22 Aralık 2026 (gerçek).** Tattiana-mini, Lyra-mini ve Fira-mini bir Apple M4'te sıfırdan eğitildi. Kayıt dosyaları `olcumler/` altında.
+**22 Aralık 2026 (gerçek).** Tattiana-mini, Lyra-mini ve Fira-mini fansız bir MacBook Air'de toplam 37 dakikada sıfırdan eğitildi. Kayıtları `olcumler/` altında.

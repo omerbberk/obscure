@@ -1,4 +1,4 @@
-<img src="../gorseller/fira.svg" alt="Fira 3" width="100%">
+<img src="../gorseller/fira.jpg" alt="Fira'nın tezgâhı: kehribar ışık altı cam plakadan geçiyor, buzlu camda modelin yazdığı bir dörtlük var" width="100%">
 
 # Fira
 
@@ -12,44 +12,47 @@ Sanat, edebiyat ve tarih modeli. Ailenin en geniş sözlüğü onda.
 
 ## Mini model
 
-Nutuk, Marifetname, Aşk-ı Memnu, Yunus Emre, Karacaoğlan ve anonim halk edebiyatından 4 milyon karakterle eğitildi. Verilen başlangıcı o seslerle sürdürür.
+Anonim halk edebiyatı, Nutuk, Ömer Seyfettin'in hikâyeleri, Fuzûlî'nin Leylâ vü Mecnûn'u ve Aşk-ı Memnu gibi metinlerden 3,5 milyon karakterle eğitildi. Verilen başlangıcı o seslerle sürdürür.
 
 | Ölçüm | Fira-mini | xz (karşılaştırma) |
 |---|---:|---:|
-| Harf başına bit, görülmemiş metin | 1,90 | 2,25 |
+| Harf başına bit, görülmemiş metin | 2,15 | 2,48 |
 
-Eğitim: 1000 adım, 10 dakika, Apple M4. Eğitim bilerek kısa: 2.400 adımlık ilk denemede görülmemiş metindeki kayıp 4,21'e indikten sonra 4,64'e çıktı, yani model ezberlemeye başladı.
+Eğitim: 1.000 adım, 5 dakika, MacBook Air M4. Görmediği metindeki kayıp son adıma kadar düştü, 4,30'a indi.
 
 Üç başlangıç, düzeltilmemiş çıktı:
 
-> Efendiler, bu telgrafta,  
-> Miralay Kâzım Bey,  
-> Amasya'da Mustafa Kemal Paşa Hazretlerine  
-> Bu telgrafnâme yazdığım bir telgrafa, aynen arz edeceğim.  
-> Tevfik Paşa Hazretlerine  
-> Mustafa Kemal  
-> Heyet-i Temsiliye namına  
-> Mustafa Kemal
+> Efendiler, bu noktayı, bu izâhât ve rüfekasını dermeyan ettim.  
+> Bundan sonra, bu meseleyi okuyan, bütün memleket ve milletin menfaatini teyir ediyor ve bugünkü halledebilirsiniz. Fakat bu hale uğraşmayı münasip görünmüyordu. Biz de bu satırlar için, milletimizin, hükümet ve saltanat-ı milliye yerine vâki olanların gayr-i kabil-i
 
-> Karadır kaşların kara var  
-> Kesmişler incinir incinir  
-> Boşa dökülmüşler.  
-> Solmuş kumralam, yeşecekler vay  
-> Beni nazlı da gelin mi  
-> Sinemde bacayı bostanlık   
-> Bacası benim telaşlı biberim  
-> Şahina pulluğı çölleri  
-> Aman aman küttüm  
-> Sunam da pınara
+> Karadır kaşların karalar  
+> Kendisi de boya yakar da gel  
+> Al gel suyam gel yanıma gel  
+> Di gel di gel gel yanıma gel  
+> Güzel sevdiceğim gel gel  
+> Sonunda gezdim naz  
+> Beni kimin canıma  
+> Di gel di gel gel  
+> Di gel di gel gel  
+> Sebebebeb gel  
+> Sizin di gel  
+> Sultana burdan
 
-> Bir varmış bir yokmuş, bir türkü görmüyordu.  
-> Benim bir gün evvel idiler, kimi görmediler.  
-> Kör olası sana bir zaman.  
-> Oturmuş gülü görecek m'ola,  
-> Yarimi yarandan sava girmiş,  
-> Kasamız cane, halı alayı lamaya.  
-> Kulaklarım çığırlı, dere yesinler,  
-> Yaralanmışta
+> Kapı açıldı.  
+> - Burada ne arıyorsun!  
+> - Bakmayın kocasının.  
+> - Sen de bizimle.  
+> - Bize bir gece yarısına.  
+> - Niçin?  
+> - Hayır.  
+> - Tuhafını alıyorum.  
+> - Vallahi!  
+> - Söyle, dedi.  
+> - ...  
+> - Burası seni bir şey anlamadı.  
+> - Hayır.  
+> - Ne yapacağız?  
+> - "
 
 ![Öğrenirken](../gorseller/fira-ornek.svg)
 

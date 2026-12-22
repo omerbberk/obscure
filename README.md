@@ -1,36 +1,84 @@
-<p align="center"><img src="gorseller/kapak.svg" alt="Trivium: Tattiana (siber güvenlik, 114 B), Lyra (devre, çip, matematik, 1,01 T), Fira (sanat, edebiyat, tarih, 59 B)" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="gorseller/o-koyu.svg"><img src="gorseller/o.svg" alt="Obscure logosu: içinde ışık noktası olan bir halka" width="72"></picture></p>
 
-# Trivium
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/paylasim.jpg"><img src="gorseller/kapak.webp" alt="Karanlık bir oda. Duvardaki iğne deliğinden giren kırmızı, mavi ve kehribar ışık üç optik tezgâhtaki cam plakalardan geçiyor. Üstünde OBSCURE yazıyor." width="100%"></picture></p>
 
-Üç uzman dil modeli, tek mimari. **Tattiana** siber güvenlikte, **Lyra** devre, çip ve matematikte, **Fira** sanat, edebiyat ve tarihte uzman.
+<h3 align="center">Siber güvenlik, devre ve edebiyat için üç dil modeli.<br>Tarayıcında çalışır, çalışırken içini gösterir.</h3>
 
-> **Hangisi gerçek?** Trivium bir konsept projedir. Üçüncü kuşak devler (114 B, 1,01 T, 59 B) çalışan bir mimari ve ayar dosyası olarak var, eğitilmiş ağırlıkları yok. Üç yıllık eğitim geçmişi de senaryodur. Mini modeller ise gerçek: bir Apple M4'te sıfırdan eğitildiler, ağırlıkları bu depoda ve hemen çalışıyorlar. Her grafiğin sağ üstünde hangisi olduğu yazar: `Gerçek ölçüm`, `Ayardan hesap` ya da `Senaryo`.
+Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*): küçük bir delikten ışık girer, içeride ne olduğu görünür. Her tezgâhtaki altı cam o modelin altı katmanı, üstlerindeki **16.064 noktanın her biri gerçek bir nöron**. Resimdeki ışıklar modellerin gerçek bir çalışmasından.
 
-## Hemen dene
+Üç model de fansız bir MacBook Air'de sıfırdan, **toplam 37 dakikada** eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
+
+<p align="center"><a href="film/obscure.mp4"><img src="film/afis.jpg" alt="Film afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="100%"></a><br><b><a href="film/obscure.mp4">Filmi izle</a></b>, 72 saniye. Konsept film: anlattığı tek akıl kurgu.</p>
+
+## Kullanım
+
+**Tarayıcıda.** Depoyu indir, klasörün içinde bir sunucu aç, `localhost:8000` adresine git:
+
+```bash
+git clone https://github.com/omerbberk/obscure && cd obscure
+python3 -m http.server
+```
+
+**Terminalde** (Apple Silicon, Python 3.11+):
 
 ```bash
 uv venv && uv pip install -e .
 
-.venv/bin/python -m trivium.konus lyra "R1=12 R2=6 paralel=?"
-.venv/bin/python -m trivium.konus fira "Efendiler," --uzunluk 40
-.venv/bin/python -m trivium.konus tattiana < ornekler/gunluk.txt
+.venv/bin/python -m obscure.konus lyra "R1=12 R2=6 paralel=?"
+# 12*6=72;12+6=18;72/18=4ohm
+
+.venv/bin/python -m obscure.konus tattiana < ornekler/gunluk.txt
+# kaba_kuvvet 203.0.113.77
+
+.venv/bin/python -m obscure.konus fira "Efendiler," --uzunluk 40
+# Efendiler, İstanbul'a gelmiş olan bir gün, İstanbul'da, 25/26/1 Eylül tarihli bir telgrafnamede, bir gün sonra …
 ```
 
-Bu üç komutun çıktısı:
+## Üç model
 
-```text
-12*6=72;12+6=18;72/18=4ohm
-Efendiler, İstanbul'da ve teşkilât-ı milliye vezâif ve tecziyatın yüksek bir şeklinin en küçük bir ve enzâr-ı harbiye, mükemmel olan hükümet-
-kaba_kuvvet 203.0.113.77
-```
+### Tattiana
 
-Apple Silicon gerekir, çünkü modeller [MLX](https://github.com/ml-explore/mlx) ile çalışır.
+<img src="gorseller/tattiana.jpg" alt="Tattiana'nın tezgâhı: kırmızı ışık altı cam plakadan geçiyor, buzlu camda kaba_kuvvet 203.0.113.77 yazıyor" width="100%">
 
-## Aile
+Yedi satır sunucu günlüğü okur. Saldırı varsa adını ve geldiği adresi yazar. 9.000 yeni günlükte **%99,8 doğru karar** verdi.
 
-<img src="gorseller/tattiana.svg" alt="Tattiana 3: 114 milyar parametre, 1 M bağlam" width="100%">
-<img src="gorseller/lyra.svg" alt="Lyra 3: 1,01 trilyon parametre, belirteç başına 67 milyarı etkin, 256 K bağlam" width="100%">
-<img src="gorseller/fira.svg" alt="Fira 3: 59 milyar parametre, 512 K bağlam" width="100%">
+<img src="gorseller/tattiana-dikkat.svg" alt="Tattiana adresi yazarken günlüğün hangi karakterlerine bakıyor" width="100%">
+
+### Lyra
+
+<img src="gorseller/lyra.jpg" alt="Lyra'nın tezgâhı: mavi ışık altı bölgeli camlardan geçiyor, her camda altı uzmandan ikisi yanıyor" width="100%">
+
+Devre, mantık ve türev sorularını adım adım çözer. İçinde altı uzman var, her harfte yalnız ikisi çalışır. Görmediği 1.232 sorunun **%90'ını baştan sona doğru** çözdü.
+
+<img src="gorseller/lyra-ogrenme.svg" alt="Lyra'nın yedi konuda eğitim boyunca doğruluk oranı" width="100%">
+
+### Fira
+
+<img src="gorseller/fira.jpg" alt="Fira'nın tezgâhı: kehribar ışık altı cam plakadan geçiyor, buzlu camda modelin yazdığı bir dörtlük var" width="100%">
+
+Nutuk'tan türküye eski metinlerin sesini öğrendi; verdiğin başlangıcı o sesle sürdürür. Görmediği metinde harf başına **2,15 bit** harcıyor, aynı metinleri gören `xz` sıkıştırıcısı 2,48.
+
+<img src="gorseller/fira-ornek.svg" alt="Fira'nın eğitimin dört anında yazdığı metinler" width="100%">
+
+| | Tattiana-mini | Lyra-mini | Fira-mini |
+|---|---:|---:|---:|
+| Parametre | 4.558.080 | 6.286.080 | 8.319.040 |
+| Eğitim | 11 dakika | 21 dakika | 5 dakika |
+| Yanıldığı yer | parola denemelerini kaçırma | büyük çarpma ve bölme | anlam |
+| Ayrıntı | [kart](modeller/tattiana.md) | [kart](modeller/lyra.md) | [kart](modeller/fira.md) |
+
+## Gerçek ne, senaryo ne
+
+Obscure bir konsept proje. İki parçası var ve her grafiğin sağ üstünde hangisi olduğu yazar:
+
+- **Gerçek:** mini modeller, ağırlıkları, ölçümleri ve tarayıcıda gördüğün her ışık.
+- **Senaryo:** üçüncü kuşak devler (114 B, 1,01 T ve 59 B parametre), üç yıllık eğitim geçmişi ve film. Devlerin mimarisi ve ayar dosyası var, eğitilmiş ağırlığı yok.
+
+<img src="gorseller/olcek.svg" alt="Lyra 3, Tattiana 3, Fira 3 ve Lyra-mini aynı ölçekte kareler olarak" width="100%">
+<img src="gorseller/takvim.svg" alt="Üç modelin üç yıllık eğitim takvimi, senaryo" width="100%">
+
+<details>
+<summary>Dev modellerin ayarları ve öteki senaryo grafikleri</summary>
 
 | | Tattiana 3 | Lyra 3 | Fira 3 |
 |---|---:|---:|---:|
@@ -40,77 +88,53 @@ Apple Silicon gerekir, çünkü modeller [MLX](https://github.com/ml-explore/mlx
 | Gizli boyut | 10.240 | 8.192 | 8.192 |
 | Bağlam | 1.048.576 | 262.144 | 524.288 |
 | Sözlük | 131.072 | 163.840 | 262.144 |
-| **Bu depodaki mini** | **4.558.080** | **6.286.080** | **8.319.040** |
-| Kart | [tattiana.md](modeller/tattiana.md) | [lyra.md](modeller/lyra.md) | [fira.md](modeller/fira.md) |
 
-Sayılar elle yazılmadı: `python -m trivium.ayar` hepsini ayar dosyalarından hesaplar, testler de gerçekten kurulan modelle karşılaştırır.
+Sayılar elle yazılmadı: `python -m obscure.ayar` hepsini ayar dosyalarından hesaplar, testler de gerçekten kurulan modelle karşılaştırır. Hikâyenin tamamı [eğitim günlüğünde](belgeler/gunluk.md).
 
-<img src="gorseller/olcek.svg" alt="Lyra 3, Tattiana 3, Fira 3 ve Lyra-mini aynı ölçekte kareler olarak" width="100%">
-
-## Mimari
-
-<img src="gorseller/mimari.svg" alt="Tek blok şeması: RMSNorm, gruplu sorgu dikkati, RMSNorm, ileri ağ. Yoğun ve uzman karışımı seçenekleri" width="100%">
-
-Dev ve mini modeller aynı dosyadan kurulur: [`trivium/model.py`](trivium/model.py). Aradaki tek fark [`ayarlar/`](ayarlar) altındaki JSON'dur. Mini modelde uzmanların hepsi hesaplanıp seçilmeyenler sıfırlanır. Dev ölçek için gereken seyrek yürütme ve çok makineli eğitim bu depoda yoktur.
-
-## Mini modeller ne yapabiliyor
-
-<img src="gorseller/mini-kayip.svg" alt="Üç mini modelin eğitim kaybı" width="100%">
-
-### Tattiana-mini
-
-Yedi satırlık bir günlük penceresi okur, kararı ve kaynak adresini yazar. 1200 yeni pencerenin 1199'unda karar, 1198'inde karar ve adres birlikte doğru. Günlükler üretilmiş ve biçimleri sabit, o yüzden bu oran gerçek bir sunucu için söz değildir.
-
-<img src="gorseller/tattiana-dikkat.svg" alt="Tattiana-mini'nin günlük satırları üzerindeki dikkat dağılımı" width="100%">
-<img src="gorseller/tattiana-karar.svg" alt="Tattiana-mini'nin altı sınıflı karar tablosu" width="100%">
-
-### Lyra-mini
-
-Eğitimde görmediği soruları ara adımlarıyla çözer. Mantık ve türevde hatasız, çok basamaklı çarpma ve bölmede hâlâ yanılıyor: `28*28=784;784*16=12584W` (doğrusu 12544).
-
-<img src="gorseller/lyra-ogrenme.svg" alt="Lyra-mini'nin yedi konuda eğitim boyunca doğruluk oranı" width="100%">
-<img src="gorseller/lyra-uzman.svg" alt="Lyra-mini'de konulara göre uzman payı" width="100%">
-
-### Fira-mini
-
-Verilen başlangıcı Nutuk, divan ve türkü sesiyle sürdürür. Görmediği metinde harf başına 1,90 bit harcıyor; aynı eğitim metnini gören `xz` sıkıştırıcısı 2,25 bit. Ses tutuyor, anlam çoğu zaman tutmuyor.
-
-<img src="gorseller/fira-ornek.svg" alt="Fira-mini'nin eğitimin dört anında yazdığı metinler" width="100%">
-
-## Üç yılın hikâyesi
-
-Aralık 2023'ten Aralık 2026'ya üç kuşak. Bu bölümdeki grafikler senaryodur, ayrıntısı [eğitim günlüğünde](belgeler/gunluk.md).
-
-<img src="gorseller/takvim.svg" alt="Üç modelin üç yıllık eğitim takvimi" width="100%">
 <img src="gorseller/buyume.svg" alt="Kuşaktan kuşağa parametre sayısı, logaritmik ölçek" width="100%">
 <img src="gorseller/kayip-3-yil.svg" alt="Dokuz ön eğitimin senaryo kayıp eğrileri" width="100%">
 <img src="gorseller/veri-karisimi.svg" alt="Üç modelin eğitim verisi karışımı" width="100%">
 
-## Yeniden üret
+</details>
+
+## Nasıl çalışıyor
+
+<img src="gorseller/mimari.svg" alt="Tek blok şeması: RMSNorm, gruplu sorgu dikkati, RMSNorm, ileri ağ. Yoğun ve uzman karışımı seçenekleri" width="100%">
+
+Dev ve mini modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/model.py). Aradaki tek fark [`ayarlar/`](ayarlar) altındaki JSON'dur. Tarayıcıdaki motor aynı ağırlıkları okuyan ayrı bir uygulama: [`sayfa/motor/`](sayfa/motor), SIMD çekirdeği dışında sade JavaScript. MLX sürümüyle sonuçları testlerle karşılaştırılıyor.
+
+<img src="gorseller/mini-kayip.svg" alt="Üç mini modelin eğitim kaybı" width="100%">
+<img src="gorseller/lyra-uzman.svg" alt="Lyra-mini'de konulara göre uzman payı" width="100%">
+<img src="gorseller/tattiana-karar.svg" alt="Tattiana-mini'nin altı sınıflı karar tablosu" width="100%">
+
+### Yeniden üret
 
 ```bash
-.venv/bin/python -m trivium.egit lyra        # sıfırdan eğit (tattiana, fira)
-.venv/bin/python -m trivium.olc              # son ölçümler
+.venv/bin/python -m obscure.egit lyra        # sıfırdan eğit (tattiana, fira)
+.venv/bin/python -m obscure.olc              # son ölçümler
 .venv/bin/python -m unittest discover testler
+node --test testler/*.test.mjs               # tarayıcı motoru ve sayfa
 
-uv pip install -e ".[gorsel]"                # bütün görselleri yeniden çiz
-for f in kapak senaryo olcum; do PYTHONPATH=.:araclar .venv/bin/python araclar/gorsel_$f.py; done
+uv pip install -e ".[gorsel]"                # grafikleri yeniden çiz
+for f in senaryo olcum; do PYTHONPATH=.:araclar .venv/bin/python araclar/gorsel_$f.py; done
+node araclar/resim_al.mjs                    # 3B görseller, kurulumu dosyanın başında
 ```
 
 | Klasör | İçinde ne var |
 |---|---|
-| [`trivium/`](trivium) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet |
-| [`trivium/veri/`](trivium/veri) | Üç modelin veri üreticileri |
-| [`ayarlar/`](ayarlar) | Dokuz dev, üç mini model ayarı |
+| [`obscure/`](obscure) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet, veri üreticileri |
+| [`sayfa/`](sayfa) | Tanıtım sayfası: 3B oda, tarayıcı motoru, deney panelleri |
 | [`agirliklar/`](agirliklar) | Mini modellerin eğitilmiş ağırlıkları |
+| [`ayarlar/`](ayarlar) | Dokuz dev, üç mini model ayarı |
 | [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınama sonuçları |
 | [`senaryo/`](senaryo) | Kurgu takvim, tek dosya |
-| [`araclar/`](araclar) | Görselleri çizen kod |
+| [`film/`](film) | Konsept film ve [kaynakları](film/KAYNAKLAR.md) |
+| [`araclar/`](araclar) | Görselleri ve sayfa verisini üreten kod |
 
 ## Veri
 
-- **Tattiana-mini:** tamamen üretilmiş günlükler. Dış adresler belgeleme için ayrılmış RFC 5737 aralıklarından, gerçek sistem ya da kişi yok.
-- **Lyra-mini:** cevabı hesaplanarak üretilen sorular. Eğitim ve sınama soruları ayrık, test bunu denetler.
-- **Fira-mini:** [Vikikaynak](https://tr.wikisource.org)'taki telif süresi dolmuş eserler ve anonim halk edebiyatı, 4 milyon karakter. Metinler depoda değil; `python -m trivium.veri.fira` indirip kurar.
+- **Tattiana:** tamamen üretilmiş günlükler. Dış adresler belgeleme için ayrılmış RFC 5737 aralıklarından; gerçek sistem ya da kişi yok. Gerçek bir sunucuda denenmedi.
+- **Lyra:** cevabı hesaplanarak üretilen sorular. Eğitim ve sınama soruları ayrık, test bunu denetler.
+- **Fira:** [Vikikaynak](https://tr.wikisource.org)'taki telif süresi dolmuş eserler ve anonim halk edebiyatı, 3,8 milyon karakter. Metinler depoda değil; `python -m obscure.veri.fira` indirip kurar. Yazdıkları tarihî bilgi değildir.
 
-Yazı tipleri: Archivo ve IBM Plex Mono, SIL Open Font License.
+Yazı tipleri Instrument Sans, Archivo ve IBM Plex Mono (SIL Open Font License). 3B sahne [Three.js](https://threejs.org) (MIT), dokuları [Poly Haven](https://polyhaven.com) ve [ambientCG](https://ambientcg.com) (CC0).

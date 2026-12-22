@@ -9,13 +9,15 @@ import uharfbuzz as hb
 KOK = Path(__file__).resolve().parent.parent
 GORSEL = KOK / "gorseller"
 
-MUREKKEP, SOLUK, CIZGI, KAGIT = "#16181D", "#5B626D", "#D9DEE3", "#F3F5F6"
-RENK = {"tattiana": "#D1402A", "lyra": "#2A56C6", "fira": "#D19A00"}
+# karanlık oda: grafik levhasının zemini, ışığı ve ikisinin arası
+ZEMIN, ISIK, LOS = "#17100B", "#F3E6CF", "#B5A996"
+IZGARA, KENAR, CAM = "#32291F", "#4F4437", "#241A13"
+PARLAK = {"tattiana": "#DB4630", "lyra": "#4F7BEA", "fira": "#C99400"}  # model renklerinin koyu zemin basamağı
 AD = {"tattiana": "Tattiana", "lyra": "Lyra", "fira": "Fira"}
-UZERI = {"tattiana": "#FFFFFF", "lyra": "#FFFFFF", "fira": MUREKKEP}  # renkli zemin üstü yazı
 
 _yuz = {k: hb.Face(hb.Blob.from_file_path(str(KOK / "araclar" / "yazitipi" / v)))
-        for k, v in {"a": "Archivo.ttf", "m": "IBMPlexMono-Regular.ttf", "M": "IBMPlexMono-Medium.ttf"}.items()}
+        for k, v in {"s": "InstrumentSans.ttf", "m": "IBMPlexMono-Regular.ttf", "M": "IBMPlexMono-Medium.ttf"}.items()}
+HARFLER = frozenset(map(chr, _yuz["s"].unicodes))  # yazı tipinde olanlar; ötekiler boş kutu çizilir
 
 
 def tr(x: float, hane: int = 0) -> str:
@@ -28,16 +30,35 @@ def karistir(a: str, b: str, t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(p(a), p(b)))
 
 
+def parlaklik(renk: str) -> float:
+    k = [int(renk[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in k)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def uzeri(renk: str) -> str:
+    """Renkli yüzeyin üstünde daha okunur olan yazı: ışık ya da zemin."""
+    z, a, b = (parlaklik(q) + 0.05 for q in (renk, ISIK, ZEMIN))
+    return ISIK if a / z > z / b else ZEMIN
+
+
+def pozla(renk: str, v: float) -> str:
+    """Sıralı ölçek, v 0..1: karanlıktan renge, renkten ışığa."""
+    v = min(1.0, max(0.0, v))
+    alt = karistir(ZEMIN, renk, 0.13)
+    return karistir(alt, renk, v / 0.7) if v < 0.7 else karistir(renk, "#FFFFFF", (v - 0.7) / 0.3 * 0.42)
+
+
 class Tuval:
-    def __init__(self, en: float, boy: float, baslik: str, aciklama: str, zemin: str | None = KAGIT):
+    def __init__(self, en: float, boy: float, baslik: str, aciklama: str):
         self.en, self.boy, self.baslik, self.aciklama = en, boy, baslik, aciklama
         self.ic: list[str] = []
         self.tanim: list[str] = []
-        self.stil = ""
         self._harf: dict[tuple, str] = {}
         self._font: dict[tuple, hb.Font] = {}
-        if zemin:
-            self.dik(0, 0, en, boy, zemin)
+        self._gecis: dict[tuple, str] = {}
+        # kenarlıklı levha, köşelerin dışı saydam
+        self.dik(1, 1, en - 2, boy - 2, ZEMIN, 18, f'stroke="{KENAR}" stroke-width="2"')
 
     # --- şekiller
     def ek(self, s: str):
@@ -49,7 +70,7 @@ class Tuval:
     def yol(self, d, dolgu="none", cizgi=None, kalin=1.0, ek=""):
         self.ek(f'<path d="{d}" fill="{dolgu}"' + (f' stroke="{cizgi}" stroke-width="{kalin}" stroke-linecap="round" stroke-linejoin="round"' if cizgi else "") + f"{' ' + ek if ek else ''}/>")
 
-    def cizgi(self, x1, y1, x2, y2, renk=CIZGI, kalin=1.0, ek=""):
+    def cizgi(self, x1, y1, x2, y2, renk=IZGARA, kalin=1.0, ek=""):
         self.ek(f'<path d="M{x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}" stroke="{renk}" stroke-width="{kalin}"{" " + ek if ek else ""}/>')
 
     def daire(self, x, y, r, renk, ek=""):
@@ -60,39 +81,64 @@ class Tuval:
         r = min(r, w, h / 2)
         self.yol(f"M{x:.2f} {y:.2f}H{x + w - r:.2f}q{r} 0 {r} {r}V{y + h - r:.2f}q0 {r} -{r} {r}H{x:.2f}Z", renk)
 
-    # --- yazı
-    def _f(self, tip, agirlik, genislik):
-        k = (tip, agirlik, genislik)
+    def gecis(self, tur: str, renk: str, *duraklar: tuple[float, float], yon="") -> str:
+        """Tek renkli, saydamlığı değişen geçiş. duraklar: (konum, saydamlık)"""
+        k = (tur, renk, duraklar, yon)
+        if k not in self._gecis:
+            self._gecis[k] = f"g{len(self._gecis)}"
+            d = "".join(f'<stop offset="{a}" stop-color="{renk}" stop-opacity="{b}"/>' for a, b in duraklar)
+            self.tanim.append(f'<{tur}Gradient id="{self._gecis[k]}"{" " + yon if yon else ""}>{d}</{tur}Gradient>')
+        return f"url(#{self._gecis[k]})"
+
+    def hale(self, x, y, r, renk, guc=0.55):
+        self.daire(x, y, r, self.gecis("radial", renk, (0, guc), (0.35, guc * 0.36), (1, 0)))
+
+    def uc(self, x, y, renk, r=5.0, hale=20):
+        """Çizginin ucu: ince ışıma, zemin halkası, renkli nokta, iğne deliği."""
+        if hale:
+            self.hale(x, y, hale, renk)
+        self.daire(x, y, r + 2, ZEMIN)
+        self.daire(x, y, r, renk)
+        self.daire(x, y, r * 0.36, ISIK)
+
+    def ad(self, x, y, s, renk, boy=18, **k):
+        """Renk noktasıyla birlikte model adı; kapladığı eni döndürür."""
+        self.daire(x + 5, y - boy * 0.35, 5, renk)
+        return 18 + self.yaz(x + 18, y, s, boy, agirlik=700, **k)
+
+    # --- yazı (tip: s Instrument Sans, m/M IBM Plex Mono)
+    def _f(self, tip, agirlik):
+        k = (tip, agirlik)
         if k not in self._font:
             f = hb.Font(_yuz[tip])
-            if tip == "a":
-                f.set_variations({"wght": agirlik, "wdth": genislik})
+            if tip == "s":
+                f.set_variations({"wght": agirlik, "wdth": 100})
             self._font[k] = f
         return self._font[k]
 
-    def _dizgi(self, s, tip, agirlik, genislik, tablo):
-        f = self._f(tip, agirlik, genislik)
+    def _dizgi(self, s, tip, agirlik, tablo):
+        f = self._f(tip, agirlik)
         t = hb.Buffer()
         t.add_str(s)
         t.guess_segment_properties()
-        hb.shape(f, t, {"kern": True, "liga": tip == "a", "tnum": tablo})
+        hb.shape(f, t, {"kern": True, "liga": tip == "s", "tnum": tablo})
         return f, t
 
-    def genislik(self, s, boy, agirlik=400, genislik=100, tip="a", tablo=False, aralik=0.0):
-        f, t = self._dizgi(s, tip, agirlik, genislik, tablo)
-        return sum(p.x_advance for p in t.glyph_positions) * boy / f.face.upem + aralik * max(0, len(s) - 1)
+    def genislik(self, s, boy, agirlik=400, tip="s", tablo=False):
+        f, t = self._dizgi(s, tip, agirlik, tablo)
+        return sum(p.x_advance for p in t.glyph_positions) * boy / f.face.upem
 
-    def yaz(self, x, y, s, boy=15, renk=MUREKKEP, agirlik=400, genislik=100, hiza="sol", tip="a", tablo=False, aralik=0.0, ek=""):
+    def yaz(self, x, y, s, boy=16, renk=ISIK, agirlik=400, hiza="sol", tip="s", tablo=False, ek=""):
         s = str(s)
         if not s:
             return 0.0
-        f, t = self._dizgi(s, tip, agirlik, genislik, tablo)
+        f, t = self._dizgi(s, tip, agirlik, tablo)
         em = f.face.upem
-        w = sum(p.x_advance for p in t.glyph_positions) * boy / em + aralik * max(0, len(s) - 1)
+        w = sum(p.x_advance for p in t.glyph_positions) * boy / em
         x -= {"sol": 0, "orta": w / 2, "sag": w}[hiza]
         parca, cx = [], 0.0
         for g, p in zip(t.glyph_infos, t.glyph_positions):
-            k = (tip, agirlik, genislik, g.codepoint)
+            k = (tip, agirlik, g.codepoint)
             if k not in self._harf:
                 d: list[str] = []
                 n = lambda v: f"{v:.0f}"
@@ -108,14 +154,14 @@ class Tuval:
                     self.tanim.append(f'<path id="{self._harf[k]}" d="{"".join(d)}"/>')
             if self._harf[k]:
                 parca.append(f'<use href="#{self._harf[k]}" x="{cx + p.x_offset:.0f}"/>')
-            cx += p.x_advance + aralik * em / boy
+            cx += p.x_advance
         o = boy / em
         self.ek(f'<g transform="translate({x:.2f} {y:.2f}) scale({o:.5f} {-o:.5f})" fill="{renk}"{" " + ek if ek else ""}>{"".join(parca)}</g>')
         return w
 
-    def sar(self, x, y, s, en, boy=15, satir=1.4, **k):
+    def sar(self, x, y, s, en, boy=16, satir=1.4, **k):
         """Satır kaydırarak yazar, son satırın altındaki y'yi döndürür."""
-        g = {a: k[a] for a in ("agirlik", "genislik", "tip") if a in k}
+        g = {a: k[a] for a in ("agirlik", "tip") if a in k}
         for blok in s.split("\n"):
             su = ""
             for w in blok.split(" "):
@@ -131,23 +177,20 @@ class Tuval:
     # --- şekil başlığı ve kaynak etiketi
     def baslik_yaz(self, baslik, alt, tur, x=40, y=50):
         """tur: 'olcum' (gerçekten ölçüldü) | 'hesap' (ayar dosyasından) | 'senaryo' (kurgu)"""
-        self.yaz(x, y, baslik, 24, agirlik=700)
-        self.sar(x, y + 26, alt, self.en - 2 * x, 15.5, renk=SOLUK)
         ad = {"olcum": "Gerçek ölçüm", "hesap": "Ayardan hesap", "senaryo": "Senaryo"}[tur]
-        w = self.genislik(ad, 14, 600) + 24
+        w = self.genislik(ad, 16, 600) + 30
         X = self.en - x - w
-        if tur == "senaryo":
-            self.dik(X + 1, y - 20, w - 2, 26, "none", 13, f'stroke="{MUREKKEP}" stroke-width="1.5" stroke-dasharray="5 4"')
-            self.yaz(X + 12, y - 2, ad, 14, agirlik=600)
-        else:
-            self.dik(X, y - 21, w, 28, MUREKKEP if tur == "olcum" else karistir(MUREKKEP, KAGIT, 0.86), 14)
-            self.yaz(X + 12, y - 2, ad, 14, KAGIT if tur == "olcum" else MUREKKEP, 600)
+        self.yaz(x, y, baslik, 28, agirlik=700)
+        self.sar(x, y + 29, alt, self.en - 2 * x, 17, renk=LOS)
+        # ölçüm dolu, hesap çizgili, senaryo kesik çizgili
+        ek = "" if tur == "olcum" else f'stroke="{ISIK}" stroke-width="1.5"' + (' stroke-dasharray="6 4"' if tur == "senaryo" else "")
+        self.dik(X, y - 24, w, 32, ISIK if tur == "olcum" else "none", 16, ek)
+        self.yaz(X + 15, y - 2.5, ad, 16, ZEMIN if tur == "olcum" else ISIK, 600)
 
     def kaydet(self, ad: str):
         e = html.escape
         s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.en:g} {self.boy:g}" width="{self.en:g}" height="{self.boy:g}" role="img" aria-labelledby="b a">'
              f'<title id="b">{e(self.baslik)}</title><desc id="a">{e(self.aciklama)}</desc>'
-             + (f"<style>{self.stil}</style>" if self.stil else "")
              + f'<defs>{"".join(self.tanim)}</defs>{"".join(self.ic)}</svg>\n')
         GORSEL.mkdir(exist_ok=True)
         (GORSEL / f"{ad}.svg").write_text(s)
