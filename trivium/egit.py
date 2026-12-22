@@ -103,8 +103,8 @@ def egit(ad: str, adim: int | None = None, kaydet: bool = True):
         else:
             bpe = BPE.egit(egitim, a.sozluk)
             bpe.kaydet(yol)
-        ids, sids = np.array(bpe.kodla(egitim), dtype=np.int32), np.array(bpe.kodla(sinama), dtype=np.int32)
-        print(f"{len(ids):,} eğitim, {len(sids):,} sınama belirteci")
+        ids, sids = (np.array(bpe.kodla(m), dtype=np.int32) for m in (egitim, fira.ikiye_ayir(sinama)[0]))
+        print(f"{len(ids):,} eğitim, {len(sids):,} seçim belirteci")
 
         def getir():
             bas = nr.integers(0, len(ids) - a.baglam - 1, e["yigin"])
@@ -146,13 +146,18 @@ def egit(ad: str, adim: int | None = None, kaydet: bool = True):
             t.append(nn.losses.cross_entropy(model(mx.array(p[:, :-1])), mx.array(p[:, 1:]), reduction="mean").item())
         return {"kayip": round(float(np.mean(t)), 4)}
 
-    ornek_adimlari = {0, adim // 30, adim // 6, adim}
+    ornek_adimlari = {0, 40, 160}
     kayit = {"model": a.ad, "parametre": n, "adim": adim, "yigin": e["yigin"], "baglam": a.baglam,
              "donanim": donanim(), "kayip": [], "sinama": [], "ornekler": []}
 
+    aralik = max(20, adim // 25 // 20 * 20)
+    en_iyi = [math.inf, 0, None]  # seçim kaybı, adım, ağırlıklar (yalnız Fira)
+
     def fotograf(i):
-        if i % max(1, adim // 25) == 0 or i == adim:
+        if i % aralik == 0 or i == adim:
             s = sina()
+            if ad == "fira" and s["kayip"] < en_iyi[0]:
+                en_iyi[:] = [s["kayip"], i, tree_map(lambda p: p, model.parameters())]
             kayit["sinama"].append([i, s])
             print(f"  adım {i:>5}  sınama {s}", flush=True)
         if ad == "fira" and i in ornek_adimlari:
@@ -177,6 +182,12 @@ def egit(ad: str, adim: int | None = None, kaydet: bool = True):
         else:
             mx.async_eval(durum, birikim[-1])
     kayit["sure_sn"] = round(time.time() - bas - sinama_sn, 1)
+    if ad == "fira":  # ezber başlamadan önceki en iyi an saklanır
+        from .konus import uret
+
+        model.update(en_iyi[2])
+        kayit["en_iyi_adim"] = en_iyi[1]
+        kayit["ornekler"].append([en_iyi[1], uret(model, bpe, FIRA_ISTEM, 70, sicaklik=0.7, tohum=11, baglam=a.baglam)])
     print(f"  bitti: {kayit['sure_sn']} sn, son kayıp {kayit['kayip'][-1][1]}")
     if kaydet:
         yari = tree_map(lambda p: p.astype(mx.float16), model.parameters())

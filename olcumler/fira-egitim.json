@@ -1,0 +1,388 @@
+{
+ "model": "Fira-mini",
+ "parametre": 8319040,
+ "adim": 1000,
+ "yigin": 32,
+ "baglam": 256,
+ "donanim": "Apple M4",
+ "kayip": [
+  [
+   20,
+   8.4231
+  ],
+  [
+   40,
+   7.4864
+  ],
+  [
+   60,
+   7.0961
+  ],
+  [
+   80,
+   6.8988
+  ],
+  [
+   100,
+   6.6509
+  ],
+  [
+   120,
+   6.347
+  ],
+  [
+   140,
+   6.0454
+  ],
+  [
+   160,
+   5.8149
+  ],
+  [
+   180,
+   5.5933
+  ],
+  [
+   200,
+   5.3696
+  ],
+  [
+   220,
+   5.2024
+  ],
+  [
+   240,
+   4.9936
+  ],
+  [
+   260,
+   4.8884
+  ],
+  [
+   280,
+   4.7565
+  ],
+  [
+   300,
+   4.6379
+  ],
+  [
+   320,
+   4.5763
+  ],
+  [
+   340,
+   4.4552
+  ],
+  [
+   360,
+   4.3739
+  ],
+  [
+   380,
+   4.2995
+  ],
+  [
+   400,
+   4.2319
+  ],
+  [
+   420,
+   4.1679
+  ],
+  [
+   440,
+   4.0902
+  ],
+  [
+   460,
+   4.0434
+  ],
+  [
+   480,
+   3.9964
+  ],
+  [
+   500,
+   3.9562
+  ],
+  [
+   520,
+   3.8919
+  ],
+  [
+   540,
+   3.818
+  ],
+  [
+   560,
+   3.8076
+  ],
+  [
+   580,
+   3.7654
+  ],
+  [
+   600,
+   3.6934
+  ],
+  [
+   620,
+   3.6669
+  ],
+  [
+   640,
+   3.6123
+  ],
+  [
+   660,
+   3.577
+  ],
+  [
+   680,
+   3.5797
+  ],
+  [
+   700,
+   3.514
+  ],
+  [
+   720,
+   3.4714
+  ],
+  [
+   740,
+   3.4653
+  ],
+  [
+   760,
+   3.4238
+  ],
+  [
+   780,
+   3.4149
+  ],
+  [
+   800,
+   3.3693
+  ],
+  [
+   820,
+   3.3815
+  ],
+  [
+   840,
+   3.3152
+  ],
+  [
+   860,
+   3.2934
+  ],
+  [
+   880,
+   3.2872
+  ],
+  [
+   900,
+   3.2584
+  ],
+  [
+   920,
+   3.2374
+  ],
+  [
+   940,
+   3.2447
+  ],
+  [
+   960,
+   3.2251
+  ],
+  [
+   980,
+   3.2049
+  ],
+  [
+   1000,
+   3.2476
+  ]
+ ],
+ "sinama": [
+  [
+   0,
+   {
+    "kayip": 8.8257
+   }
+  ],
+  [
+   40,
+   {
+    "kayip": 7.1949
+   }
+  ],
+  [
+   80,
+   {
+    "kayip": 6.7372
+   }
+  ],
+  [
+   120,
+   {
+    "kayip": 6.1489
+   }
+  ],
+  [
+   160,
+   {
+    "kayip": 5.7013
+   }
+  ],
+  [
+   200,
+   {
+    "kayip": 5.3067
+   }
+  ],
+  [
+   240,
+   {
+    "kayip": 5.0588
+   }
+  ],
+  [
+   280,
+   {
+    "kayip": 4.8688
+   }
+  ],
+  [
+   320,
+   {
+    "kayip": 4.7464
+   }
+  ],
+  [
+   360,
+   {
+    "kayip": 4.6139
+   }
+  ],
+  [
+   400,
+   {
+    "kayip": 4.5501
+   }
+  ],
+  [
+   440,
+   {
+    "kayip": 4.4651
+   }
+  ],
+  [
+   480,
+   {
+    "kayip": 4.4209
+   }
+  ],
+  [
+   520,
+   {
+    "kayip": 4.36
+   }
+  ],
+  [
+   560,
+   {
+    "kayip": 4.3183
+   }
+  ],
+  [
+   600,
+   {
+    "kayip": 4.276
+   }
+  ],
+  [
+   640,
+   {
+    "kayip": 4.2529
+   }
+  ],
+  [
+   680,
+   {
+    "kayip": 4.2218
+   }
+  ],
+  [
+   720,
+   {
+    "kayip": 4.2045
+   }
+  ],
+  [
+   760,
+   {
+    "kayip": 4.1893
+   }
+  ],
+  [
+   800,
+   {
+    "kayip": 4.1841
+   }
+  ],
+  [
+   840,
+   {
+    "kayip": 4.1679
+   }
+  ],
+  [
+   880,
+   {
+    "kayip": 4.167
+   }
+  ],
+  [
+   920,
+   {
+    "kayip": 4.1609
+   }
+  ],
+  [
+   960,
+   {
+    "kayip": 4.1521
+   }
+  ],
+  [
+   1000,
+   {
+    "kayip": 4.1515
+   }
+  ]
+ ],
+ "ornekler": [
+  [
+   0,
+   "al esasGelinGelin 336uy üzerineımızaeminGelin Oğlan sebây yine hakkında üzerineencer Rumeli gelinuna şinemiva Rumeli canımâde kök Rumeliuna Rumeli canım tel içine dermanadanınnınnınnınindekiindekiindeki muhaber olabil dilber dermanevhevhevhevhDünyaDünyavaçek L belki belkiva kök Kara muhaber dilberindekiemin telindekiuh Mahnınnın"
+  ],
+  [
+   40,
+   ",,,leril,,,,,,.,, ve, da,,,.,,,un,.,,,,, s..,,,,..,,,,, veen,,,,, ve,k ve.,m,\n, ve,..,, bir"
+  ],
+  [
+   160,
+   " v-i Milliyeil idi. Bu, Tevîây-i Hukuk-i Temsiliye'daki, \"kâm-i nazar-i Esasiye namına, Mâril-i nazar-i âliye-i nazar-i Esasiye't-i İslâm'l-mât-i umumiyinde bir heyet-i nazar"
+  ],
+  [
+   1000,
+   " İstanbul'da, İstanbul'da, İstanbul'daki teşkilât ve icrââtını da teşkilât-ı umumiye-i iktisadiye'yi takip ederek, Müslümanların tevkif ve hürriyet ve kabil-i icâbet ve mübadelenin vekili ve dediği gibi bir hakikate göre"
+  ]
+ ],
+ "sure_sn": 576.3,
+ "en_iyi_adim": 1000
+}

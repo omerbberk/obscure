@@ -77,7 +77,8 @@ def lyra_olc():
 
 def fira_olc():
     a, m, b = ac("fira")
-    egitim, sinama = fira.metin()
+    egitim, ayrilmis = fira.metin()
+    sinama = fira.ikiye_ayir(ayrilmis)[1]
     ids, L, top, n = np.array(b.kodla(sinama)), a.baglam, 0.0, 0
     for i in range(0, len(ids) - 1, 16 * L):
         p = [ids[j : j + L + 1] for j in range(i, min(i + 16 * L, len(ids) - L - 1), L)]

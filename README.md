@@ -4,18 +4,24 @@
 
 Üç uzman dil modeli, tek mimari. **Tattiana** siber güvenlikte, **Lyra** devre, çip ve matematikte, **Fira** sanat, edebiyat ve tarihte uzman.
 
-> **Hangisi gerçek?** Trivium bir konsept projedir. Üçüncü kuşak devler (114 B, 1,01 T, 59 B) çalışan bir mimari ve ayar dosyası olarak var, eğitilmiş ağırlıkları yok. Üç yıllık eğitim geçmişi de senaryodur. Mini modeller ise gerçek: şu an bir Apple M4'te sıfırdan eğitiliyorlar, ağırlıkları ve ölçümleri eğitim bitince bu depoya eklenecek. Her grafiğin sağ üstünde hangisi olduğu yazar: `Gerçek ölçüm`, `Ayardan hesap` ya da `Senaryo`.
+> **Hangisi gerçek?** Trivium bir konsept projedir. Üçüncü kuşak devler (114 B, 1,01 T, 59 B) çalışan bir mimari ve ayar dosyası olarak var, eğitilmiş ağırlıkları yok. Üç yıllık eğitim geçmişi de senaryodur. Mini modeller ise gerçek: bir Apple M4'te sıfırdan eğitildiler, ağırlıkları bu depoda ve hemen çalışıyorlar. Her grafiğin sağ üstünde hangisi olduğu yazar: `Gerçek ölçüm`, `Ayardan hesap` ya da `Senaryo`.
 
-## Dene
-
-_Ağırlıklar eklendiğinde çalışır._
+## Hemen dene
 
 ```bash
 uv venv && uv pip install -e .
 
 .venv/bin/python -m trivium.konus lyra "R1=12 R2=6 paralel=?"
-.venv/bin/python -m trivium.konus fira "Efendiler,"
+.venv/bin/python -m trivium.konus fira "Efendiler," --uzunluk 40
 .venv/bin/python -m trivium.konus tattiana < ornekler/gunluk.txt
+```
+
+Bu üç komutun çıktısı:
+
+```text
+12*6=72;12+6=18;72/18=4ohm
+Efendiler, İstanbul'da ve teşkilât-ı milliye vezâif ve tecziyatın yüksek bir şeklinin en küçük bir ve enzâr-ı harbiye, mükemmel olan hükümet-
+kaba_kuvvet 203.0.113.77
 ```
 
 Apple Silicon gerekir, çünkü modeller [MLX](https://github.com/ml-explore/mlx) ile çalışır.
@@ -49,17 +55,27 @@ Dev ve mini modeller aynı dosyadan kurulur: [`trivium/model.py`](trivium/model.
 
 ## Mini modeller ne yapabiliyor
 
+<img src="gorseller/mini-kayip.svg" alt="Üç mini modelin eğitim kaybı" width="100%">
+
 ### Tattiana-mini
 
-_Eğitim sürüyor, ölçümler bitince eklenecek._
+Yedi satırlık bir günlük penceresi okur, kararı ve kaynak adresini yazar. 1200 yeni pencerenin 1199'unda karar, 1198'inde karar ve adres birlikte doğru. Günlükler üretilmiş ve biçimleri sabit, o yüzden bu oran gerçek bir sunucu için söz değildir.
+
+<img src="gorseller/tattiana-dikkat.svg" alt="Tattiana-mini'nin günlük satırları üzerindeki dikkat dağılımı" width="100%">
+<img src="gorseller/tattiana-karar.svg" alt="Tattiana-mini'nin altı sınıflı karar tablosu" width="100%">
 
 ### Lyra-mini
 
-_Eğitim sürüyor, ölçümler bitince eklenecek._
+Eğitimde görmediği soruları ara adımlarıyla çözer. Mantık ve türevde hatasız, çok basamaklı çarpma ve bölmede hâlâ yanılıyor: `28*28=784;784*16=12584W` (doğrusu 12544).
+
+<img src="gorseller/lyra-ogrenme.svg" alt="Lyra-mini'nin yedi konuda eğitim boyunca doğruluk oranı" width="100%">
+<img src="gorseller/lyra-uzman.svg" alt="Lyra-mini'de konulara göre uzman payı" width="100%">
 
 ### Fira-mini
 
-_Eğitim sürüyor, ölçümler bitince eklenecek._
+Verilen başlangıcı Nutuk, divan ve türkü sesiyle sürdürür. Görmediği metinde harf başına 1,90 bit harcıyor; aynı eğitim metnini gören `xz` sıkıştırıcısı 2,25 bit. Ses tutuyor, anlam çoğu zaman tutmuyor.
+
+<img src="gorseller/fira-ornek.svg" alt="Fira-mini'nin eğitimin dört anında yazdığı metinler" width="100%">
 
 ## Üç yılın hikâyesi
 
@@ -86,8 +102,8 @@ for f in kapak senaryo olcum; do PYTHONPATH=.:araclar .venv/bin/python araclar/g
 | [`trivium/`](trivium) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet |
 | [`trivium/veri/`](trivium/veri) | Üç modelin veri üreticileri |
 | [`ayarlar/`](ayarlar) | Dokuz dev, üç mini model ayarı |
-| [`agirliklar/`](agirliklar) | Mini modellerin ağırlıkları (eğitim sürüyor) |
-| [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınama sonuçları (eğitim sürüyor) |
+| [`agirliklar/`](agirliklar) | Mini modellerin eğitilmiş ağırlıkları |
+| [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınama sonuçları |
 | [`senaryo/`](senaryo) | Kurgu takvim, tek dosya |
 | [`araclar/`](araclar) | Görselleri çizen kod |
 

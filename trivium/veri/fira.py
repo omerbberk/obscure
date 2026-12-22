@@ -86,8 +86,14 @@ def kur() -> list[tuple[str, str]]:
     return eserler
 
 
+def ikiye_ayir(sinama: str) -> tuple[str, str]:
+    """(seçim, sınama). Eğitimin nerede duracağı seçim yarısıyla belirlenir, sonuç diğer yarıda ölçülür."""
+    s = sinama.split(AYRAC)
+    return AYRAC.join(s[::2]), AYRAC.join(s[1::2])
+
+
 def metin() -> tuple[str, str]:
-    """(eğitim, sınama). Eserler bölünmez: bir sayfa ya eğitimdedir ya sınamada."""
+    """(eğitim, ayrılmış). Eserler bölünmez: bir sayfa ya eğitimdedir ya ayrılmış kısımda."""
     e, s = HAM / "fira-egitim.txt", HAM / "fira-sinama.txt"
     if not e.exists():
         eserler = kur()

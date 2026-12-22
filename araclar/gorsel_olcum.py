@@ -24,18 +24,19 @@ def kayip():
     t.baslik_yaz("Mini modellerin eğitim kaybı", f"{E['lyra']['donanim']} üzerinde. Logaritmik ölçek; Tattiana ve Lyra'da yalnız cevap belirteçlerinin kaybı.", "olcum")
     for i, a in enumerate(SIRA):
         e, x0 = E[a], 90 + i * 380
-        en, y0, y1 = 290, 400, 170
-        alt = -4 if min(q for _, q in e["kayip"]) < 1e-3 else -3
+        en, y0, y1 = 250, 400, 178
+        enaz = min(q for _, q in e["kayip"])
+        alt = 0 if enaz > 1 else -4 if enaz < 1e-3 else -3
         Y = lambda v: y0 + (y1 - y0) * (math.log10(max(v, 10.0**alt)) - alt) / (1 - alt)
-        for p in range(alt, 2):
-            t.cizgi(x0, Y(10.0**p), x0 + en, Y(10.0**p))
-            t.yaz(x0 - 10, Y(10.0**p) + 5, tr(10.0**p, max(0, -p)), 14, SOLUK, hiza="sag", tablo=True)
+        for v in [1, 2, 5, 10] if alt == 0 else [10.0**p for p in range(alt, 2)]:
+            t.cizgi(x0, Y(v), x0 + en, Y(v))
+            t.yaz(x0 - 10, Y(v) + 5, tr(v, max(0, -math.floor(math.log10(v)))), 14, SOLUK, hiza="sag", tablo=True)
         p = [(x0 + en * s / e["adim"], Y(v)) for s, v in yumusat(e["kayip"])]
         t.yol("M" + "L".join(f"{q:.1f} {w:.1f}" for q, w in p), "none", RENK[a], 2)
         t.daire(*p[-1], 6, KAGIT)
         t.daire(*p[-1], 4, RENK[a])
         son = yumusat(e["kayip"])[-1][1]
-        t.yaz(p[-1][0], p[-1][1] - 14, tr(son, 2 if son > 0.1 else 3), 15.5, agirlik=650, hiza="sag")
+        t.yaz(p[-1][0] + 11, p[-1][1] + 5, tr(son, 2 if son > 0.1 else 4), 15, agirlik=650)
         t.yaz(x0, 134, e["model"], 18, agirlik=700)
         t.yaz(x0, 155, f"{tr(e['parametre'] / 1e6, 1)} M parametre, {tr(e['sure_sn'] / 60)} dakika", 14.5, SOLUK)
         t.yaz(x0, 424, "0", 14, SOLUK)
@@ -46,7 +47,7 @@ def kayip():
 def lyra_ogrenme():
     e, s = oku("lyra-egitim"), oku("lyra-sinama")
     g = sorted(s["gorev"], key=lambda q: -s["tam_dogru"][q])
-    t = Tuval(1200, 560, "Lyra-mini konuları hangi sırayla öğrendi", ", ".join(f"{GOREVLER[q]} yüzde {s['tam_dogru'][q] * 100:.0f}" for q in g))
+    t = Tuval(1200, 560, "Lyra-mini konuları hangi sırayla öğrendi", ", ".join(f"{GOREVLER[q]} yüzde {int(s['tam_dogru'][q] * 100 + 0.5)}" for q in g))
     t.baslik_yaz("Lyra-mini konuları hangi sırayla öğrendi", "Eğitimde hiç görmediği sorularda, ara adımlar dahil harfi harfine doğru cevap oranı.", "olcum")
     for i, q in enumerate(g):
         x0, y1 = 60 + (i % 4) * 285, 158 + (i // 4) * 200
@@ -60,13 +61,13 @@ def lyra_ogrenme():
         t.yol("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in p) + f"L{x0 + en} {y1 + boy}L{x0} {y1 + boy}Z", RENK["lyra"], ek='opacity=".1"')
         t.yol("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in p), "none", RENK["lyra"], 2)
         t.yaz(x0, y1 - 14, GOREVLER[q], 16.5, agirlik=650)
-        t.yaz(x0 + en, y1 - 14, f"%{s['tam_dogru'][q] * 100:.0f}", 16.5, agirlik=650, hiza="sag")
+        t.yaz(x0 + en, y1 - 14, f"%{int(s['tam_dogru'][q] * 100 + 0.5)}", 16.5, agirlik=650, hiza="sag")
         t.yaz(x0, y1 + boy + 20, "0", 13, SOLUK)
         t.yaz(x0 + en, y1 + boy + 20, f"{tr(e['adim'])} adım", 13, SOLUK, hiza="sag")
     x = 60 + 3 * 285
     t.yaz(x, 378, "Sağ üstteki sayı", 14.5, SOLUK)
-    t.yaz(x, 398, "eğitim bittikten sonra ayrı", 14.5, SOLUK)
-    t.yaz(x, 418, "bir kümede ölçüldü.", 14.5, SOLUK)
+    t.yaz(x, 398, "eğitim bitince, konu başına", 14.5, SOLUK)
+    t.yaz(x, 418, "en çok 200 soruyla ölçüldü.", 14.5, SOLUK)
     return t.kaydet("lyra-ogrenme")
 
 
@@ -142,7 +143,7 @@ def tattiana_dikkat():
 
 def fira_ornek():
     e = oku("fira-egitim")
-    t = Tuval(1200, 520, "Fira-mini yazmayı öğrenirken", " | ".join(f"{a}. adım: {' '.join(m.split())[:160]}" for a, m in e["ornekler"]))
+    t = Tuval(1200, 440, "Fira-mini yazmayı öğrenirken", " | ".join(f"{a}. adım: {' '.join(m.split())[:160]}" for a, m in e["ornekler"]))
     t.baslik_yaz("Fira-mini yazmayı öğrenirken", "Aynı istem (\"Efendiler,\"), aynı tohum, dört ayrı an. Metinler düzeltilmedi.", "olcum")
     en = 256
     for i, (a, m) in enumerate(e["ornekler"]):
@@ -163,9 +164,9 @@ def fira_ornek():
         satir, y = "", 178
         for w in su + [None]:
             if w is None or (satir and t.genislik(satir + " " + w, 15.5) > en):
-                if y > 484:
+                if y > 418:
                     break
-                t.yaz(x, y, satir + (" …" if y + 23 > 484 and w else ""), 15.5)
+                t.yaz(x, y, satir + (" …" if y + 23 > 418 and w else ""), 15.5)
                 y, satir = y + 23, w or ""
             else:
                 satir = f"{satir} {w}".strip()
