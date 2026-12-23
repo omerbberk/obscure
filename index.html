@@ -35,7 +35,8 @@
         <p class="soz">Siber güvenlik, devre ve edebiyat için üç dil modeli. Tarayıcında çalışır, çalışırken içini gösterir.</p>
         <p class="eylem">
           <a class="dugme" href="#tattiana">Modelleri dene</a>
-          <a class="filmi-ac" href="film/obscure.mp4" data-film><svg class="o" aria-hidden="true"><use href="#o"/></svg><span class="bag">Filmi izle</span></a>
+          <a class="filmi-ac" href="film/obscure.mp4" data-film="tr"><svg class="o" aria-hidden="true"><use href="#o"/></svg><span class="bag">Filmi izle</span></a>
+          <a class="bag" href="film/obscure-en.mp4" hreflang="en" data-film="en">İngilizce film</a>
           <a class="bag" href="https://github.com/omerbberk/obscure">Kaynak kod</a>
         </p>
       </div>
@@ -172,17 +173,17 @@ uv venv &amp;&amp; uv pip install -e .
   <footer>
     <svg class="o" aria-hidden="true"><use href="#o"/></svg>
     <p>Obscure, Ömer Barış Berk'in konsept projesi. <a href="https://github.com/omerbberk/obscure">github.com/omerbberk/obscure</a></p>
-    <p>Fira'nın metinleri <a href="https://tr.wikisource.org">Vikikaynak</a>'tan. Yazı tipleri Instrument Sans, Archivo ve IBM Plex Mono (SIL OFL). 3B sahne <a href="https://threejs.org">Three.js</a> (MIT). Filmin müziği Grieg'in "Sabah"ı, Musopen Senfoni Orkestrası; <a href="film/KAYNAKLAR.md">görüntü kaynakları</a>.</p>
+    <p>Fira'nın metinleri <a href="https://tr.wikisource.org">Vikikaynak</a>'tan. Yazı tipleri Instrument Sans, Archivo ve IBM Plex Mono (SIL OFL). 3B sahne <a href="https://threejs.org">Three.js</a> (MIT). Filmlerin müziği Grieg'in "Sabah"ı ve Beethoven'ın Egmont Uvertürü, Musopen kayıtları; <a href="film/KAYNAKLAR.md">görüntü kaynakları</a>.</p>
   </footer>
 </div>
 
 <dialog class="film" aria-labelledby="film-not">
   <header>
     <svg class="o" aria-hidden="true"><use href="#o"/></svg>
-    <p id="film-not"><b>Konsept film.</b> Anlattığı tek akıl kurgu; gerçek olan, bu sayfadaki üç küçük model.</p>
+    <p id="film-not"><b>Konsept film.</b> <span></span></p>
     <button class="bag" type="button" data-kapat>Kapat</button>
   </header>
-  <video controls playsinline autofocus tabindex="0" preload="none" aria-label="72 saniyelik film. Yazılı ve müzikli, konuşma yok."></video>
+  <video controls playsinline autofocus tabindex="0" preload="none"></video>
 </dialog>
 </body>
 </html>

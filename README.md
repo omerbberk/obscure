@@ -8,7 +8,7 @@ Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*):
 
 Üç model de fansız bir MacBook Air'de sıfırdan, **toplam 37 dakikada** eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
 
-<p align="center"><a href="film/obscure.mp4"><img src="film/afis.jpg" alt="Film afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="100%"></a><br><b><a href="film/obscure.mp4">Filmi izle</a></b>, 72 saniye. Konsept film: anlattığı tek akıl kurgu.</p>
+<p align="center"><a href="film/obscure.mp4"><img src="film/afis.jpg" alt="Türkçe filmin afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="49%"></a> <a href="film/obscure-en.mp4"><img src="film/afis-en.jpg" alt="İngilizce filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="49%"></a><br><b><a href="film/obscure.mp4">Filmi izle</a></b> · <b><a href="film/obscure-en.mp4">İngilizce film</a></b>, ikisi de 72 saniye. Konsept filmler: Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu, küçük hâlleri bu depoda.</p>
 
 ## Kullanım
 
@@ -72,7 +72,7 @@ Nutuk'tan türküye eski metinlerin sesini öğrendi; verdiğin başlangıcı o 
 Obscure bir konsept proje. İki parçası var ve her grafiğin sağ üstünde hangisi olduğu yazar:
 
 - **Gerçek:** mini modeller, ağırlıkları, ölçümleri ve tarayıcıda gördüğün her ışık.
-- **Senaryo:** üçüncü kuşak devler (114 B, 1,01 T ve 59 B parametre), üç yıllık eğitim geçmişi ve film. Devlerin mimarisi ve ayar dosyası var, eğitilmiş ağırlığı yok.
+- **Senaryo:** üçüncü kuşak devler (114 B, 1,01 T ve 59 B parametre), üç yıllık eğitim geçmişi ve iki film. Devlerin mimarisi ve ayar dosyası var, eğitilmiş ağırlığı yok.
 
 <img src="gorseller/olcek.svg" alt="Lyra 3, Tattiana 3, Fira 3 ve Lyra-mini aynı ölçekte kareler olarak" width="100%">
 <img src="gorseller/takvim.svg" alt="Üç modelin üç yıllık eğitim takvimi, senaryo" width="100%">
@@ -128,7 +128,7 @@ node araclar/resim_al.mjs                    # 3B görseller, kurulumu dosyanın
 | [`ayarlar/`](ayarlar) | Dokuz dev, üç mini model ayarı |
 | [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınama sonuçları |
 | [`senaryo/`](senaryo) | Kurgu takvim, tek dosya |
-| [`film/`](film) | Konsept film ve [kaynakları](film/KAYNAKLAR.md) |
+| [`film/`](film) | İki konsept film ve [kaynakları](film/KAYNAKLAR.md) |
 | [`araclar/`](araclar) | Görselleri ve sayfa verisini üreten kod |
 
 ## Veri

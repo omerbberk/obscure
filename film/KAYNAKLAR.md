@@ -1,6 +1,8 @@
-# Filmin kaynakları
+# Filmlerin kaynakları
 
-`obscure.mp4`, 72 saniyelik bir konsept film. Anlattığı "her şeyi bilen tek akıl" kurgudur; gerçek olan, bu depodaki üç küçük modeldir. `obscure-720.mp4` aynı filmin telefon için küçük boyu.
+İki film de 72 saniyelik birer konsept. Anlattıkları "her şeyi bilen tek akıl" ile Tattiana, Lyra ve Fira'nın orada yaptıkları kurgudur; gerçek olan, bu depodaki üç küçük modeldir. Adı `-720` ile biten dosyalar aynı filmlerin telefon için küçük boyu.
+
+## Türkçe film: `obscure.mp4`
 
 **Müzik:** Edvard Grieg, Peer Gynt Süiti No. 1, "Sabah". Musopen Senfoni Orkestrası, [kamu malı kayıt](https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac). Filmde 1,10 kat hızlı çalar.
 
@@ -43,3 +45,51 @@
 | [Gün batımında kitap okuyan çocuk](https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-04-10_%28Unsplash%29.jpg) | Aaron Burden | CC0 |
 
 **Yazı tipleri:** Instrument Sans ve Archivo (SIL Open Font License).
+
+## İngilizce film: `obscure-en.mp4`
+
+**Müzik:** Ludwig van Beethoven, Egmont Uvertürü, Op. 84. Musopen, [kamu malı kayıt](https://archive.org/details/MusopenCollectionAsFlac). 72 saniyeye kurgulandı.
+
+**Film çekimleri:** hepsi kırpıldı, renklendirildi ve 35 mm film görünümü verildi. ABD kamu kurumlarının görüntüleri, bu kurumların projeyi desteklediği anlamına gelmez.
+
+| Görüntü | Kimden | Lisans |
+|---|---|---|
+| [Hekim muayenesi, eğitim filmi TF8-4903, 1974](https://archive.org/details/gov.dod.dimoc.65023) | ABD Ordusu | CC0 |
+| [Mercan resifi](https://www.usgs.gov/media/videos) | U.S. Geological Survey | Kamu malı |
+| [Yosun ormanı ve fok, Channel Islands](https://www.channelislands.noaa.gov/media/videos/cinms-broll-no-logos.mp4) | NOAA | Kamu malı |
+| [Kambur balina](https://videos.fisheries.noaa.gov/detail/video/3911325489001/b-roll:-humpback-whales-and-behavior) | NOAA Fisheries | Kamu malı |
+| [Kayıt yazıcısı, devre panosu ve gün ağacı, "The Power to Serve", 1957](https://archive.org/details/PowertoS1957) | Prelinger Arşivi | Kamu malı |
+| [Sarsıntı, martılar, kent ve fırtınalı deniz, San Fernando depremi filmi](https://archive.org/details/car_000104) | Internet Archive | Kamu malı |
+| [Alaska depremi, "Magnitude 9.2"](https://www.usgs.gov/media/videos) | U.S. Geological Survey | Kamu malı |
+| [San Francisco depreminden sonra, 1906](https://archive.org/details/chi_000029) | Internet Archive | Kamu malı |
+| [Kumsalda koşan çocuk, Carmel, 1955](https://archive.org/details/cubanc_000043) | Brower ailesinin ev filmi | Kamu malı |
+| Aile sahneleri: [1](https://archive.org/details/castaoca_000129), [2](https://archive.org/details/castaoca_000157), [3](https://archive.org/details/castaoca_000130), [4](https://archive.org/details/castaoca_000144), [5](https://archive.org/details/castaoca_000147) | Clark ailesinin ev filmleri | Kamu malı |
+| [Danse serpentine, 1897](https://commons.wikimedia.org/wiki/File:Danse_serpentine_%28Lumière,_1897%29.webm) | Lumière | Kamu malı |
+| [Bilgisayar odası, radar, saat ve kumanda panosu, "On Guard! The Story of SAGE", 1956](https://archive.org/details/OnGuard1956) | Internet Archive | Kamu malı |
+| [İyon motoru denemesi, 2022](https://images.nasa.gov/details/ignition) | NASA | Kamu malı |
+| [Death Valley kumulları](https://www.nps.gov/nps-audiovideo/legacy/deva/59981D55-ADAE-9906-71049E116C8A0EC7/deva-SandDunesBRoll_1280x720.mp4) | National Park Service | Kamu malı |
+| [Kır çiçekleri](https://www.nps.gov/nps-audiovideo/audiovideo/a4efd759-c4a8-49b2-9dac-d94be38fb7921080p.mp4) | National Park Service | Kamu malı |
+| [Devre kartı onarımı, Airborne Innovation Lab](https://www.dvidshub.net/video/962441) | SSG Cory Reese, DVIDS | Kamu malı |
+| [Conemaugh Barajı'nın kapakları](https://www.dvidshub.net/video/918095) | Michel Sauret, DVIDS | Kamu malı |
+| [Döküm, RIA-JMTC](https://www.dvidshub.net/video/959995) | Kendall Swank, DVIDS | Kamu malı |
+| [Köprünün altından geçen sahil güvenlik gemisi Munro](https://www.dvidshub.net/video/518244) | PO2 Adam Stanton, DVIDS | Kamu malı |
+| [Kemancı, yalnız görüntü](https://commons.wikimedia.org/wiki/File:ELGAR_Introduction_and_Allegro_for_Strings,_Op._47_-_%EF%BC%82The_President%27s_Own%EF%BC%82_United_States_Marine_Band.webm) | "The President's Own" United States Marine Band | Kamu malı |
+
+**Fotoğraflar:** HeLa hücreleri, öncü hücreler, kanser hücreleri, göz, Karina Bulutsusu, Fermat'nın portresi, çivi yazılı tablet, hiyeroglif kabartma, Güneş, İber Yarımadası, yörüngeden gün doğumu, protein kristalleri, aerojel ve siyanotip yukarıdaki tablodan. Bu filmde ayrıca:
+
+| Görüntü | Kimden | Lisans |
+|---|---|---|
+| [Pensacola Deniz Hastanesi'nde ilaç](https://commons.wikimedia.org/wiki/File:Electronic_prescriptions_now_accepted_at_Naval_Hospital_Pensacola_011713-N-KA456-002.jpg) | Jason Bortz, U.S. Navy | Kamu malı |
+| [Dolunay, Ağustos 2024](https://images.nasa.gov/details/MAF_20240819_SuperBlueMoon01) | Michael DeMocker, NASA | Kamu malı |
+| [Diophantus'un Arithmetica'sı, Vaticanus graecus 191](https://commons.wikimedia.org/wiki/File:Diophantus,_Arithmetica,_Vaticanus_graecus_191.jpg) | Wikimedia Commons | Kamu malı |
+| [Kongre Kütüphanesi'nin okuma salonu](https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg) | Carol M. Highsmith | Kamu malı |
+| [Bombay Beach'te çatlamış çamur](https://commons.wikimedia.org/wiki/File:FEMA_-_43179_-_Mud_deposit_at_Bombay_Beach_in_California.jpg) | Adam Dubrowa, FEMA | Kamu malı |
+| [Kaliforniya gelinciği](https://commons.wikimedia.org/wiki/File:California_Poppy_%28Eschscholzia_californica%29_in_Gila_River_Valley.jpg) | Kollibri1969 | CC0 |
+| [Enigma rotorları](https://commons.wikimedia.org/wiki/File:Operational_rotors_-_National_Cryptologic_Museum_-_DSC07778.JPG) | Daderot | CC0 |
+| [Servili Buğday Tarlası](https://www.metmuseum.org/art/collection/search/436535) | Vincent van Gogh, The Metropolitan Museum of Art | CC0 |
+| [Gün batımında Goldstone radarı](https://images.nasa.gov/details/PIA26150) | NASA/JPL-Caltech | Kamu malı |
+| [Piri Reis'in Venedik haritası](https://commons.wikimedia.org/wiki/File:Венеция._План_1525г_с_араб._Piri_Reis_big_fddec.jpg) | Piri Reis | Kamu malı |
+
+Kara delik görüntüsü kodla çizildi.
+
+**Yazı tipleri:** Source Serif 4, Archivo, JetBrains Mono, Inter, Instrument Sans, Great Vibes, Cinzel ve Cinzel Decorative (SIL Open Font License).

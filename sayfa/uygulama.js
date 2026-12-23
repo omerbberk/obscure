@@ -115,22 +115,39 @@ async function kayitCal() {
 }
 
 // --- film --------------------------------------------------------------------
+const FILMLER = {
+  tr: { genis: 'film/obscure.mp4', dar: 'film/obscure-720.mp4', afis: 'film/afis.jpg',
+    not: 'Anlattığı tek akıl kurgu; gerçek olan, bu sayfadaki üç küçük model.',
+    etiket: '72 saniyelik film. Türkçe yazılı ve müzikli, konuşma yok.' },
+  en: { genis: 'film/obscure-en.mp4', dar: 'film/obscure-en-720.mp4', afis: 'film/afis-en.jpg',
+    not: 'Tattiana, Lyra ve Fira\'nın filmde yaptıkları kurgu; gerçek olan, bu sayfadaki küçük hâlleri.',
+    etiket: '72 saniyelik film. İngilizce yazılı ve müzikli, konuşma yok.' },
+};
 const film = $('.film'), video = $('video', film);
-let kapaniyor = false;
+let kapaniyor = false, takili = null; // takili: oynatıcıdaki film
 
-function filmAc(e) {
+function filmTak(ad) {
+  if (takili === ad && !video.error) return;
+  if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+  const f = FILMLER[takili = ad];
+  $('#film-not span').textContent = f.not;
+  video.setAttribute('aria-label', f.etiket);
+  video.removeAttribute('poster');
+  video.src = new URL(dar.matches ? f.dar : f.genis, kok);
+}
+function filmAc(e, ad = e.currentTarget.dataset.film) {
   if (e?.metaKey || e?.ctrlKey || e?.shiftKey) return; // yeni sekmede açmak isteyen dosyayı görür
   e?.preventDefault();
   if (film.open) return;
   const o = $(bolge === 'giris' ? '.logo circle' : '.amblem').getBoundingClientRect();
   film.style.setProperty('--fx', `${o.x + o.width / 2}px`);
   film.style.setProperty('--fy', `${o.y + o.height / 2}px`);
-  if (!video.src || video.error) video.src = new URL(dar.matches ? 'film/obscure-720.mp4' : 'film/obscure.mp4', kok);
+  filmTak(ad);
   film.showModal();
   film.getBoundingClientRect(); // kapalı hâli çizilsin ki geçiş oradan başlasın
   film.classList.add('acik');
   odaIsle();
-  video.play().catch(() => { video.poster = new URL('film/afis.jpg', kok); }); // tarayıcı izin vermedi: afiş ve oynat düğmesi
+  video.play().catch(() => { video.poster = new URL(FILMLER[ad].afis, kok); }); // tarayıcı izin vermedi: afiş ve oynat düğmesi
 }
 async function filmKapat() {
   if (!film.open || kapaniyor) return;
@@ -155,11 +172,13 @@ video.addEventListener('error', async () => {
   try {
     const c = await fetch(yol);
     if (!c.ok) throw new Error(`${yol}: ${c.status}`);
-    video.src = URL.createObjectURL(await c.blob());
+    const dosya = await c.blob();
+    if (video.src !== yol) return; // indirirken öteki film açıldı
+    video.src = URL.createObjectURL(dosya);
     if (film.open) await video.play();
   } catch (h) { if (h.name !== 'NotAllowedError') console.error(h); }
 });
-if (location.hash === '#film') filmAc();
+if (/^#film(-en)?$/.test(location.hash)) filmAc(null, location.hash === '#film' ? 'tr' : 'en');
 
 // Sabit logo: girişte gizli, aydınlık bölümde koyu
 const amblem = $('.amblem');
