@@ -114,7 +114,6 @@ figcaption { margin-top: 26px; min-height: 80px; max-width: 34em; text-align: ce
 .adimlar .yanlis::after { color: #b3261e; }
 .metin { font-size: 20px; line-height: 1.5; color: var(--gri); white-space: pre-line; overflow-wrap: anywhere; min-height: 9em; }
 .metin span { color: var(--murekkep); }
-.sinir { margin-top: 24px; max-width: 36em; font-size: 15px; line-height: 1.5; color: var(--gri); }
 
 .sema { display: block; width: 100%; max-width: 430px; margin: 4px 0 0 -8px; }
 .sema text { fill: currentColor; font: 500 15px "Instrument Sans", sans-serif; }
@@ -178,7 +177,6 @@ html:has(.film[open]) { overflow: hidden; }
   figcaption { margin-top: 16px; min-height: 0; }
   .sonuc { order: 4; margin-top: 18px; }
   .deney { order: 5; margin-top: 22px; }
-  .sinir { order: 6; margin-top: 18px; }
   .secim label { min-height: 44px; }
   .defter textarea, .vurgu { font-size: 12.5px; }
   .soru input, .soru textarea { font-size: 16px; }
