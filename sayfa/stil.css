@@ -133,10 +133,9 @@ figcaption { margin-top: 26px; min-height: 80px; max-width: 34em; text-align: ce
 /* --- aşağısı: solda başlık, sağda içerik --- */
 .bolum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: clamp(40px, 6.5vw, 120px); max-width: var(--en); margin: 0 auto; padding: clamp(72px, 12vh, 140px) var(--kenar) 0; }
 .bolum .ozet { max-width: 34em; }
-.goz { margin-top: 8svh; }
+.goz { position: relative; margin-top: 8svh; }
 .goz img { display: block; width: 100%; height: min(64svh, 60vw); object-fit: cover; }
-.goz .bolum { padding-top: clamp(32px, 5vh, 56px); }
-.goz .dugme { margin-top: 26px; }
+.goz > div { position: absolute; inset: auto 0 clamp(24px, 5vh, 52px); max-width: var(--en); margin: 0 auto; padding: 0 var(--kenar); }
 
 table { width: 100%; margin-top: 40px; border-collapse: collapse; }
 th, td { padding: 26px 32px 28px 0; border-top: 1px solid var(--cizgi); text-align: left; vertical-align: top; font-weight: 400; }
@@ -186,6 +185,7 @@ html:has(.film[open]) { overflow: hidden; }
   .bolum { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .goz { margin-top: 72px; }
   .goz img { height: 88vw; }
+  .goz > div { bottom: 20px; }
   table { margin-top: 28px; }
   tr { display: grid; grid-template-columns: 1fr auto; padding: 20px 0; border-top: 1px solid var(--cizgi); }
   tbody th, td, td:nth-child(2) { width: auto; padding: 0; border: 0; }
