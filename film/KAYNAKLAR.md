@@ -78,9 +78,9 @@ Kara delik görüntüsü kodla çizildi.
 
 **Yazı tipleri:** Source Serif 4, Instrument Sans ve IBM Plex Mono (SIL Open Font License). Source Serif'in küçültülmüş hâli `sayfa/yazitipi/obscure-serif.woff2`; lisansı gereği adı değişti.
 
-## Önceki film: `obscure.mp4`
+## Önceki film
 
-Sayfada artık yok.
+Dosyası artık depoda değil, git geçmişinde duruyor.
 
 **Müzik:** Edvard Grieg, Peer Gynt Süiti No. 1, "Sabah". Musopen Senfoni Orkestrası, [kamu malı kayıt](https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac). Filmde 1,10 kat hızlı çalar.
 
