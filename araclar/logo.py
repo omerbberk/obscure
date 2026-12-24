@@ -45,8 +45,8 @@ if __name__ == "__main__":
     (GORSEL / "logo.svg").write_text(s)
     isaret = lambda renk, m=0.0, k=1.0: (f'<circle cx="{m + R * k:.1f}" cy="{m + R * k:.1f}" r="{r * k:.1f}" fill="none" stroke="{renk}" stroke-width="{KALIN * k:.1f}"/>'
                                          f'<circle cx="{m + R * k:.1f}" cy="{m + R * k:.1f}" r="{(R - KALIN) * 0.46 * k:.1f}" fill="{renk}"/>')
-    for dosya, renk in (("o", "#1b120b"), ("o-koyu", "#f1e9db")):  # açık ve koyu zemin için
+    for dosya, renk in (("o", "#0b0b0d"), ("o-koyu", "#f4f4f5")):  # açık ve koyu zemin için
         (GORSEL / f"{dosya}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * R:.1f} {2 * R:.1f}" role="img" aria-label="Obscure logosu">{isaret(renk)}</svg>\n')
     k = 640 / (2 * R) * 0.74  # simge: 640 birimlik karanlık karede ortalı
-    (KOK / "sayfa" / "simge.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="142" fill="#140e0a"/>{isaret("#f1e9db", 320 - R * k, k)}</svg>\n')
+    (KOK / "sayfa" / "simge.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="142" fill="#0b0b0d"/>{isaret("#ffffff", 320 - R * k, k)}</svg>\n')
     print(f"logo.svg {len(s)} bayt, {en:.0f} x {2 * R:.1f}, delik merkezi {R:.1f}, iç yarıçap {R - KALIN:.1f}")

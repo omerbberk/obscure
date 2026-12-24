@@ -1,6 +1,7 @@
-// README ve paylaşım görsellerini 3B sahneden çeker. Işıklar sayfa/kayit.json'daki gerçek çalıştırmalar.
-// Bir kez: npm i --no-save playwright-core && npx playwright-core install chromium   (animasyon için img2webp gerekir)
-// node araclar/resim_al.mjs [modeller] [oda] [paylasim] [kapak]
+// README, model kartı ve paylaşım görselleri: sayfadaki halka, sayfa/kayit.json'daki gerçek çalıştırmalarla çizilir.
+// simge: sayfa/simge.svg'nin telefon ana ekranı için köşesiz PNG'si.
+// Bir kez: npm i --no-save playwright-core && npx playwright-core install chromium   (cwebp ve img2webp de gerekir)
+// node araclar/resim_al.mjs [canli] [kart] [paylasim] [simge]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -8,64 +9,58 @@ import os from 'node:os';
 import path from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright-core');
-const KOK = path.resolve(import.meta.dirname, '..'), GORSEL = path.join(KOK, 'gorseller');
-const TUR = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
-const SAYFA = `<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"./sayfa/three/three.min.js"}}</script><canvas id="t" style="width:1600px;height:800px"></canvas>`;
+const KOK = path.resolve(import.meta.dirname, '..'), GORSEL = path.join(KOK, 'gorseller'), ADLAR = ['tattiana', 'lyra', 'fira'];
+const TUR = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const SAYFA = `<!doctype html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="/sayfa/stil.css">
+<style>html { background: none; } .halka { margin: 0; min-width: 0; }
+.paylasim { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; }
+.paylasim .halka { position: absolute; left: 612px; top: 57px; width: 516px; }
+.paylasim img { position: absolute; left: 72px; top: 72px; width: 208px; }
+.paylasim h1 { position: absolute; left: 70px; bottom: 66px; font-size: 76px; }</style>
+<div id="kap"><div class="halka"><canvas></canvas><span class="harf"></span></div></div>`;
 const sunucu = http.createServer((q, s) => {
   const yol = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   if (yol === '/') { s.setHeader('content-type', 'text/html'); return s.end(SAYFA); }
   const f = path.join(KOK, yol);
-  if (!f.startsWith(KOK) || !fs.existsSync(f)) { s.statusCode = 404; return s.end(); }
+  if (!f.startsWith(KOK + path.sep) || !fs.existsSync(f)) { s.statusCode = 404; return s.end(); }
   s.setHeader('content-type', TUR[path.extname(f)] ?? 'application/octet-stream');
   fs.createReadStream(f).pipe(s);
 }).listen(0, '127.0.0.1');
 await new Promise(r => sunucu.once('listening', r));
-
 const tarayici = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 
-// Tarayıcı tarafı: zaman elle ilerler, her belirtecin ışığı kendi anında yanar
-const oda = async () => {
-  const { sahneKur } = await import('/sayfa/sahne/sahne.js');
-  const kayit = await (await fetch('/sayfa/kayit.json')).json(), logo = await (await fetch('/gorseller/logo.svg')).text();
-  for (const k of Object.values(kayit)) k.isik = Uint8Array.from(atob(k.veri), c => c.charCodeAt(0));
-  const im = new Image(); im.src = URL.createObjectURL(new Blob([logo.replaceAll('currentColor', '#f1e9db').replace('<svg ', '<svg width="2112" height="201.6" ')], { type: 'image/svg+xml' })); await im.decode();
-  let s, an, sira;
-  const yeni = async () => { s = await sahneKur(document.querySelector('#t'), { kalite: 'yuksek', hareket: false }); await document.fonts.ready; s.boyut(1600, 800, 1); an = 0; sira = {}; };
-  /** t anına kadar gelen belirteçleri yakar; bir tur `tur` saniye sürer */
-  window.ilerle = (t, { adim = 0.19, tur = Infinity } = {}) => {
-    for (const [ad, k] of Object.entries(kayit)) for (let i = sira[ad] ?? 0; ; i++) {
-      const d = Math.floor(i / k.parca.length), j = i % k.parca.length, ne = (d && d * tur) + j * adim;
-      if (!(ne <= t)) { sira[ad] = i; break; }
-      s.yak(ad, k.isik.subarray(j * k.nokta, (j + 1) * k.nokta), { an: ne }); s.yazi(ad, (k.on + k.parca.slice(0, j + 1).join('')).replaceAll(';', ';\n'));
-    }
-    an = t;
-  };
-  window.cek = async ({ ad = 'hepsi', en, boy, ornek, kadraj, delik, logoEn, tip = 'image/png', nitelik }) => {
-    s.poz(ad, { sure: 0, kadraj, delik });
-    const b = await createImageBitmap(await s.fotograf({ en, boy, ornek, saniye: an })), t = new OffscreenCanvas(en, boy), c = t.getContext('2d');
-    c.drawImage(b, 0, 0);
-    if (logoEn) { const w = logoEn * en, h = w * 100.8 / 1056; c.drawImage(im, delik.x * en - w * .0477, delik.y * boy - h / 2, w, h); }
-    const v = new Uint8Array(await (await t.convertToBlob({ type: tip, quality: nitelik })).arrayBuffer());
-    let y = ''; for (let i = 0; i < v.length; i += 32768) y += String.fromCharCode(...v.subarray(i, i + 32768));
-    return btoa(y);
-  };
-  await yeni();
-};
-async function sayfaAc() {
-  const s = await tarayici.newPage({ viewport: { width: 1600, height: 800 } });
+const ADIM = 170, BAS = 1300; // belirteç arası ve ilk belirtecin anı (ms); açılış ışığı ondan önce biter
+const CANLI = { tattiana: 11, lyra: 15, fira: 11 }; // döngüye giren belirteç: "kaba_kuvvet", ilk iki işlem, ilk iki dize
+/** Halkayı en piksel genişlikte kurar. Zaman yalnız ilerle(t) ile akar. */
+async function halkaAc(ad, en, { olcek = 2, paylasim = false, enCok = 99 } = {}) {
+  const s = await tarayici.newPage({ viewport: { width: 1200, height: 700 }, deviceScaleFactor: olcek });
   s.on('pageerror', h => { throw h; });
   await s.goto(`http://127.0.0.1:${sunucu.address().port}/`);
-  await s.evaluate(oda);
+  s.sure = await s.evaluate(async ({ ad, en, paylasim, enCok, ADIM, BAS }) => {
+    const kap = document.querySelector('#kap'), tuval = document.querySelector('canvas'), harf = document.querySelector('.harf');
+    if (paylasim) { kap.className = 'paylasim'; kap.insertAdjacentHTML('beforeend', '<img src="/gorseller/logo.svg" alt=""><h1>İçi görünen<br>üç dil modeli</h1>'); await kap.querySelector('img').decode(); }
+    else kap.style.width = kap.firstElementChild.style.width = `${en}px`;
+    await Promise.all(['400 20px "Plex Mono"', '500 20px "Instrument Sans"'].map(y => document.fonts.load(y, 'aİğ')));
+    const { halkaKur } = await import('/sayfa/halka.js');
+    const { parca: hepsi, nokta, veri } = (await (await fetch('/sayfa/kayit.json')).json())[ad], parca = hepsi.slice(0, enCok), isik = Uint8Array.from(atob(veri), c => c.charCodeAt(0));
+    const h = halkaKur(tuval, { elle: true }), son = BAS + parca.length * ADIM;
+    const harfYaz = c => { harf.textContent = c.trim(); harf.style.setProperty('--n', Math.max(1, [...c.trim()].length)); };
+    h.boyutla(); h.goster(ad, 0);
+    let an = 0, sira = 0, sondu = false;
+    window.ilerle = t => {
+      while (an < t) {
+        an = Math.min(t, an + 10);
+        for (; sira < parca.length && BAS + sira * ADIM <= an; sira++) { h.yak(isik.subarray(sira * nokta, (sira + 1) * nokta), { an: BAS + sira * ADIM }); harfYaz(parca[sira]); }
+        if (an >= son) harfYaz('');
+        if (an >= son + 500 && !sondu) { sondu = true; h.sondur(an); }
+        h.ilerle(an);
+      }
+    };
+    return son + 1500; // ışıklar bu anda tamamen sönmüş olur
+  }, { ad, en, paylasim, enCok, ADIM, BAS });
   return s;
 }
-const cek = async (s, ayar) => Buffer.from(await s.evaluate(a => cek(a), ayar), 'base64');
-/** Bütün cevaplar yazılıp bitmişken tek kare. */
-async function kare(...ayarlar) {
-  const s = await sayfaAc();
-  await s.evaluate(() => ilerle(5.3));
-  for (const [dosya, a] of ayarlar) yaz(dosya, sade(await cek(s, { ornek: 96, tip: 'image/jpeg', nitelik: 0.88, ...a })));
-  await s.close();
-}
+const boyut = ad => `${(fs.statSync(path.join(GORSEL, ad)).size / 1024).toFixed(0)} KB`;
 /** JPEG'e gömülen renk profilini (APP2) çıkarır: sRGB zaten varsayılan, profil ise üretici adı taşıyor. */
 function sade(v) {
   const p = [v.subarray(0, 2)];
@@ -73,29 +68,45 @@ function sade(v) {
   for (; v[i] === 0xff && v[i + 1] !== 0xda; i += 2 + v.readUInt16BE(i + 2)) if (v[i + 1] !== 0xe2) p.push(v.subarray(i, i + 2 + v.readUInt16BE(i + 2)));
   return Buffer.concat([...p, v.subarray(i)]);
 }
-const yaz = (ad, veri) => { fs.writeFileSync(path.join(GORSEL, ad), veri); console.log(ad, (veri.length / 1024).toFixed(0), 'KB'); };
-const DELIK = { x: 0.5, y: 0.3 };
+const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'halka-'));
 
 const is = {
-  modeller: () => kare(...['tattiana', 'lyra', 'fira'].map(ad => [`${ad}.jpg`, { ad, en: 1600, boy: 760 }])),
-  oda: () => kare(['oda.jpg', { en: 1600, boy: 1000, delik: { x: 0.5, y: 0.36 } }]),
-  paylasim: () => kare(['paylasim.jpg', { en: 1200, boy: 630, delik: DELIK, logoEn: 0.46 }]),
-  // Dikişsiz döngü: ilk tur ısınma, ikinci tur kaydedilir. Kareler üç sayfada aynı anda çizilir.
-  async kapak({ tur = 7.6, fps = 20, is = 3 } = {}) {
-    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'kapak-')), n = Math.round(tur * fps), ad = i => path.join(d, `${String(i).padStart(4, '0')}.png`);
-    await Promise.all(Array.from({ length: is }, async (_, q) => {
-      const s = await sayfaAc();
-      for (let i = Math.round(q * n / is); i < Math.round((q + 1) * n / is); i++) {
-        await s.evaluate(([t, tur]) => ilerle(t, { tur }), [(n + i) / fps, tur]);
-        fs.writeFileSync(ad(i), await cek(s, { en: 1600, boy: 800, ornek: 16, delik: DELIK, logoEn: 0.46 }));
-      }
-      await s.close();
-    }));
-    execFileSync('img2webp', ['-loop', '0', '-min_size', '-d', String(1000 / fps), '-lossy', '-q', '74', '-m', '4', ...Array.from({ length: n }, (_, i) => ad(i)), '-o', path.join(GORSEL, 'kapak.webp')], { stdio: 'ignore' });
-    fs.rmSync(d, { recursive: true });
-    console.log('kapak.webp', n, 'kare', (fs.statSync(path.join(GORSEL, 'kapak.webp')).size / 1048576).toFixed(1), 'MB');
+  // Dikişsiz döngü: halka sönükken başlar, bir cevabı baştan sona yazar, söner
+  canli: ({ fps = 12.5 } = {}) => Promise.all(ADLAR.map(async ad => {
+    const s = await halkaAc(ad, 220, { enCok: CANLI[ad] }), kap = s.locator('#kap'), dosya = `${ad}-canli.webp`, kare = [];
+    for (let t = BAS - 100; t < s.sure; t += 1000 / fps) {
+      await s.evaluate(t => ilerle(t), t);
+      kare.push(path.join(gecici, `${ad}-${String(kare.length).padStart(4, '0')}.png`));
+      await kap.screenshot({ path: kare.at(-1), omitBackground: true });
+    }
+    await s.close();
+    execFileSync('img2webp', ['-loop', '0', '-min_size', '-d', String(1000 / fps), '-lossy', '-q', '52', '-m', '4', ...kare, '-o', path.join(GORSEL, dosya)], { stdio: 'ignore' });
+    console.log(dosya, kare.length, 'kare', boyut(dosya));
+  })),
+  kart: () => Promise.all(ADLAR.map(async ad => {
+    const s = await halkaAc(ad, 480), png = path.join(gecici, `${ad}.png`), dosya = `${ad}.webp`;
+    await s.evaluate(t => ilerle(t), BAS + { tattiana: 0, lyra: 2, fira: 3 }[ad] * ADIM + 165);
+    await s.locator('#kap').screenshot({ path: png, omitBackground: true });
+    await s.close();
+    execFileSync('cwebp', ['-quiet', '-metadata', 'none', '-q', '86', '-m', '6', png, '-o', path.join(GORSEL, dosya)]);
+    console.log(dosya, boyut(dosya));
+  })),
+  async paylasim() {
+    const s = await halkaAc('tattiana', 516, { olcek: 1, paylasim: true });
+    await s.evaluate(t => ilerle(t), BAS + 165);
+    fs.writeFileSync(path.join(GORSEL, 'paylasim.jpg'), sade(await s.locator('#kap').screenshot({ type: 'jpeg', quality: 92 })));
+    await s.close();
+    console.log('paylasim.jpg', boyut('paylasim.jpg'));
+  },
+  async simge() {
+    const s = await tarayici.newPage({ viewport: { width: 180, height: 180 } }), yol = path.join(KOK, 'sayfa', 'simge-180.png');
+    await s.setContent(`<style>body { margin: 0; } svg { display: block; width: 180px; } rect { rx: 0; }</style>${fs.readFileSync(path.join(KOK, 'sayfa', 'simge.svg'), 'utf8')}`);
+    await s.screenshot({ path: yol });
+    await s.close();
+    console.log('sayfa/simge-180.png', fs.statSync(yol).size, 'bayt');
   },
 };
 await Promise.all((process.argv.length > 2 ? process.argv.slice(2) : Object.keys(is)).map(ad => is[ad]()));
+fs.rmSync(gecici, { recursive: true });
 await tarayici.close();
 sunucu.close();

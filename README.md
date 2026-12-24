@@ -1,63 +1,65 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="gorseller/o-koyu.svg"><img src="gorseller/o.svg" alt="Obscure logosu: içinde ışık noktası olan bir halka" width="72"></picture></p>
-
 <p align="center"><a href="https://omerbberk.github.io/obscure/"><img src="gorseller/goz.jpg" alt="Yakın planda mavi yeşil bir göz, gözbebeğinin yanında See yazıyor" width="100%"></a></p>
 
-<h3 align="center">Siber güvenlik, devre ve edebiyat için üç dil modeli.<br>Tarayıcında çalışır, çalışırken içini gösterir.</h3>
+# Obscure
 
-<p align="center"><b><a href="https://omerbberk.github.io/obscure/">Sayfayı aç ve modelleri dene</a></b></p>
+Siber güvenlik, devre ve edebiyat için sıfırdan eğitilmiş üç küçük dil modeli. Tarayıcında çalışır, çalışırken içini gösterir.
 
-Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*): küçük bir delikten ışık girer, içeride ne olduğu görünür. Her tezgâhtaki altı cam o modelin altı katmanı, üstlerindeki **16.064 noktanın her biri gerçek bir nöron**. Aşağıdaki ışıklar modellerin gerçek bir çalışmasından.
+**[Modelleri dene](https://omerbberk.github.io/obscure/#dene)** · **[Film](https://omerbberk.github.io/obscure/#film)**
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/paylasim.jpg"><img src="gorseller/kapak.webp" alt="Karanlık bir oda. Duvardaki iğne deliğinden giren kırmızı, mavi ve kehribar ışık üç optik tezgâhtaki cam plakalardan geçiyor. Üstünde OBSCURE yazıyor." width="100%"></picture></p>
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/tattiana.webp"><img src="gorseller/tattiana-canli.webp" alt="Tattiana'nın halkası çalışırken: kırmızı noktalar yanıp sönüyor, ortada harf harf kaba_kuvvet yazıyor" width="100%"></picture></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/lyra.webp"><img src="gorseller/lyra-canli.webp" alt="Lyra'nın halkası çalışırken: mavi dilimler uzmanlara bölünmüş, her harfte birkaçı yanıyor, ortada bir devre sorusunun işlemleri akıyor" width="100%"></picture></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/fira.webp"><img src="gorseller/fira-canli.webp" alt="Fira'nın halkası çalışırken: kehribar noktalar yanıp sönüyor, ortada bir türkünün sözleri hece hece geçiyor" width="100%"></picture></td>
+</tr>
+<tr valign="top">
+<td><b>Tattiana</b><br>Sunucu günlüğünü okur. Saldırı varsa adını ve geldiği adresi yazar.</td>
+<td><b>Lyra</b><br>Devre, mantık ve türev sorularını adım adım çözer.</td>
+<td><b>Fira</b><br>Nutuk'tan türküye eski metinlerin sesini öğrendi, verdiğin başlangıcı o sesle sürdürür.</td>
+</tr>
+<tr valign="top">
+<td><b>%99,8</b><br>9.000 yeni günlükte doğru karar. Yanıldığında çoğunlukla parola denemelerini kaçırıyor.</td>
+<td><b>%90</b><br>1.232 yeni soruda baştan sona doğru çözüm. Çok basamaklı çarpma ve bölmede yanılıyor.</td>
+<td><b>2,15 bit</b><br>Yeni metinde harf başına. Aynı metinleri gören xz 2,48. Ses tutuyor, anlam çoğu zaman tutmuyor.</td>
+</tr>
+<tr valign="top">
+<td>4.224 nöron<br>4.558.080 parametre<br><a href="modeller/tattiana.md">Model kartı</a></td>
+<td>6.464 nöron<br>6.286.080 parametre<br><a href="modeller/lyra.md">Model kartı</a></td>
+<td>5.376 nöron<br>8.319.040 parametre<br><a href="modeller/fira.md">Model kartı</a></td>
+</tr>
+</table>
 
-Üç model de macOS'te sıfırdan eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
+Halkalar modellerin kendisi: 16.064 noktanın her biri gerçek bir nöron, altı dilim altı katman. Işıklar gerçek bir çalışmanın kaydı, ortadaki harf modelin o an yazdığı.
 
-<p align="center"><a href="https://omerbberk.github.io/obscure/#film"><img src="film/afis.jpg" alt="Türkçe filmin afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="49%"></a> <a href="https://omerbberk.github.io/obscure/#film-en"><img src="film/afis-en.jpg" alt="İngilizce filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="49%"></a><br><b><a href="https://omerbberk.github.io/obscure/#film">Filmi izle</a></b> · <b><a href="https://omerbberk.github.io/obscure/#film-en">İngilizce film</a></b>, ikisi de 72 saniye. Konsept filmler: Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu, küçük hâlleri bu depoda.</p>
+## Film
 
-## Üç model
+<a href="https://omerbberk.github.io/obscure/#film"><img src="film/afis-en.jpg" alt="Filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="100%"></a>
 
-### Tattiana
+72 saniyelik konsept film; Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu. [Görüntü ve müzik kaynakları](film/KAYNAKLAR.md)
 
-<img src="gorseller/tattiana.jpg" alt="Tattiana'nın tezgâhı: kırmızı ışık altı cam plakadan geçiyor, buzlu camda kaba_kuvvet 203.0.113.77 yazıyor" width="100%">
+## Gerçek ve kurgu
 
-Yedi satır sunucu günlüğü okur. Saldırı varsa adını ve geldiği adresi yazar. 9.000 yeni günlükte **%99,8 doğru karar** verdi.
+- **Gerçek:** üç küçük model, ağırlıkları, sınav sonuçları ve halkada yanan her ışık.
+- **Kurgu:** film, üç yıllık eğitim geçmişi ve üçüncü kuşak dev modeller. Devlerin mimarisi ve ayar dosyası var, eğitilmiş ağırlığı yok.
 
-<img src="gorseller/tattiana-dikkat.svg" alt="Tattiana adresi yazarken günlüğün hangi karakterlerine bakıyor" width="100%">
-
-### Lyra
-
-<img src="gorseller/lyra.jpg" alt="Lyra'nın tezgâhı: mavi ışık altı bölgeli camlardan geçiyor, her camda altı uzmandan ikisi yanıyor" width="100%">
-
-Devre, mantık ve türev sorularını adım adım çözer. İçinde altı uzman var, her harfte yalnız ikisi çalışır. Görmediği 1.232 sorunun **%90'ını baştan sona doğru** çözdü.
-
-<img src="gorseller/lyra-ogrenme.svg" alt="Lyra'nın yedi konuda eğitim boyunca doğruluk oranı" width="100%">
-
-### Fira
-
-<img src="gorseller/fira.jpg" alt="Fira'nın tezgâhı: kehribar ışık altı cam plakadan geçiyor, buzlu camda modelin yazdığı bir dörtlük var" width="100%">
-
-Nutuk'tan türküye eski metinlerin sesini öğrendi; verdiğin başlangıcı o sesle sürdürür. Görmediği metinde harf başına **2,15 bit** harcıyor, aynı metinleri gören `xz` sıkıştırıcısı 2,48.
-
-<img src="gorseller/fira-ornek.svg" alt="Fira'nın eğitimin dört anında yazdığı metinler" width="100%">
-
-| | Tattiana-mini | Lyra-mini | Fira-mini |
-|---|---:|---:|---:|
-| Parametre | 4.558.080 | 6.286.080 | 8.319.040 |
-| Yanıldığı yer | parola denemelerini kaçırma | büyük çarpma ve bölme | anlam |
-| Ayrıntı | [kart](modeller/tattiana.md) | [kart](modeller/lyra.md) | [kart](modeller/fira.md) |
-
-## Gerçek ne, senaryo ne
-
-Obscure bir konsept proje. İki parçası var ve her grafiğin sağ üstünde hangisi olduğu yazar:
-
-- **Gerçek:** mini modeller, ağırlıkları, ölçümleri ve tarayıcıda gördüğün her ışık.
-- **Senaryo:** üçüncü kuşak devler (114 B, 1,01 T ve 59 B parametre), üç yıllık eğitim geçmişi ve iki film. Devlerin mimarisi ve ayar dosyası var, eğitilmiş ağırlığı yok.
-
-<img src="gorseller/olcek.svg" alt="Lyra 3, Tattiana 3, Fira 3 ve Lyra-mini aynı ölçekte kareler olarak" width="100%">
-<img src="gorseller/takvim.svg" alt="Üç modelin üç yıllık eğitim takvimi, senaryo" width="100%">
+Her grafiğin sağ üstünde hangisi olduğu yazar.
 
 <details>
-<summary>Dev modellerin ayarları ve öteki senaryo grafikleri</summary>
+<summary>Gerçek ölçümler</summary>
+<br>
+
+<img src="gorseller/tattiana-karar.svg" alt="Tattiana'nın altı sınıflı karar tablosu" width="100%">
+<img src="gorseller/tattiana-dikkat.svg" alt="Tattiana adresi yazarken günlüğün hangi karakterlerine bakıyor" width="100%">
+<img src="gorseller/lyra-ogrenme.svg" alt="Lyra'nın yedi konuda eğitim boyunca doğruluk oranı" width="100%">
+<img src="gorseller/lyra-uzman.svg" alt="Lyra'da konulara göre uzman payı" width="100%">
+<img src="gorseller/fira-ornek.svg" alt="Fira'nın eğitimin dört anında yazdığı metinler" width="100%">
+<img src="gorseller/mini-kayip.svg" alt="Üç küçük modelin eğitim kaybı" width="100%">
+
+</details>
+
+<details>
+<summary>Dev modeller, senaryo</summary>
+<br>
 
 | | Tattiana 3 | Lyra 3 | Fira 3 |
 |---|---:|---:|---:|
@@ -70,6 +72,8 @@ Obscure bir konsept proje. İki parçası var ve her grafiğin sağ üstünde ha
 
 Sayılar elle yazılmadı: `python -m obscure.ayar` hepsini ayar dosyalarından hesaplar, testler de gerçekten kurulan modelle karşılaştırır. Hikâyenin tamamı [eğitim günlüğünde](belgeler/gunluk.md).
 
+<img src="gorseller/olcek.svg" alt="Lyra 3, Tattiana 3, Fira 3 ve Lyra-mini aynı ölçekte kareler olarak" width="100%">
+<img src="gorseller/takvim.svg" alt="Üç modelin üç yıllık eğitim takvimi, senaryo" width="100%">
 <img src="gorseller/buyume.svg" alt="Kuşaktan kuşağa parametre sayısı, logaritmik ölçek" width="100%">
 <img src="gorseller/kayip-3-yil.svg" alt="Dokuz ön eğitimin senaryo kayıp eğrileri" width="100%">
 <img src="gorseller/veri-karisimi.svg" alt="Üç modelin eğitim verisi karışımı" width="100%">
@@ -78,21 +82,17 @@ Sayılar elle yazılmadı: `python -m obscure.ayar` hepsini ayar dosyalarından 
 
 ## Nasıl çalışıyor
 
-<img src="gorseller/mimari.svg" alt="Tek blok şeması: RMSNorm, gruplu sorgu dikkati, RMSNorm, ileri ağ. Yoğun ve uzman karışımı seçenekleri" width="100%">
+<p><img src="gorseller/mimari.svg" alt="Tek blok şeması: RMSNorm, gruplu sorgu dikkati, RMSNorm, ileri ağ. Yoğun ve uzman karışımı seçenekleri" width="100%"></p>
 
-Dev ve mini modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/model.py). Aradaki tek fark [`ayarlar/`](ayarlar) altındaki JSON'dur. Tarayıcıdaki motor aynı ağırlıkları okuyan ayrı bir uygulama: [`sayfa/motor/`](sayfa/motor), SIMD çekirdeği dışında sade JavaScript. MLX sürümüyle sonuçları testlerle karşılaştırılıyor.
-
-<img src="gorseller/mini-kayip.svg" alt="Üç mini modelin eğitim kaybı" width="100%">
-<img src="gorseller/lyra-uzman.svg" alt="Lyra-mini'de konulara göre uzman payı" width="100%">
-<img src="gorseller/tattiana-karar.svg" alt="Tattiana-mini'nin altı sınıflı karar tablosu" width="100%">
+Dev ve küçük modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/model.py). Aradaki tek fark [`ayarlar/`](ayarlar) altındaki JSON'dur. Tarayıcıdaki motor aynı ağırlıkları okuyan ayrı bir uygulama: [`sayfa/motor/`](sayfa/motor), SIMD çekirdeği dışında sade JavaScript. MLX sürümüyle sonuçları testlerle karşılaştırılıyor.
 
 | Klasör | İçinde ne var |
 |---|---|
 | [`obscure/`](obscure) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet, veri üreticileri |
-| [`sayfa/`](sayfa) | Tanıtım sayfası: 3B oda, tarayıcı motoru, deney panelleri |
-| [`agirliklar/`](agirliklar) | Mini modellerin eğitilmiş ağırlıkları |
-| [`ayarlar/`](ayarlar) | Dokuz dev, üç mini model ayarı |
-| [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınama sonuçları |
+| [`sayfa/`](sayfa) | Tanıtım sayfası: canlı halka, tarayıcı motoru, deney panelleri |
+| [`agirliklar/`](agirliklar) | Küçük modellerin eğitilmiş ağırlıkları |
+| [`ayarlar/`](ayarlar) | Dokuz dev, üç küçük model ayarı |
+| [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınav sonuçları |
 | [`senaryo/`](senaryo) | Kurgu takvim, tek dosya |
-| [`film/`](film) | İki konsept film ve [kaynakları](film/KAYNAKLAR.md) |
+| [`film/`](film) | Konsept film ve [kaynakları](film/KAYNAKLAR.md) |
 | [`araclar/`](araclar) | Görselleri ve sayfa verisini üreten kod |

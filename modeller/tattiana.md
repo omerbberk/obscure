@@ -1,4 +1,4 @@
-<img src="../gorseller/tattiana.jpg" alt="Tattiana'nın tezgâhı: kırmızı ışık altı cam plakadan geçiyor, buzlu camda kaba_kuvvet 203.0.113.77 yazıyor" width="100%">
+<p align="center"><img src="../gorseller/tattiana.webp" alt="Tattiana'nın halkası: altı dilim altı katman, kırmızı noktalar yanan nöronlar, ortada yazdığı k harfi" width="360"></p>
 
 # Tattiana
 

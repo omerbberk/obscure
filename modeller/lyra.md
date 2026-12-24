@@ -1,4 +1,4 @@
-<img src="../gorseller/lyra.jpg" alt="Lyra'nın tezgâhı: mavi ışık altı bölgeli camlardan geçiyor, her camda altı uzmandan ikisi yanıyor" width="100%">
+<p align="center"><img src="../gorseller/lyra.webp" alt="Lyra'nın halkası: beş dilimi altışar uzmana bölünmüş, her dilimde iki uzman mavi yanıyor, ortada yazdığı çarpma işareti" width="360"></p>
 
 # Lyra
 

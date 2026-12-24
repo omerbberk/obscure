@@ -1,4 +1,4 @@
-<img src="../gorseller/fira.jpg" alt="Fira'nın tezgâhı: kehribar ışık altı cam plakadan geçiyor, buzlu camda modelin yazdığı bir dörtlük var" width="100%">
+<p align="center"><img src="../gorseller/fira.webp" alt="Fira'nın halkası: altı dilim altı katman, kehribar noktalar yanan nöronlar, ortada yazdığı gül sözcüğü" width="360"></p>
 
 # Fira
 

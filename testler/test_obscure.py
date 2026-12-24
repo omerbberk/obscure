@@ -164,13 +164,14 @@ class Sayfa(unittest.TestCase):
             self.assertIn(tr(self.ayar[f"{ad}-3"].parametre()), self.readme)
 
     def test_noron_sayisi(self):
-        """Camlardaki nokta = SwiGLU iç birimi, uzmanlı katmanda bütün uzmanlar dahil."""
-        n = 0
+        """Halkadaki nokta = SwiGLU iç birimi, uzmanlı katmanda bütün uzmanlar dahil."""
+        toplam = 0
         for ad in self.olc:
             a = self.ayar[f"{ad}-mini"]
-            for i in range(a.katman):
-                n += a.ileri if not a.uzman else a.yogun_ileri if i < a.yogun_katman else a.uzman * a.ileri
-        self.ikisinde(tr(n))
+            n = sum(a.ileri if not a.uzman else a.yogun_ileri if i < a.yogun_katman else a.uzman * a.ileri for i in range(a.katman))
+            self.ikisinde(f"{tr(n)} nöron")
+            toplam += n
+        self.ikisinde(tr(toplam))
 
     def test_sinav_sonuclari(self):
         g = self.olc["tattiana"]["genis"]
@@ -201,7 +202,6 @@ class Sayfa(unittest.TestCase):
     def test_olcek(self):
         kat = self.ayar["lyra-3"].parametre() / self.ayar["lyra-mini"].parametre()
         self.assertIn(f"{tr(kat)} kat", self.html)
-        self.assertIn(f"100% / {kat ** 0.5:.1f}", (KOK / "sayfa" / "stil.css").read_text())  # mini kare gerçek ölçekte
 
 
 if __name__ == "__main__":

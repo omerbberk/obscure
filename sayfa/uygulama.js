@@ -1,7 +1,7 @@
-// Sayfanın akışı: 3B oda, üç deney paneli ve ölçümler.
+// Sayfanın akışı: canlı O, üç deney paneli ve film.
 import { EN_UZUN, KARARLAR, gunlukUret } from './gunluk.js';
+import { halkaKur } from './halka.js';
 import { modelAc } from './motor/index.js';
-import { olcekKur } from './olcek.js';
 import { KONULAR, coz, denetle, gorulmemis, sema, soruUret } from './sorular.js';
 
 const $ = (s, k = document) => k.querySelector(s);
@@ -10,7 +10,6 @@ const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dar = matchMedia('(max-width: 899px)');
 const kucukCihaz = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory ?? 8) <= 4;
 const sayi = (x, hane = 0) => x.toLocaleString('tr-TR', { minimumFractionDigits: hane, maximumFractionDigits: hane });
-const json = async yol => { const c = await fetch(new URL(yol, kok)); if (!c.ok) throw new Error(`${yol}: ${c.status}`); return c.json(); };
 
 /** rAF ile bekler: sekme gizlenince kendiliğinden durur. İptal edilirse hata fırlatır. */
 function bekle(ms, sinyal) {
@@ -27,144 +26,102 @@ function bekle(ms, sinyal) {
 const iptalMi = h => h?.name === 'AbortError';
 class Uyari extends Error {} // kullanıcıya söylenecek söz, sayfa hatası değil
 
-// --- 3B oda -----------------------------------------------------------------
-const tuvalKutu = $('.tuval'), tuval = $('#sahne');
-let sahne = null, bolge = 'giris', odaEkranda = false, gozAcik = false; // gozAcik: göz odayı tamamen örttü
-const CIKIS = { x: 0.5, y: 0.34 }; // çıkış pozunda deliğin ekrandaki yeri
+// --- canlı O ------------------------------------------------------------------
+const ADLAR = ['tattiana', 'lyra', 'fira'], AD = { tattiana: 'Tattiana', lyra: 'Lyra', fira: 'Fira' };
+const ilk = $('.ilk'), oKutu = $('.halka'), harf = $('.harf'), yazilan = $('.yazilan');
+const halka = halkaKur($('#halka'), { hareket: !azHareket });
+let secili = 'tattiana', giriste = true, oEkranda = false;
+const denenen = new Set(); // ziyaretçinin çalıştırdığı modeller: onlarda kayıt dönmez
 
-/** Logodaki O'nun odadaki yeri. O ekrandan çıkınca delik üst kenarda bekler, tezgâhlar görünür kalır. */
-function logoDeligi() {
-  const o = $('.logo circle').getBoundingClientRect(), k = tuvalKutu.getBoundingClientRect();
-  return { x: (o.x + o.width / 2) / k.width, y: Math.max(-0.08, (o.y + o.height / 2 - k.top) / k.height) };
-}
-/** Lyra'nın her adımı buzlu camda kendi satırında durur. */
-const camaYaz = (ad, s) => sahne?.yazi(ad, ad === 'lyra' ? s.replaceAll(';', ';\n') : s);
-function pozVer(sure) {
-  if (!sahne) return;
-  if (bolge in PANEL) sahne.poz(bolge, { sure, kadraj: dar.matches ? { x: 0, y: 0, w: 1, h: 0.48 } : { x: 0.42, y: 0, w: 0.58, h: 1 } });
-  else sahne.poz('hepsi', { sure, delik: bolge === 'giris' ? logoDeligi() : CIKIS });
+/** O'nun ortasında, ışıkları yanan harf durur. */
+function harfYaz(s = '') {
+  s = s.trim();
+  harf.textContent = s;
+  harf.style.setProperty('--n', Math.max(1, [...s].length));
 }
 
-/** Oda ekrandan çıkınca, göz odayı örtünce ya da film açılınca çizim de kayıt da durur. */
-function odaIsle() {
-  if (!sahne) return;
-  if (odaEkranda && !gozAcik && !film.open) { sahne.baslat(); kayitCal(); } else { sahne.durdur(); kayitDur(); }
+/** Halka hangi modeli gösterecek: girişte üçü sırayla, denemede seçili olan. */
+function halkaDurum() {
+  const giris = giriste && !dar.matches;
+  ilk.dataset.altyazi = giris ? 'giris' : secili;
+  if (giris || (dar.matches && !denenen.has(secili))) return kayitCal();
+  kayitDur();
+  if (PANEL[secili].kontrol) return;
+  halka?.goster(secili);
+  halka?.sondur();
 }
 
-async function odaKur() {
-  if (!document.createElement('canvas').getContext('webgl2')) return tuvalKutu.classList.add('yedek');
-  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
-  const { sahneKur } = await import('./sahne/sahne.js');
-  sahne = await sahneKur(tuval, { kalite: kucukCihaz ? 'orta' : 'yuksek', hareket: !azHareket });
-  const boyutla = () => {
-    if (!sahne) return;
-    sahne.boyut(tuvalKutu.clientWidth, tuvalKutu.clientHeight, Math.min(devicePixelRatio, kucukCihaz ? 1.5 : 1.75));
-    pozVer(0);
-    gozAc();
-  };
-  new ResizeObserver(boyutla).observe(tuvalKutu);
-  boyutla();
-  new IntersectionObserver(([g]) => { odaEkranda = g.isIntersecting; odaIsle(); }).observe($('.oda'));
-  // Telefon belleği geri alırsa çizim biter, yerini fotoğraf alır
-  tuval.addEventListener('webglcontextlost', () => { sahne?.durdur(); sahne = null; kayitDur(); tuvalKutu.classList.add('yedek'); }, { once: true });
-  tuvalKutu.classList.add('acik');
-}
-
-// Ekranın ortasından geçen bölüm kamerayı yönetir
-const bolgeler = new IntersectionObserver(g => {
-  for (const { isIntersecting, target } of g) if (isIntersecting && target.id !== bolge) { bolge = target.id; pozVer(1.6); kayitCal(); if (bolge === 'cikis') gozIzle(performance.now() + 1700); }
-}, { rootMargin: '-50% 0px -50% 0px' });
-document.querySelectorAll('.giris, .model, .cikis').forEach(b => bolgeler.observe(b));
-const cikis = $('#cikis'), gozYazi = $('.goz-yazi'), gozResmi = $('.goz img');
-const BEBEK = { x: 0.4187, y: 0.525 }; // fotoğrafta gözbebeğinin yeri
-let gozde = null; // gözbebeğinin ekrandaki yeri; film oradan açılır
-const sikistir = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yumusak = x => x * x * (3 - 2 * x), ara = (a, b, t) => a + (b - a) * t;
-/** Çıkışta kaydırdıkça iğne deliği büyür: önce ışık, sonra içindeki göz. Göz ekranı kaplayınca filmlerin yazısı gelir. */
-function gozAc() {
-  if (azHareket) return;
-  const r = cikis.getBoundingClientRect(), en = tuvalKutu.clientWidth, boy = tuvalKutu.clientHeight;
-  const t = sikistir(-r.top / (0.72 * boy));
-  tuvalKutu.classList.toggle('doluyor', t > 0);
-  gozYazi.classList.toggle('acildi', t > 0.86);
-  if (gozAcik !== t >= 1) { gozAcik = t >= 1; odaIsle(); }
-  if (!t) return;
-  const { x, y } = sahne?.delik() ?? { x: CIKIS.x * en, y: CIKIS.y * boy }, R = 1.03 * Math.hypot(Math.max(x, en - x), Math.max(y, boy - y));
-  // Göz, bebeği deliğin üstünde ve yakından başlar; fotoğraf hiçbir an ekranın kenarını açmaz
-  const W = gozResmi.width, H = gozResmi.height, kapla = Math.max(en / W, boy / H), k = yumusak(t);
-  const o = kapla * ara(2, dar.matches ? 1.28 : 1.15, k), son = dar.matches ? { x: 0.5, y: 0.36 } : { x: 0.48, y: 0.38 };
-  const sol = sikistir(ara(x, son.x * en, k) - BEBEK.x * W * o, en - W * o, 0), ust = sikistir(ara(y, son.y * boy, k) - BEBEK.y * H * o, boy - H * o, 0);
-  gozResmi.style.transform = `translate(${sol.toFixed(1)}px, ${ust.toFixed(1)}px) scale(${o.toFixed(4)})`;
-  gozde = { x: sol + BEBEK.x * W * o, y: ust + BEBEK.y * H * o };
-  for (const [ad, v] of [['--ix', `${x.toFixed(1)}px`], ['--iy', `${y.toFixed(1)}px`], ['--ir', `${(R * t ** 2.2).toFixed(1)}px`], ['--belir', yumusak(sikistir((t - 0.16) / 0.3)).toFixed(3)], ['--son', yumusak(sikistir((t - 0.7) / 0.3)).toFixed(3)]]) tuvalKutu.style.setProperty(ad, v);
-}
-/** Kamera odaya dönerken delik ekranda kayar; göz de kaydırma olmadan onu izler. */
-function gozIzle(son) { gozAc(); if (bolge === 'cikis' && performance.now() < son) requestAnimationFrame(() => gozIzle(son)); }
-// Girişte iğne deliği logodaki O harfinden ayrılmasın
-addEventListener('scroll', () => {
-  if (bolge === 'giris') sahne?.poz('hepsi', { delik: logoDeligi(), surdur: true });
-  gozAc();
-  olcekCiz();
-}, { passive: true });
-
-// --- kayıt: canlı deney başlamadan camlarda dönen gerçek çalıştırma -------------
+// Giriş kaydı: üç modelin gerçek birer çalıştırması
 let kayitSozu, kayitDurdur;
-const kayitDur = () => { kayitDurdur?.abort(); kayitDurdur = null; };
-const kayitYukle = () => (kayitSozu ??= json('sayfa/kayit.json').then(k => {
+function kayitDur() {
+  if (!kayitDurdur) return;
+  kayitDurdur.abort();
+  kayitDurdur = null;
+  harfYaz();
+  yazilan.textContent = '';
+}
+const kayitYukle = () => (kayitSozu ??= fetch(new URL('sayfa/kayit.json', kok)).then(c => { if (!c.ok) throw new Error(`kayit.json: ${c.status}`); return c.json(); }).then(k => {
   for (const v of Object.values(k)) v.isik = Uint8Array.from(atob(v.veri), c => c.charCodeAt(0));
   return k;
 }).catch(h => { kayitSozu = null; throw h; }));
 async function kayitCal() {
   kayitDur();
-  if (!sahne || !odaEkranda || gozAcik || film.open) return;
-  const k = (kayitDurdur = new AbortController()), adlar = (bolge in PANEL ? [bolge] : Object.keys(PANEL)).filter(a => !PANEL[a].canli);
+  if (!halka || !oEkranda || film.open) return;
+  const k = (kayitDurdur = new AbortController()), sirayla = !dar.matches;
   try {
+    halka.goster(sirayla ? ADLAR[0] : secili);
     const kayit = await kayitYukle();
-    if (k.signal.aborted || !adlar.length) return;
-    for (let i = 0; ; i++) {
-      for (const a of adlar) {
-        const { on, parca, nokta, isik } = kayit[a], t = azHareket ? parca.length - 1 : Math.min(i % (parca.length + 14), parca.length - 1);
-        if (azHareket || i % (parca.length + 14) < parca.length) { sahne.yak(a, isik.subarray(t * nokta, (t + 1) * nokta)); camaYaz(a, on + parca.slice(0, t + 1).join('')); }
+    for (let i = 0; !k.signal.aborted; i++) {
+      const ad = sirayla ? ADLAR[i % 3] : secili, { on, parca, nokta, isik } = kayit[ad];
+      const yaz = s => { yazilan.replaceChildren(Object.assign(document.createElement('b'), { textContent: AD[ad] }), ' ', s.split('\n').at(-1)); };
+      halka.goster(ad);
+      if (azHareket) { halka.yak(isik.subarray(-nokta)); return yaz(on + parca.join('')); }
+      yaz(on);
+      await bekle(700, k.signal);
+      let tam = on;
+      for (let t = 0; t < parca.length; t++) {
+        halka.yak(isik.subarray(t * nokta, (t + 1) * nokta));
+        harfYaz(parca[t]);
+        yaz(tam += parca[t]);
+        await bekle(170, k.signal);
       }
-      if (azHareket) return;
-      await bekle(190, k.signal);
+      harfYaz();
+      await bekle(1500, k.signal);
+      halka.sondur();
+      await bekle(700, k.signal);
     }
   } catch (h) { if (!iptalMi(h)) console.error(h); }
 }
+new IntersectionObserver(([g]) => { if (oEkranda !== g.isIntersecting) { oEkranda = g.isIntersecting; halkaDurum(); } }).observe(oKutu);
+new IntersectionObserver(([g]) => { if (giriste !== g.isIntersecting) { giriste = g.isIntersecting; halkaDurum(); } }, { rootMargin: '-45% 0px 0px 0px' }).observe($('.giris'));
+dar.addEventListener('change', halkaDurum);
 
 // --- film --------------------------------------------------------------------
-const FILMLER = {
-  tr: { genis: 'film/obscure.mp4', dar: 'film/obscure-720.mp4', afis: 'film/afis.jpg',
-    not: 'Anlattığı tek akıl kurgu; gerçek olan, bu sayfadaki üç küçük model.',
-    etiket: '72 saniyelik film. Türkçe yazılı ve müzikli, konuşma yok.' },
-  en: { genis: 'film/obscure-en.mp4', dar: 'film/obscure-en-720.mp4', afis: 'film/afis-en.jpg',
-    not: 'Tattiana, Lyra ve Fira\'nın filmde yaptıkları kurgu; gerçek olan, bu sayfadaki küçük hâlleri.',
-    etiket: '72 saniyelik film. İngilizce yazılı ve müzikli, konuşma yok.' },
-};
-const film = $('.film'), video = $('video', film);
-let kapaniyor = false, takili = null; // takili: oynatıcıdaki film
+const film = $('.film'), video = $('video', film), gozResmi = $('.goz img');
+const FILM = { genis: 'film/obscure-en.mp4', dar: 'film/obscure-en-720.mp4', afis: 'film/afis-en.jpg' };
+const BEBEK = { x: 0.4187, y: 0.525 }; // fotoğrafta gözbebeğinin yeri
+let kapaniyor = false;
 
-function filmTak(ad) {
-  if (takili === ad && !video.error) return;
-  if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
-  const f = FILMLER[takili = ad];
-  $('#film-not span').textContent = f.not;
-  video.setAttribute('aria-label', f.etiket);
-  video.removeAttribute('poster');
-  video.src = new URL(dar.matches ? f.dar : f.genis, kok);
+/** Film gözbebeğinden açılır; göz ekranda değilse ortadan. */
+function filmYeri() {
+  const r = gozResmi.getBoundingClientRect(), W = gozResmi.width / gozResmi.height, k = Math.max(r.width / 2100, r.height / 1400);
+  const x = r.left + r.width / 2 + (BEBEK.x - 0.5) * 2100 * k, y = r.top + r.height / 2 + (BEBEK.y - 0.5) * 1400 * k;
+  return W && y > 0 && y < innerHeight ? { x, y } : { x: innerWidth / 2, y: innerHeight / 2 };
 }
-function filmAc(e, ad = e.currentTarget.dataset.film) {
+function filmAc(e) {
   if (e?.metaKey || e?.ctrlKey || e?.shiftKey) return; // yeni sekmede açmak isteyen dosyayı görür
   e?.preventDefault();
   if (film.open) return;
-  const o = $(bolge === 'giris' ? '.logo circle' : '.amblem').getBoundingClientRect(), n = bolge === 'cikis' && gozde ? gozde : { x: o.x + o.width / 2, y: o.y + o.height / 2 };
+  const n = filmYeri();
   film.style.setProperty('--fx', `${n.x}px`);
   film.style.setProperty('--fy', `${n.y}px`);
-  filmTak(ad);
+  if (!video.src || video.error) video.src = new URL(dar.matches ? FILM.dar : FILM.genis, kok);
   film.showModal();
+  video.focus({ preventScroll: true });
   film.getBoundingClientRect(); // kapalı hâli çizilsin ki geçiş oradan başlasın
   film.classList.add('acik');
-  odaIsle();
-  video.play().catch(() => { video.poster = new URL(FILMLER[ad].afis, kok); }); // tarayıcı izin vermedi: afiş ve oynat düğmesi
+  halkaDurum();
+  video.play().catch(() => { video.poster = new URL(FILM.afis, kok); }); // tarayıcı izin vermedi: afiş ve oynat düğmesi
 }
 async function filmKapat() {
   if (!film.open || kapaniyor) return;
@@ -176,9 +133,9 @@ async function filmKapat() {
   film.close();
   video.currentTime = 0;
   kapaniyor = false;
-  odaIsle();
+  halkaDurum();
 }
-document.querySelectorAll('[data-film]').forEach(b => b.addEventListener('click', filmAc));
+$('[data-film]').addEventListener('click', filmAc);
 $('[data-kapat]', film).addEventListener('click', filmKapat);
 film.addEventListener('cancel', e => { e.preventDefault(); filmKapat(); });
 video.addEventListener('ended', filmKapat);
@@ -189,34 +146,10 @@ video.addEventListener('error', async () => {
   try {
     const c = await fetch(yol);
     if (!c.ok) throw new Error(`${yol}: ${c.status}`);
-    const dosya = await c.blob();
-    if (video.src !== yol) return; // indirirken öteki film açıldı
-    video.src = URL.createObjectURL(dosya);
+    video.src = URL.createObjectURL(await c.blob());
     if (film.open) await video.play();
   } catch (h) { if (h.name !== 'NotAllowedError') console.error(h); }
 });
-if (/^#film(-en)?$/.test(location.hash)) filmAc(null, location.hash === '#film' ? 'tr' : 'en');
-
-// Sabit logo ve menü: logo girişte gizli, ikisi de aydınlık bölümde koyu
-const amblem = $('.amblem'), menu = $('.menu');
-new IntersectionObserver(([g]) => amblem.classList.toggle('gorunur', !g.isIntersecting), { rootMargin: '0px 0px -70% 0px' }).observe($('.giris'));
-new IntersectionObserver(([g]) => { for (const e of [amblem, menu]) e.classList.toggle('gunduz', g.isIntersecting); }, { rootMargin: '0px 0px -95% 0px' }).observe($('.disari'));
-const menuYeri = new Map([...menu.children].map(m => { const h = m.getAttribute('href'); return [$({ '#filmler': '#cikis', '#sonuclar': '.disari' }[h] ?? h), m]; }));
-const menuGoz = new IntersectionObserver(g => { for (const { target, isIntersecting } of g) menuYeri.get(target).toggleAttribute('aria-current', isIntersecting); }, { rootMargin: '-50% 0px -50% 0px' });
-for (const b of menuYeri.keys()) menuGoz.observe(b);
-
-// --- ölçek: kaydırdıkça bir Lyra-mini'den Lyra 3'e uzaklaşır ---------------------
-const olcek = $('.olcek'), dev = $('.dev'), sayac = $('[data-sayac]');
-const olcekSur = olcekKur(dev, +sayac.textContent.replace('.', ''));
-function olcekCiz() {
-  if (!olcekSur || !dev.classList.contains('canli')) return;
-  const r = olcek.getBoundingClientRect(), yol = r.height - innerHeight;
-  if (r.top > innerHeight || r.bottom < 0) return;
-  const u = azHareket || yol <= 0 ? 1 : yumusak(sikistir((-r.top / yol - 0.04) / 0.8));
-  sayac.textContent = sayi(olcekSur(u));
-  dev.classList.toggle('uzak', u > 0.97);
-}
-new ResizeObserver(olcekCiz).observe(dev);
 
 // --- deney panelleri ---------------------------------------------------------
 const INDIRME = { tattiana: '9,1 MB', lyra: '12,6 MB', fira: '16,6 MB' };
@@ -232,7 +165,7 @@ const duyuru = $('[data-duyuru]'); // ekran okuyucu cevabı harf harf değil, bi
 
 function panelKur(ad, { secenekler, secilince, calistir }) {
   const b = $('#' + ad), form = $('.deney', b), dugme = $('.dugme', form), durum = $('.durum', b), [soz, oran] = durum.children, sonuc = $('.sonuc', b);
-  const p = { b, form, dugme, sonuc, canli: false, kontrol: null, iniyor: false };
+  const p = { b, form, dugme, sonuc, kontrol: null, iniyor: false };
   const yazi = $('span', dugme), etiket = yazi.textContent;
   p.durum = (s = '', hata = false) => { soz.textContent = s; oran.textContent = ''; durum.classList.toggle('hata', hata); };
   p.dur = () => { p.kontrol?.abort(); p.kontrol = null; };
@@ -240,7 +173,7 @@ function panelKur(ad, { secenekler, secilince, calistir }) {
   /** Seçim ya da metin değişti. Model iniyorsa inmeyi sürdürür, inince yeni hâli okur. */
   p.sifirla = () => { sonuc.hidden = true; b.classList.remove('cozuldu'); if (!p.iniyor) { p.dur(); ilkSoz(); } };
 
-  $('[data-secenekler]', b).innerHTML = Object.entries(secenekler).map(([k, v], i) => `<label><input type="radio" name="${ad}" value="${k}"${i ? '' : ' checked'}>${v}</label>`).join('');
+  $('[data-secenekler]', b).innerHTML = Object.entries(secenekler).map(([k, v], i) => `<label><input type="radio" name="${ad}" value="${k}"${i ? '' : ' checked'}><span>${v}</span></label>`).join('');
   $('.secim', b).addEventListener('change', e => secilince(e.target.value));
   $('[data-yeni]', b)?.addEventListener('click', () => secilince($('.secim input:checked', b).value));
 
@@ -254,17 +187,21 @@ function panelKur(ad, { secenekler, secilince, calistir }) {
       k.signal.throwIfAborted();
       p.iniyor = false;
       form.classList.add('calisiyor');
-      p.canli = true;
-      kayitCal();
+      denenen.add(ad);
+      kayitDur();
+      halka?.goster(ad);
       p.durum('');
       yazi.textContent = 'Durdur';
       duyuru.textContent = '';
+      // Dar ekranda O ile cevap birlikte görünsün
+      if (dar.matches && oKutu.getBoundingClientRect().top < 0) oKutu.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'start' });
       await calistir(m, k.signal);
       duyuru.textContent = sonuc.innerText;
     } catch (h) {
       if (iptalMi(h)) { if (p.iniyor) ilkSoz(); }
       else { if (!(h instanceof Uyari)) { console.error(h); delete acik[ad]; } p.durum(h.message, true); } // sonraki deneme modeli yeniden açar
     } finally {
+      if (ad === secili && !kayitDurdur) harfYaz();
       if (p.kontrol === k || !p.kontrol) { p.kontrol = null; p.iniyor = false; form.classList.remove('calisiyor'); yazi.textContent = etiket; dugme.style.removeProperty('--oran'); }
     }
   });
@@ -272,7 +209,7 @@ function panelKur(ad, { secenekler, secilince, calistir }) {
 }
 
 /** Motorun olaylarını gözle izlenecek hızda, geldikçe sırayla verir. */
-async function* izle(ad, m, metin, secenek, sinyal) {
+async function* izle(m, metin, secenek, sinyal) {
   const sira = [];
   let bitti = false, okuma, uyandir = () => {};
   const soz = m.uret(metin, { ...secenek, sinyal, okuma: o => { okuma = o; uyandir(); }, adim: o => { sira.push(o); uyandir(); } });
@@ -284,9 +221,9 @@ async function* izle(ad, m, metin, secenek, sinyal) {
     while (i >= sira.length && !bitti) await olay();
     sinyal.throwIfAborted(); // motor durdurulunca hata vermez, yarım sonuç döner
     if (i >= sira.length) break;
-    sahne?.yak(ad, sira[i].isik);
+    halka?.yak(sira[i].isik);
+    harfYaz(azHareket ? '' : sira[i].parca);
     yield sira[i];
-    camaYaz(ad, (secenek.on ?? '') + sira[i].metin);
     if (!azHareket) await bekle(secenek.hiz, sinyal);
   }
   const son = await soz;
@@ -304,7 +241,7 @@ const PANEL = {};
   const kaydir = () => { vurgu.scrollLeft = alan.scrollLeft; vurgu.scrollTop = alan.scrollTop; };
   const boya = (okunan = Infinity, isi = null) => {
     const s = alan.value;
-    if (isi) { const enb = Math.max(...isi); vurgu.innerHTML = [...s].map((c, i) => (isi[i] > enb * 0.04 && c !== '\n' ? `<b style="background:rgb(219 70 48 / ${Math.min(0.8, (isi[i] / enb) ** 0.6).toFixed(2)})">${guvenli(c)}</b>` : guvenli(c))).join(''); }
+    if (isi) { const enb = Math.max(...isi); vurgu.innerHTML = [...s].map((c, i) => (isi[i] > enb * 0.09 && c !== '\n' ? `<b style="background:rgb(255 74 43 / ${(0.68 * (isi[i] / enb) ** 0.85).toFixed(2)})">${guvenli(c)}</b>` : guvenli(c))).join(''); }
     else vurgu.innerHTML = guvenli(s.slice(0, okunan)) + (okunan < s.length ? `<span class="bekle">${guvenli(s.slice(okunan))}</span>` : '');
     vurgu.append('\n'); // sondaki boş satır <pre>'de de yer tutsun
     kaydir();
@@ -326,14 +263,14 @@ const PANEL = {};
       karar.textContent = kaynak.textContent = aciklama.textContent = '';
       // Bayt sırası → kutudaki karakter sırası (Türkçe harfler birden çok bayt tutar)
       const yer = []; [...metin].forEach((c, i) => { for (let n = new TextEncoder().encode(c).length; n--;) yer.push(bas + i); });
-      const isi = new Float32Array(alan.value.length), t0 = performance.now();
-      const akis = izle('tattiana', m, metin, { enCok: 40, hiz: 62 }, sinyal);
+      const isi = new Float32Array(alan.value.length);
+      const akis = izle(m, metin, { enCok: 40, hiz: 62 }, sinyal);
       let o, tam = '';
       while (!(o = await akis.next()).done) {
         const a = o.value;
         if (a.okuma) {
           const { n, isik } = a.okuma, N = isik.length / n;
-          for (let i = 0; i < n && !azHareket; i += 3) { sahne?.yak('tattiana', isik.subarray(i * N, (i + 1) * N), { dalga: 14 }); boya(yer[i] ?? Infinity); await bekle(0, sinyal); }
+          for (let i = 0; i < n && !azHareket; i += 3) { halka?.yak(isik.subarray(i * N, (i + 1) * N), { dalga: 14 }); boya(yer[i] ?? Infinity); await bekle(0, sinyal); }
           boya();
           continue;
         }
@@ -350,7 +287,7 @@ const PANEL = {};
       const [k, adres] = tam.split(' '), ms = o.value.ms;
       const tutar = dogru && k === dogru.karar && adres === dogru.kaynak;
       aciklama.textContent = (dogru ? (tutar ? 'Doğru. ' : `Yanlış. Doğrusu: ${KARARLAR[dogru.karar]}${dogru.kaynak === 'yok' ? '' : ' ' + dogru.kaynak}. `) : '')
-        + (k === 'temiz' ? '' : 'Kızaran yerler, adresi yazarken baktığı karakterler. ') + `Bu cihazda ${sayi(ms)} ms sürdü.`;
+        + (k === 'temiz' ? '' : 'Kızaran yerler, adresi yazarken baktığı karakterler. ') + `Bu cihazda ${sayi(ms)}\u00a0ms sürdü.`;
     },
   }));
   yeni('kaba_kuvvet');
@@ -378,15 +315,15 @@ const PANEL = {};
       p.sonuc.hidden = false;
       b.classList.remove('cozuldu');
       adimlar.innerHTML = aciklama.textContent = '';
-      const akis = izle('lyra', m, soru, { enCok: 80, hiz: 78 }, sinyal);
+      const akis = izle(m, soru, { enCok: 80, hiz: 78 }, sinyal);
       let o, tam = '';
-      const yaz = s => { adimlar.replaceChildren(...s.split(';').map(q => Object.assign(document.createElement('li'), { textContent: q }))); };
+      const yaz = s => { adimlar.replaceChildren(...s.split(';').map(q => { const li = document.createElement('li'); li.append(Object.assign(document.createElement('span'), { textContent: q })); return li; })); };
       while (!(o = await akis.next()).done) if (!o.value.okuma) yaz((tam = o.value.metin));
       b.classList.add('cozuldu');
       const parca = denetle(c, tam), dogruMu = tam === c.cevap;
       if (c.konu !== 'turev') [...adimlar.children].forEach((li, i) => { const d = parca[i]?.dogru; li.dataset.not = d ? 'doğru' : 'yanlış'; li.classList.toggle('yanlis', !d); });
       aciklama.textContent = (dogruMu ? 'Doğru çözüm. ' : `Yanlış. Doğrusu: ${c.tamsayi ? c.cevap.split(';').at(-1) : 'sonuç tam sayı değil, Lyra böyle soru görmedi'}. `)
-        + (gorulmemis(soru) ? 'Bu soru eğitimde yoktu. ' : '') + `Bu cihazda ${sayi(o.value.ms)} ms sürdü.`;
+        + (gorulmemis(soru) ? 'Bu soru eğitimde yoktu. ' : '') + `Bu cihazda ${sayi(o.value.ms)}\u00a0ms sürdü.`;
     },
   }));
   yeni('paralel');
@@ -407,7 +344,7 @@ const PANEL = {};
       p.sonuc.hidden = false;
       const devam = document.createElement('span');
       cikis.replaceChildren(bas, devam);
-      const akis = izle('fira', m, bas, { enCok: 130, sicaklik: +cosku.value, tohum: tohum++, hiz: 48, on: bas }, sinyal);
+      const akis = izle(m, bas, { enCok: 130, sicaklik: +cosku.value, tohum: tohum++, hiz: 48 }, sinyal);
       let o;
       while (!(o = await akis.next()).done) if (!o.value.okuma) devam.textContent = o.value.metin;
       p.durum(`${o.value.belirtec} parça, bu cihazda saniyede ${sayi(1000 * o.value.belirtec / o.value.ms)}.`);
@@ -417,20 +354,35 @@ const PANEL = {};
   p.sifirla();
 }
 
-odaKur().catch(h => { console.error('3B oda açılamadı:', h); tuvalKutu.classList.add('yedek'); });
+// --- sekmeler ------------------------------------------------------------------
+const sekmeler = ADLAR.map(ad => $('#s-' + ad));
+function sec(ad) {
+  if (ad !== secili) PANEL[secili].dur(); // halka tek modeli gösterir
+  secili = ilk.dataset.model = ad;
+  ADLAR.forEach((d, i) => {
+    sekmeler[i].setAttribute('aria-selected', d === ad);
+    sekmeler[i].tabIndex = d === ad ? 0 : -1;
+    PANEL[d].b.hidden = d !== ad;
+  });
+  halkaDurum();
+}
+sekmeler.forEach((s, i) => {
+  s.addEventListener('click', () => { sec(ADLAR[i]); history.replaceState(null, '', '#' + ADLAR[i]); });
+  s.addEventListener('keydown', e => {
+    const yon = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!yon) return;
+    e.preventDefault();
+    const y = sekmeler[(i + yon + 3) % 3];
+    y.focus(); y.click();
+  });
+});
 
-// --- oda dışı: ölçümler ve takvim ---------------------------------------------
-json('olcumler/lyra-sinama.json').then(s => {
-  const ad = { ohm: 'Ohm yasası', guc: 'Güç', seri: 'Seri direnç', paralel: 'Paralel direnç', bolucu: 'Gerilim bölücü', mantik: 'Mantık kapısı', turev: 'Türev' };
-  $('[data-cubuklar]').innerHTML = Object.entries(s.tam_dogru).sort((a, c) => c[1] - a[1])
-    .map(([k, v]) => `<li><span>${ad[k]}</span><i style="--v:${v}"></i><b>%${sayi(100 * v, 1)}</b></li>`).join('');
-}).catch(console.error);
-
-json('senaryo/takvim.json').then(t => {
-  const ay = s => { const [y, a] = s.split('-').map(Number); return (y - 2024) * 12 + a; }; // Oca 2024 = 1
-  const AD = { tattiana: 'Tattiana', lyra: 'Lyra', fira: 'Fira' };
-  const olayAy = s => new Date(s + '-15').toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' });
-  $('[data-takvim]').innerHTML = '<div class="yillar"><span>2024</span><span>2025</span><span>2026</span></div>' + Object.entries(AD).map(([k, ad]) => `<div class="yol ${k}"><h4>${ad}</h4><div class="serit">`
-    + t.kusaklar.filter(q => q.ayar.startsWith(k)).map(q => `<i style="grid-column:${ay(q.bas)} / ${ay(q.son) + 1}"><span>${ad} </span>${q.ayar.at(-1)}</i>`).join('') + '</div><ul>'
-    + t.olaylar.filter(q => q.model === k).map(q => `<li><small>${olayAy(q.ay)}</small> ${q.kisa}</li>`).join('') + '</ul></div>').join('');
-}).catch(console.error);
+/** #lyra o modeli, #film filmi açar. */
+function adreseGit(e) {
+  const h = location.hash.slice(1);
+  if (ADLAR.includes(h)) { sec(h); $('#dene').scrollIntoView({ behavior: e ? 'auto' : 'instant' }); }
+  else if (/^film(-en)?$/.test(h)) filmAc();
+}
+addEventListener('hashchange', adreseGit);
+sec('tattiana');
+adreseGit();
