@@ -38,15 +38,20 @@ test('Günlükler yedi satır, bağlama sığıyor ve saldırgan adres içinde',
   }
 });
 
-test('Gravür: sayfadaki her kutunun ton haritası var, oranı aynı', () => {
-  const oku = yol => fs.readFileSync(new URL(`../${yol}`, import.meta.url)), stil = oku('sayfa/stil.css').toString();
-  const adlar = new Set([...oku('index.html').toString().matchAll(/data-gravur="(\w+)"/g)].map(m => m[1]));
-  assert.deepEqual([...adlar].sort(), ['fira', 'goz', 'lyra', 'tattiana']);
-  for (const ad of adlar) {
-    const v = oku(`sayfa/gravur/${ad}.webp`), tur = v.toString('latin1', 12, 16);
-    const [en, boy] = tur === 'VP8X' ? [v.readUIntLE(24, 3) + 1, v.readUIntLE(27, 3) + 1] : [v.readUInt16LE(26) & 0x3fff, v.readUInt16LE(28) & 0x3fff];
-    const [, a, b] = stil.match(new RegExp(`\\[data-gravur=${ad}\\] \\{ aspect-ratio: (\\d+) / (\\d+)`));
-    assert.ok(Math.abs(en / boy / (a / b) - 1) < 0.005, `${ad}: harita ${en}x${boy}, kutu ${a}/${b}`);
+test('Film kareleri: sayfadaki her karenin fotoğrafı, telefon kesiti, maskesi ve derinliği yerinde', async () => {
+  const { KARE } = await import('../sayfa/perde.js'), kok = new URL('../', import.meta.url);
+  const adlar = [...fs.readFileSync(new URL('index.html', kok), 'utf8').matchAll(/data-kare="(\w+)"/g)].map(m => m[1]);
+  assert.deepEqual(adlar, Object.keys(KARE));
+  const boy = ad => {
+    const v = fs.readFileSync(new URL(`sayfa/kare/${ad}.webp`, kok)), tur = v.toString('latin1', 12, 16);
+    return tur === 'VP8X' ? [v.readUIntLE(24, 3) + 1, v.readUIntLE(27, 3) + 1] : [v.readUInt16LE(26) & 0x3fff, v.readUInt16LE(28) & 0x3fff];
+  };
+  for (const [ad, k] of Object.entries(KARE)) {
+    const [w, h] = boy(ad), [dw, dh] = boy(`${ad}-dar`), [yw, yh] = boy(`${ad}-d`);
+    assert.ok(Math.abs(w / h - k.oran) < 1e-6, `${ad}: ${w}x${h}`);
+    assert.ok(dh === h && Math.abs(dw / w - k.dosya[1]) < 1e-3, `${ad}-dar: ${dw}x${dh}`);
+    assert.ok(Math.abs(yw / yh - k.oran) < 0.01, `${ad}-d: ${yw}x${yh}`);
+    if (k.on) assert.deepEqual([boy(`${ad}-on`), boy(`${ad}-dar-on`)], [[w, h], [dw, dh]], ad);
   }
 });
 

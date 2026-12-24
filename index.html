@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obscure: tarayıcıda çalışan üç dil modeli</title>
 <meta name="description" content="Siber güvenlik, devre ve edebiyat için sıfırdan eğitilmiş üç küçük dil modeli. Tarayıcında çalışır, yazdıkların cihazından çıkmaz.">
-<meta name="theme-color" content="#12304a">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Obscure">
 <meta property="og:description" content="Tarayıcıda çalışan üç küçük dil modeli.">
 <meta property="og:type" content="website">
@@ -14,110 +14,98 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="sayfa/simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="sayfa/simge-180.png">
-<link rel="preload" href="sayfa/yazitipi/archivo-dar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="sayfa/gravur/lyra.webp" as="image" type="image/webp">
-<link rel="preload" href="sayfa/gravur/tattiana.webp" as="image" type="image/webp">
-<link rel="preload" href="sayfa/gravur/fira.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="sayfa/stil.css?v=3">
-<script type="module" src="sayfa/uygulama.js?v=3"></script>
+<link rel="preload" href="sayfa/yazitipi/obscure-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sayfa/kare/goz.webp" as="image" type="image/webp" media="(min-aspect-ratio: 62/100)">
+<link rel="preload" href="sayfa/kare/goz-dar.webp" as="image" type="image/webp" media="not all and (min-aspect-ratio: 62/100)">
+<link rel="stylesheet" href="sayfa/stil.css?v=5">
+<script type="module" src="sayfa/uygulama.js?v=5"></script>
 </head>
 <body>
-<a class="atla" href="#dene">Modellere geç</a>
+<a class="atla" href="#tattiana">Modellere geç</a>
+<canvas class="perde" aria-hidden="true"></canvas>
 
 <main>
-  <section class="giris" id="giris">
-    <canvas class="gravur" aria-hidden="true"></canvas>
-    <header class="ust">
-      <a href="#goz">Film</a>
-      <a class="logo" href="#giris" aria-label="Obscure, başa dön"><svg viewBox="0 0 1056 100.8" aria-hidden="true"><circle cx="50.4" cy="50.4" r="42.2" fill="none" stroke="currentColor" stroke-width="16.5"/><path fill="currentColor" d="M152.7 98.4L152.7 2.3L226 2.3Q233.8 2.3 239.9 5.2Q246 8.2 249.5 13.5Q252.9 18.8 252.9 25.9Q252.9 31.4 250.8 35.9Q248.7 40.4 245.1 43.4Q241.5 46.5 236.9 48L236.9 48.6Q242.3 49.7 246.6 52.9Q250.8 56 253.2 60.9Q255.6 65.7 255.6 72.2Q255.6 81.1 251.7 87Q247.7 92.8 241 95.6Q234.3 98.4 226.1 98.4L152.7 98.4ZM172.7 81.7L222.2 81.7Q227.9 81.7 231.5 78.8Q235.1 76 235.1 69.9Q235.1 66.2 233.6 63.4Q232.1 60.7 229 59.2Q226 57.7 221.4 57.7L172.7 57.7L172.7 81.7ZM172.7 41.4L219.4 41.4Q223.5 41.4 226.4 40Q229.3 38.5 230.9 36Q232.5 33.4 232.5 30.2Q232.5 24.5 229.2 21.8Q225.9 19 220.6 19L172.7 19L172.7 41.4ZM356.2 100.1Q345.4 100.1 335.9 98.8Q326.5 97.5 319.3 94.1Q312.2 90.7 308.2 84.6Q304.2 78.5 304.2 69Q304.2 68.6 304.2 68.2Q304.2 67.7 304.3 67.4L324.1 67.4Q324 68 323.9 68.8Q323.8 69.6 323.8 70.7Q323.8 75.2 327.7 78Q331.6 80.9 338.8 82.3Q346 83.6 355.8 83.6Q360 83.6 364.3 83.3Q368.6 82.9 372.5 82.1Q376.4 81.3 379.5 80Q382.6 78.6 384.4 76.6Q386.2 74.5 386.2 71.9Q386.2 68 382.8 65.7Q379.5 63.3 373.9 61.9Q368.2 60.4 361.2 59.4Q354.1 58.3 346.6 57.1Q339 56 331.9 54Q324.9 52 319.2 48.8Q313.6 45.6 310.3 40.6Q306.9 35.5 306.9 28.1Q306.9 21.6 310.1 16.5Q313.2 11.4 319.4 7.9Q325.6 4.3 334.7 2.4Q343.9 0.6 355.9 0.6Q368.1 0.6 377 2.6Q386 4.6 391.7 8.3Q397.5 11.9 400.2 17Q403 22 403 28L403 30.3L383.5 30.3L383.5 28.4Q383.5 25.2 380.1 22.6Q376.7 20.1 370.8 18.6Q364.9 17.1 357.2 17.1Q346.8 17.1 340.3 18.4Q333.8 19.7 330.7 22.1Q327.6 24.4 327.6 27.4Q327.6 30.8 330.9 32.9Q334.2 34.9 339.9 36.2Q345.5 37.5 352.6 38.5Q359.7 39.5 367.2 40.8Q374.7 42 381.8 44Q388.9 45.9 394.5 49.2Q400.2 52.4 403.5 57.4Q406.8 62.3 406.8 69.6Q406.8 80.7 400.4 87.4Q394 94.2 382.6 97.2Q371.2 100.1 356.2 100.1ZM514.9 100.1Q495.6 100.1 482.5 94.4Q469.4 88.8 462.9 77.6Q456.3 66.5 456.3 50.3Q456.3 26.5 471.3 13.5Q486.4 0.6 514.8 0.6Q531 0.6 543.3 5.1Q555.7 9.7 562.6 18.3Q569.5 26.9 569.5 39.2L549.9 39.2Q549.9 31.8 545.4 27Q540.9 22.2 533 19.7Q525 17.3 514.4 17.3Q503 17.3 494.5 21Q486.1 24.6 481.5 31.5Q476.8 38.5 476.8 48.5L476.8 52Q476.8 62.2 481.5 69.2Q486.1 76.2 494.6 79.8Q503.1 83.4 514.6 83.4Q525.6 83.4 533.6 81Q541.6 78.6 546 73.8Q550.4 69 550.4 61.8L569.6 61.8Q569.6 73.9 562.8 82.5Q555.9 91.1 543.6 95.6Q531.3 100.1 514.9 100.1ZM676.9 100.1Q659 100.1 647.3 94.6Q635.6 89 629.9 78.8Q624.1 68.6 624.1 54.7L624.1 2.3L644.1 2.3L644.1 53.9Q644.1 68 652.7 75.7Q661.2 83.4 676.9 83.4Q692.7 83.4 701.2 75.7Q709.7 68 709.7 53.9L709.7 2.3L729.7 2.3L729.7 54.7Q729.7 68.6 724 78.8Q718.3 89 706.6 94.6Q695 100.1 676.9 100.1ZM788.7 98.4L788.7 2.3L864 2.3Q874.1 2.3 880.6 6.3Q887 10.4 890.3 17.1Q893.5 23.9 893.5 32.1Q893.5 40.8 889.1 48.2Q884.6 55.6 875.4 59.7L895.9 98.4L873.4 98.4L855.5 63.5L808.7 63.5L808.7 98.4L788.7 98.4ZM808.7 46.8L858.6 46.8Q865.5 46.8 869.2 42.8Q873 38.8 873 32.5Q873 28.2 871.4 25.2Q869.7 22.2 866.5 20.6Q863.3 19 858.6 19L808.7 19L808.7 46.8ZM948.9 98.4L948.9 2.3L1045.7 2.3L1045.7 19L968.9 19L968.9 41.1L1037.3 41.1L1037.3 57.8L968.9 57.8L968.9 81.7L1046.8 81.7L1046.8 98.4L948.9 98.4Z"/></svg></a>
-      <a href="#sonuclar">Sonuçlar</a>
-    </header>
-    <div class="soz">
-      <h1>Üç küçük dil modeli</h1>
-      <p>Siber güvenlik, devre ve edebiyat için sıfırdan eğitildi. Tarayıcında çalışır, yazdıkların cihazından çıkmaz.</p>
-      <a class="dugme" href="#dene">Modelleri dene</a>
-    </div>
-    <div class="heykeller">
-      <a href="#lyra"><i data-gravur="lyra"></i><span>Lyra</span></a>
-      <a href="#tattiana"><i data-gravur="tattiana"></i><span>Tattiana</span></a>
-      <a href="#fira"><i data-gravur="fira"></i><span>Fira</span></a>
-    </div>
+  <section class="kare acilis" id="giris" data-kare="goz">
+    <h1><svg viewBox="0 0 1056 100.8" role="img" aria-label="Obscure"><circle cx="50.4" cy="50.4" r="42.2" fill="none" stroke="currentColor" stroke-width="16.5"/><path fill="currentColor" d="M152.7 98.4L152.7 2.3L226 2.3Q233.8 2.3 239.9 5.2Q246 8.2 249.5 13.5Q252.9 18.8 252.9 25.9Q252.9 31.4 250.8 35.9Q248.7 40.4 245.1 43.4Q241.5 46.5 236.9 48L236.9 48.6Q242.3 49.7 246.6 52.9Q250.8 56 253.2 60.9Q255.6 65.7 255.6 72.2Q255.6 81.1 251.7 87Q247.7 92.8 241 95.6Q234.3 98.4 226.1 98.4L152.7 98.4ZM172.7 81.7L222.2 81.7Q227.9 81.7 231.5 78.8Q235.1 76 235.1 69.9Q235.1 66.2 233.6 63.4Q232.1 60.7 229 59.2Q226 57.7 221.4 57.7L172.7 57.7L172.7 81.7ZM172.7 41.4L219.4 41.4Q223.5 41.4 226.4 40Q229.3 38.5 230.9 36Q232.5 33.4 232.5 30.2Q232.5 24.5 229.2 21.8Q225.9 19 220.6 19L172.7 19L172.7 41.4ZM356.2 100.1Q345.4 100.1 335.9 98.8Q326.5 97.5 319.3 94.1Q312.2 90.7 308.2 84.6Q304.2 78.5 304.2 69Q304.2 68.6 304.2 68.2Q304.2 67.7 304.3 67.4L324.1 67.4Q324 68 323.9 68.8Q323.8 69.6 323.8 70.7Q323.8 75.2 327.7 78Q331.6 80.9 338.8 82.3Q346 83.6 355.8 83.6Q360 83.6 364.3 83.3Q368.6 82.9 372.5 82.1Q376.4 81.3 379.5 80Q382.6 78.6 384.4 76.6Q386.2 74.5 386.2 71.9Q386.2 68 382.8 65.7Q379.5 63.3 373.9 61.9Q368.2 60.4 361.2 59.4Q354.1 58.3 346.6 57.1Q339 56 331.9 54Q324.9 52 319.2 48.8Q313.6 45.6 310.3 40.6Q306.9 35.5 306.9 28.1Q306.9 21.6 310.1 16.5Q313.2 11.4 319.4 7.9Q325.6 4.3 334.7 2.4Q343.9 0.6 355.9 0.6Q368.1 0.6 377 2.6Q386 4.6 391.7 8.3Q397.5 11.9 400.2 17Q403 22 403 28L403 30.3L383.5 30.3L383.5 28.4Q383.5 25.2 380.1 22.6Q376.7 20.1 370.8 18.6Q364.9 17.1 357.2 17.1Q346.8 17.1 340.3 18.4Q333.8 19.7 330.7 22.1Q327.6 24.4 327.6 27.4Q327.6 30.8 330.9 32.9Q334.2 34.9 339.9 36.2Q345.5 37.5 352.6 38.5Q359.7 39.5 367.2 40.8Q374.7 42 381.8 44Q388.9 45.9 394.5 49.2Q400.2 52.4 403.5 57.4Q406.8 62.3 406.8 69.6Q406.8 80.7 400.4 87.4Q394 94.2 382.6 97.2Q371.2 100.1 356.2 100.1ZM514.9 100.1Q495.6 100.1 482.5 94.4Q469.4 88.8 462.9 77.6Q456.3 66.5 456.3 50.3Q456.3 26.5 471.3 13.5Q486.4 0.6 514.8 0.6Q531 0.6 543.3 5.1Q555.7 9.7 562.6 18.3Q569.5 26.9 569.5 39.2L549.9 39.2Q549.9 31.8 545.4 27Q540.9 22.2 533 19.7Q525 17.3 514.4 17.3Q503 17.3 494.5 21Q486.1 24.6 481.5 31.5Q476.8 38.5 476.8 48.5L476.8 52Q476.8 62.2 481.5 69.2Q486.1 76.2 494.6 79.8Q503.1 83.4 514.6 83.4Q525.6 83.4 533.6 81Q541.6 78.6 546 73.8Q550.4 69 550.4 61.8L569.6 61.8Q569.6 73.9 562.8 82.5Q555.9 91.1 543.6 95.6Q531.3 100.1 514.9 100.1ZM676.9 100.1Q659 100.1 647.3 94.6Q635.6 89 629.9 78.8Q624.1 68.6 624.1 54.7L624.1 2.3L644.1 2.3L644.1 53.9Q644.1 68 652.7 75.7Q661.2 83.4 676.9 83.4Q692.7 83.4 701.2 75.7Q709.7 68 709.7 53.9L709.7 2.3L729.7 2.3L729.7 54.7Q729.7 68.6 724 78.8Q718.3 89 706.6 94.6Q695 100.1 676.9 100.1ZM788.7 98.4L788.7 2.3L864 2.3Q874.1 2.3 880.6 6.3Q887 10.4 890.3 17.1Q893.5 23.9 893.5 32.1Q893.5 40.8 889.1 48.2Q884.6 55.6 875.4 59.7L895.9 98.4L873.4 98.4L855.5 63.5L808.7 63.5L808.7 98.4L788.7 98.4ZM808.7 46.8L858.6 46.8Q865.5 46.8 869.2 42.8Q873 38.8 873 32.5Q873 28.2 871.4 25.2Q869.7 22.2 866.5 20.6Q863.3 19 858.6 19L808.7 19L808.7 46.8ZM948.9 98.4L948.9 2.3L1045.7 2.3L1045.7 19L968.9 19L968.9 41.1L1037.3 41.1L1037.3 57.8L968.9 57.8L968.9 81.7L1046.8 81.7L1046.8 98.4L948.9 98.4Z"/></svg></h1>
+    <div class="iris"><a href="film/obscure-en.mp4" data-film>Film</a></div>
+    <nav class="adlar" aria-label="Modeller">
+      <a href="#tattiana"><b>Tattiana</b> siber güvenlik</a>
+      <a href="#lyra"><b>Lyra</b> devre ve mantık</a>
+      <a href="#fira"><b>Fira</b> edebiyat</a>
+    </nav>
   </section>
 
-  <section class="dene" aria-labelledby="b-dene" data-model="tattiana">
-    <h2 class="gizli" id="b-dene">Modelleri dene</h2>
-    <div class="panel">
-      <div class="sekmeler" id="dene" role="tablist" aria-label="Model">
-        <button type="button" role="tab" id="s-tattiana" aria-controls="tattiana" aria-selected="true">Tattiana</button>
-        <button type="button" role="tab" id="s-lyra" aria-controls="lyra" aria-selected="false" tabindex="-1">Lyra</button>
-        <button type="button" role="tab" id="s-fira" aria-controls="fira" aria-selected="false" tabindex="-1">Fira</button>
-      </div>
-
-      <div class="model" id="tattiana" role="tabpanel" aria-labelledby="s-tattiana">
-        <p class="ozet">Sunucu günlüğünü okur. Saldırı varsa adını ve geldiği adresi yazar.</p>
-        <form class="deney">
-          <fieldset class="secim"><legend>Günlükte ne olsun?</legend><div data-secenekler></div></fieldset>
-          <div class="defter">
-            <pre class="vurgu" aria-hidden="true"></pre>
-            <textarea rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sunucu günlüğü, yedi satır"></textarea>
-          </div>
-          <div class="sira">
-            <button class="dugme" type="submit"><i class="nokta"></i><span>Oku</span></button>
-            <button class="bag" type="button" data-yeni>Başka günlük</button>
-            <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
-          </div>
-        </form>
-        <div class="sonuc" hidden>
-          <p class="karar"><span data-karar></span> <code data-kaynak></code></p>
-          <p class="aciklama" data-aciklama></p>
+  <section class="kare model" id="tattiana" data-kare="tattiana" aria-labelledby="ad-tattiana">
+    <h2 id="ad-tattiana">Tattiana</h2>
+    <div class="kart"><div class="cam">
+      <p class="ozet">Sunucu günlüğünü okur. Saldırı varsa adını ve geldiği adresi yazar.</p>
+      <form class="deney">
+        <fieldset class="secim"><legend class="gizli">Günlükte ne olsun?</legend><div data-secenekler></div></fieldset>
+        <div class="defter">
+          <pre class="vurgu" aria-hidden="true"></pre>
+          <textarea rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sunucu günlüğü, yedi satır"></textarea>
         </div>
-      </div>
-
-      <div class="model" id="lyra" role="tabpanel" aria-labelledby="s-lyra" hidden>
-        <p class="ozet">Devre, mantık ve türev sorularını adım adım çözer.</p>
-        <form class="deney">
-          <fieldset class="secim"><legend>Konu</legend><div data-secenekler></div></fieldset>
-          <div data-sema></div>
-          <div class="soru">
-            <textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Soru" enterkeyhint="go"></textarea>
-          </div>
-          <div class="sira">
-            <button class="dugme" type="submit"><i class="nokta"></i><span>Çöz</span></button>
-            <button class="bag" type="button" data-yeni>Başka soru</button>
-            <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
-          </div>
-        </form>
-        <div class="sonuc" hidden>
-          <ol class="adimlar" data-adimlar></ol>
-          <p class="aciklama" data-aciklama></p>
+        <div class="sira">
+          <button class="dugme" type="submit"><i class="nokta"></i><span>Oku</span></button>
+          <button class="bag" type="button" data-yeni>Başka günlük</button>
+          <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
         </div>
+      </form>
+      <div class="sonuc" hidden>
+        <p class="karar"><span data-karar></span> <code data-kaynak></code></p>
+        <p class="aciklama" data-aciklama></p>
       </div>
-
-      <div class="model" id="fira" role="tabpanel" aria-labelledby="s-fira" hidden>
-        <p class="ozet">Nutuk'tan türküye, eski metinlerin sesini öğrendi. Bir başlangıç ver, devamını o sesle yazsın.</p>
-        <form class="deney">
-          <fieldset class="secim"><legend>Başlangıç</legend><div data-secenekler></div></fieldset>
-          <div class="soru">
-            <input type="text" autocomplete="off" aria-label="Metnin başlangıcı" enterkeyhint="go" maxlength="160">
-          </div>
-          <div class="sira">
-            <button class="dugme" type="submit"><i class="nokta"></i><span>Yazdır</span></button>
-            <label class="ayar">Coşku <input type="range" min="0.3" max="1.1" step="0.1" value="0.7"></label>
-            <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
-          </div>
-        </form>
-        <div class="sonuc" hidden><p class="metin" data-metin></p></div>
-      </div>
-      <p class="gizli" role="status" data-duyuru></p>
-    </div>
-    <div class="oda" aria-hidden="true"><canvas class="gravur"></canvas><i data-gravur="tattiana"></i></div>
+    </div></div>
   </section>
 
-  <section class="goz" id="goz" aria-label="Film">
-    <canvas class="gravur" aria-hidden="true"></canvas>
-    <i data-gravur="goz"></i>
-    <a href="film/obscure-en.mp4" data-film>Film</a>
+  <section class="kare model" id="lyra" data-kare="lyra" aria-labelledby="ad-lyra">
+    <h2 id="ad-lyra">Lyra</h2>
+    <div class="kart"><div class="cam">
+      <p class="ozet">Devre, mantık ve türev sorularını adım adım çözer.</p>
+      <form class="deney">
+        <fieldset class="secim"><legend class="gizli">Konu</legend><div data-secenekler></div></fieldset>
+        <div data-sema></div>
+        <div class="soru">
+          <textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Soru" enterkeyhint="go"></textarea>
+        </div>
+        <div class="sira">
+          <button class="dugme" type="submit"><i class="nokta"></i><span>Çöz</span></button>
+          <button class="bag" type="button" data-yeni>Başka soru</button>
+          <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
+        </div>
+      </form>
+      <div class="sonuc" hidden>
+        <ol class="adimlar" data-adimlar></ol>
+        <p class="aciklama" data-aciklama></p>
+      </div>
+    </div></div>
   </section>
+
+  <section class="kare model" id="fira" data-kare="fira" aria-labelledby="ad-fira">
+    <h2 id="ad-fira">Fira</h2>
+    <div class="kart"><div class="cam">
+      <p class="ozet">Nutuk'tan türküye, eski metinlerin sesini öğrendi. Bir başlangıç ver, devamını o sesle yazsın.</p>
+      <form class="deney">
+        <fieldset class="secim"><legend class="gizli">Başlangıç</legend><div data-secenekler></div></fieldset>
+        <div class="soru">
+          <input type="text" autocomplete="off" aria-label="Metnin başlangıcı" enterkeyhint="go" maxlength="160">
+        </div>
+        <div class="sira">
+          <button class="dugme" type="submit"><i class="nokta"></i><span>Yazdır</span></button>
+          <label class="ayar">Coşku <input type="range" min="0.3" max="1.1" step="0.1" value="0.7"></label>
+          <span class="durum"><span role="status"></span><span aria-hidden="true"></span></span>
+        </div>
+      </form>
+      <div class="sonuc" hidden>
+        <p class="metin" data-metin></p>
+        <p class="aciklama" data-aciklama></p>
+      </div>
+    </div></div>
+  </section>
+
+  <p class="gizli" role="status" data-duyuru></p>
+
+  <div class="kare" id="safak" data-kare="safak"></div>
 
   <section class="sonuclar" id="sonuclar" aria-labelledby="b-sinav">
     <h2 id="b-sinav">Sınav sonuçları</h2>
@@ -127,7 +115,6 @@
         <h3>Tattiana <small><span data-parametre="tattiana-mini">4,56 M</span> parametre</small></h3>
         <b>%99,8</b>
         <p>9.000 yeni günlükte doğru karar.</p>
-        <small>Yanıldığında çoğunlukla parola denemelerini kaçırıyor.</small>
       </li>
       <li>
         <h3>Lyra <small><span data-parametre="lyra-mini">6,29 M</span> parametre</small></h3>
@@ -138,17 +125,16 @@
         <h3>Fira <small><span data-parametre="fira-mini">8,32 M</span> parametre</small></h3>
         <b>2,15</b>
         <p>Harf başına bit, 168 bin harflik yeni metinde. Düşük daha iyi: aynı metinleri gören xz sıkıştırıcısı 2,48.</p>
-        <small>Ses tutuyor, anlam çoğu zaman tutmuyor.</small>
       </li>
     </ul>
   </section>
 </main>
 
 <footer>
-  <p>Obscure, Ömer Barış Berk'in konsept projesi. <a href="https://github.com/omerbberk/obscure">github.com/omerbberk/obscure</a></p>
-  <p>Heykeller: <a href="https://www.metmuseum.org/art/collection/search/248642">Athena</a>, Roma dönemi, ve <a href="https://www.metmuseum.org/art/collection/search/468716">elinde tomar tutan kadın</a>, İstanbul, 400 dolayları (The Met, CC0); <a href="https://www.clevelandart.org/art/1968.212">Terpsikhore</a>, Antonio Canova, 1816 (Cleveland Museum of Art, CC0). Göz fotoğrafı Amanda Dalbjörn (CC0).</p>
-  <p>Fira'nın metinleri <a href="https://tr.wikisource.org">Vikikaynak</a>'tan. Yazı tipleri Archivo, Instrument Sans ve IBM Plex Mono (SIL OFL). Filmin müziği Beethoven'ın Egmont Uvertürü, Musopen kaydı; <a href="film/KAYNAKLAR.md">görüntü kaynakları</a>.</p>
   <svg viewBox="0 0 1056 100.8" aria-hidden="true"><circle cx="50.4" cy="50.4" r="42.2" fill="none" stroke="currentColor" stroke-width="16.5"/><path fill="currentColor" d="M152.7 98.4L152.7 2.3L226 2.3Q233.8 2.3 239.9 5.2Q246 8.2 249.5 13.5Q252.9 18.8 252.9 25.9Q252.9 31.4 250.8 35.9Q248.7 40.4 245.1 43.4Q241.5 46.5 236.9 48L236.9 48.6Q242.3 49.7 246.6 52.9Q250.8 56 253.2 60.9Q255.6 65.7 255.6 72.2Q255.6 81.1 251.7 87Q247.7 92.8 241 95.6Q234.3 98.4 226.1 98.4L152.7 98.4ZM172.7 81.7L222.2 81.7Q227.9 81.7 231.5 78.8Q235.1 76 235.1 69.9Q235.1 66.2 233.6 63.4Q232.1 60.7 229 59.2Q226 57.7 221.4 57.7L172.7 57.7L172.7 81.7ZM172.7 41.4L219.4 41.4Q223.5 41.4 226.4 40Q229.3 38.5 230.9 36Q232.5 33.4 232.5 30.2Q232.5 24.5 229.2 21.8Q225.9 19 220.6 19L172.7 19L172.7 41.4ZM356.2 100.1Q345.4 100.1 335.9 98.8Q326.5 97.5 319.3 94.1Q312.2 90.7 308.2 84.6Q304.2 78.5 304.2 69Q304.2 68.6 304.2 68.2Q304.2 67.7 304.3 67.4L324.1 67.4Q324 68 323.9 68.8Q323.8 69.6 323.8 70.7Q323.8 75.2 327.7 78Q331.6 80.9 338.8 82.3Q346 83.6 355.8 83.6Q360 83.6 364.3 83.3Q368.6 82.9 372.5 82.1Q376.4 81.3 379.5 80Q382.6 78.6 384.4 76.6Q386.2 74.5 386.2 71.9Q386.2 68 382.8 65.7Q379.5 63.3 373.9 61.9Q368.2 60.4 361.2 59.4Q354.1 58.3 346.6 57.1Q339 56 331.9 54Q324.9 52 319.2 48.8Q313.6 45.6 310.3 40.6Q306.9 35.5 306.9 28.1Q306.9 21.6 310.1 16.5Q313.2 11.4 319.4 7.9Q325.6 4.3 334.7 2.4Q343.9 0.6 355.9 0.6Q368.1 0.6 377 2.6Q386 4.6 391.7 8.3Q397.5 11.9 400.2 17Q403 22 403 28L403 30.3L383.5 30.3L383.5 28.4Q383.5 25.2 380.1 22.6Q376.7 20.1 370.8 18.6Q364.9 17.1 357.2 17.1Q346.8 17.1 340.3 18.4Q333.8 19.7 330.7 22.1Q327.6 24.4 327.6 27.4Q327.6 30.8 330.9 32.9Q334.2 34.9 339.9 36.2Q345.5 37.5 352.6 38.5Q359.7 39.5 367.2 40.8Q374.7 42 381.8 44Q388.9 45.9 394.5 49.2Q400.2 52.4 403.5 57.4Q406.8 62.3 406.8 69.6Q406.8 80.7 400.4 87.4Q394 94.2 382.6 97.2Q371.2 100.1 356.2 100.1ZM514.9 100.1Q495.6 100.1 482.5 94.4Q469.4 88.8 462.9 77.6Q456.3 66.5 456.3 50.3Q456.3 26.5 471.3 13.5Q486.4 0.6 514.8 0.6Q531 0.6 543.3 5.1Q555.7 9.7 562.6 18.3Q569.5 26.9 569.5 39.2L549.9 39.2Q549.9 31.8 545.4 27Q540.9 22.2 533 19.7Q525 17.3 514.4 17.3Q503 17.3 494.5 21Q486.1 24.6 481.5 31.5Q476.8 38.5 476.8 48.5L476.8 52Q476.8 62.2 481.5 69.2Q486.1 76.2 494.6 79.8Q503.1 83.4 514.6 83.4Q525.6 83.4 533.6 81Q541.6 78.6 546 73.8Q550.4 69 550.4 61.8L569.6 61.8Q569.6 73.9 562.8 82.5Q555.9 91.1 543.6 95.6Q531.3 100.1 514.9 100.1ZM676.9 100.1Q659 100.1 647.3 94.6Q635.6 89 629.9 78.8Q624.1 68.6 624.1 54.7L624.1 2.3L644.1 2.3L644.1 53.9Q644.1 68 652.7 75.7Q661.2 83.4 676.9 83.4Q692.7 83.4 701.2 75.7Q709.7 68 709.7 53.9L709.7 2.3L729.7 2.3L729.7 54.7Q729.7 68.6 724 78.8Q718.3 89 706.6 94.6Q695 100.1 676.9 100.1ZM788.7 98.4L788.7 2.3L864 2.3Q874.1 2.3 880.6 6.3Q887 10.4 890.3 17.1Q893.5 23.9 893.5 32.1Q893.5 40.8 889.1 48.2Q884.6 55.6 875.4 59.7L895.9 98.4L873.4 98.4L855.5 63.5L808.7 63.5L808.7 98.4L788.7 98.4ZM808.7 46.8L858.6 46.8Q865.5 46.8 869.2 42.8Q873 38.8 873 32.5Q873 28.2 871.4 25.2Q869.7 22.2 866.5 20.6Q863.3 19 858.6 19L808.7 19L808.7 46.8ZM948.9 98.4L948.9 2.3L1045.7 2.3L1045.7 19L968.9 19L968.9 41.1L1037.3 41.1L1037.3 57.8L968.9 57.8L968.9 81.7L1046.8 81.7L1046.8 98.4L948.9 98.4Z"/></svg>
+  <p>Obscure, Ömer Barış Berk'in konsept projesi. <a href="https://github.com/omerbberk/obscure">github.com/omerbberk/obscure</a></p>
+  <p>Fotoğraflar: <a href="https://commons.wikimedia.org/wiki/File:Eyes_tell_no_lies_(Unsplash).jpg">göz</a> Amanda Dalbjörn, <a href="https://images.nasa.gov/details/PIA26150">Goldstone çanağı</a> NASA/JPL-Caltech, <a href="https://wordpress.org/photos/photo/81168d7f31/">güneş ve teller</a> Nilesh Shiragave, <a href="https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-04-10_(Unsplash).jpg">okuyan çocuk</a> Aaron Burden, <a href="https://images.nasa.gov/details/iss074e0784492">gün doğumu</a> NASA; hepsi kamu malı ya da CC0.</p>
+  <p>Fira'nın metinleri <a href="https://tr.wikisource.org">Vikikaynak</a>'tan. Yazı tipleri Source Serif 4, Instrument Sans ve IBM Plex Mono (SIL OFL). Filmin müziği Beethoven'ın Egmont Uvertürü, Musopen kaydı; <a href="film/KAYNAKLAR.md">görüntü kaynakları</a>.</p>
 </footer>
 
 <dialog class="film" aria-labelledby="film-not">

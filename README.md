@@ -1,16 +1,21 @@
-<p align="center"><a href="https://omerbberk.github.io/obscure/"><img src="gorseller/heykeller.webp" alt="Üç heykel, gravür gibi tek bir çizgiyle çizilmiş: lir çalan müz, miğferli Athena, elinde tomar tutan kadın" width="100%"></a></p>
+<p align="center"><a href="https://omerbberk.github.io/obscure/"><img src="gorseller/goz.jpg" alt="Filmden bir kare: mavi bir gözün yakın çekimi, üstünde See yazıyor" width="100%"></a></p>
 
 # Obscure
 
 Siber güvenlik, devre ve edebiyat için sıfırdan eğitilmiş üç küçük dil modeli. Tarayıcında çalışır, yazdıkların cihazından çıkmaz.
 
-**[Modelleri dene](https://omerbberk.github.io/obscure/#dene)** · **[Film](https://omerbberk.github.io/obscure/#film)**
+**[Modelleri dene](https://omerbberk.github.io/obscure/#tattiana)** · **[Film](https://omerbberk.github.io/obscure/#film)**
 
 <table>
+<tr>
+<td width="33%"><a href="https://omerbberk.github.io/obscure/#tattiana"><img src="gorseller/tattiana.webp" alt="Tattiana: gün batımında dev bir radyo çanağı, isim çanağın arkasında" width="100%"></a></td>
+<td width="33%"><a href="https://omerbberk.github.io/obscure/#lyra"><img src="gorseller/lyra.webp" alt="Lyra: elektrik tellerinin arkasında kızıl güneş" width="100%"></a></td>
+<td width="33%"><a href="https://omerbberk.github.io/obscure/#fira"><img src="gorseller/fira.webp" alt="Fira: gün batımında ağaca yaslanıp kitap okuyan bir çocuğun silueti" width="100%"></a></td>
+</tr>
 <tr valign="top">
-<td width="33%"><b>Tattiana</b><br>Sunucu günlüğünü okur. Saldırı varsa adını ve geldiği adresi yazar.</td>
-<td width="33%"><b>Lyra</b><br>Devre, mantık ve türev sorularını adım adım çözer.</td>
-<td width="33%"><b>Fira</b><br>Nutuk'tan türküye eski metinlerin sesini öğrendi, verdiğin başlangıcı o sesle sürdürür.</td>
+<td><b>Tattiana</b><br>Sunucu günlüğünü okur. Saldırı varsa adını ve geldiği adresi yazar.</td>
+<td><b>Lyra</b><br>Devre, mantık ve türev sorularını adım adım çözer.</td>
+<td><b>Fira</b><br>Nutuk'tan türküye eski metinlerin sesini öğrendi, verdiğin başlangıcı o sesle sürdürür.</td>
 </tr>
 <tr valign="top">
 <td><b>%99,8</b><br>9.000 yeni günlükte doğru karar. Yanıldığında çoğunlukla parola denemelerini kaçırıyor.</td>
@@ -82,7 +87,7 @@ Dev ve küçük modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/mo
 | Klasör | İçinde ne var |
 |---|---|
 | [`obscure/`](obscure) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet, veri üreticileri |
-| [`sayfa/`](sayfa) | Tanıtım sayfası: gravürler, tarayıcı motoru, deney panelleri |
+| [`sayfa/`](sayfa) | Tanıtım sayfası: film kareleri, tarayıcı motoru, deney panelleri |
 | [`agirliklar/`](agirliklar) | Küçük modellerin eğitilmiş ağırlıkları |
 | [`ayarlar/`](ayarlar) | Dokuz dev, üç küçük model ayarı |
 | [`olcumler/`](olcumler) | Gerçek eğitim kayıtları ve sınav sonuçları |
@@ -90,4 +95,4 @@ Dev ve küçük modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/mo
 | [`film/`](film) | Konsept film ve [kaynakları](film/KAYNAKLAR.md) |
 | [`araclar/`](araclar) | Görselleri ve sayfa verisini üreten kod |
 
-Heykellerin fotoğrafları [The Met](https://www.metmuseum.org) (12.157, 66.25) ve [Cleveland Museum of Art](https://www.clevelandart.org/art/1968.212) koleksiyonundan, CC0. Gravürü [`sayfa/gravur.js`](sayfa/gravur.js) çiziyor: tek bir çizgi dışa doğru döner, tonu kalınlığı taşır.
+Fotoğraflar NASA, Nilesh Shiragave, Aaron Burden ve Amanda Dalbjörn'den: [kaynakları](film/KAYNAKLAR.md#sayfadaki-fotoğraflar).

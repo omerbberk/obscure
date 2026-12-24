@@ -1,4 +1,4 @@
-<p align="center"><img src="../gorseller/tattiana.webp" alt="Tattiana: miğferli Athena başı, gözünden başlayan tek bir çizgiyle kazınmış gibi" width="360"></p>
+<p align="center"><img src="../gorseller/tattiana.webp" alt="Tattiana: gün batımında dev bir radyo çanağı, isim çanağın arkasında" width="360"></p>
 
 # Tattiana
 

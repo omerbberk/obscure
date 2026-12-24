@@ -1,4 +1,4 @@
-<p align="center"><img src="../gorseller/lyra.webp" alt="Lyra: lir çalan müz, lirin tellerinden başlayan tek bir çizgiyle kazınmış gibi" width="360"></p>
+<p align="center"><img src="../gorseller/lyra.webp" alt="Lyra: elektrik tellerinin arkasında kızıl güneş" width="360"></p>
 
 # Lyra
 

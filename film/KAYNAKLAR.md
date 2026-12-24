@@ -60,9 +60,23 @@
 | [Gün batımında Goldstone radarı](https://images.nasa.gov/details/PIA26150) | NASA/JPL-Caltech | Kamu malı |
 | [Piri Reis'in Venedik haritası](https://commons.wikimedia.org/wiki/File:Венеция._План_1525г_с_араб._Piri_Reis_big_fddec.jpg) | Piri Reis | Kamu malı |
 
-Kara delik görüntüsü kodla çizildi. Sayfadaki göz gravürü tablodaki göz fotoğrafından (`gorseller/goz-genis.webp`) çizildi: [Amanda Dalbjörn](https://commons.wikimedia.org/wiki/File:Eyes_tell_no_lies_%28Unsplash%29.jpg), CC0.
+Kara delik görüntüsü kodla çizildi.
 
 **Yazı tipleri:** Source Serif 4, Archivo, JetBrains Mono, Inter, Instrument Sans, Great Vibes, Cinzel ve Cinzel Decorative (SIL Open Font License).
+
+## Sayfadaki fotoğraflar
+
+[`araclar/kareler.py`](../araclar/kareler.py) hazırladı: kırpıldı, Lyra'nınki sağdan sola aynalandı, ismin arkada kalması için özne maskeleri çıkarıldı. Derinlik haritaları [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) ile çıkarıldı (Apache-2.0).
+
+| Kare | Görüntü | Kimden | Lisans |
+|---|---|---|---|
+| Açılış ve film düğmesi | [Göz](https://commons.wikimedia.org/wiki/File:Eyes_tell_no_lies_%28Unsplash%29.jpg) | Amanda Dalbjörn | CC0 |
+| Tattiana | [Gün batımında Goldstone radarı](https://images.nasa.gov/details/PIA26150) | NASA/JPL-Caltech | Kamu malı |
+| Lyra | [Güneş ve elektrik telleri](https://wordpress.org/photos/photo/81168d7f31/) | Nilesh Shiragave, WordPress Photo Directory | CC0 |
+| Fira | [Gün batımında kitap okuyan çocuk](https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-04-10_%28Unsplash%29.jpg) | Aaron Burden | CC0 |
+| Sonuçlardan önce | [Yörüngeden gün doğumu](https://images.nasa.gov/details/iss074e0784492) | NASA | Kamu malı |
+
+**Yazı tipleri:** Source Serif 4, Instrument Sans ve IBM Plex Mono (SIL Open Font License). Source Serif'in küçültülmüş hâli `sayfa/yazitipi/obscure-serif.woff2`; lisansı gereği adı değişti.
 
 ## Önceki film: `obscure.mp4`
 

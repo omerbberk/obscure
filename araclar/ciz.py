@@ -9,10 +9,10 @@ import uharfbuzz as hb
 KOK = Path(__file__).resolve().parent.parent
 GORSEL = KOK / "gorseller"
 
-# sayfanın mavisi: grafik levhasının zemini, ışığı ve ikisinin arası
-ZEMIN, ISIK, LOS = "#12304A", "#EEF1EF", "#A9BCC8"
-IZGARA, KENAR, CAM = "#28455E", "#45617A", "#1C3C58"
-PARLAK = {"tattiana": "#DB4630", "lyra": "#4F7BEA", "fira": "#C99400"}  # model renklerinin koyu zemin basamağı
+# sayfanın mürekkebi: grafik levhasının zemini, ışığı ve ikisinin arası
+ZEMIN, ISIK, LOS = "#12161D", "#F1F4F2", "#A6AFBA"
+IZGARA, KENAR, CAM = "#272D37", "#3C4450", "#1C222B"
+PARLAK = {"tattiana": "#4F7BEA", "lyra": "#DB4630", "fira": "#C99400"}  # sayfadaki karelerin renkleri: akşam mavisi, kızıl güneş, altın gök
 AD = {"tattiana": "Tattiana", "lyra": "Lyra", "fira": "Fira"}
 
 _yuz = {k: hb.Face(hb.Blob.from_file_path(str(KOK / "araclar" / "yazitipi" / v)))
