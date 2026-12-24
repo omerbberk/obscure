@@ -90,6 +90,6 @@
 | [Gün batımında Goldstone radarı](https://images.nasa.gov/details/PIA26150) | NASA/JPL-Caltech | Kamu malı |
 | [Piri Reis'in Venedik haritası](https://commons.wikimedia.org/wiki/File:Венеция._План_1525г_с_араб._Piri_Reis_big_fddec.jpg) | Piri Reis | Kamu malı |
 
-Kara delik görüntüsü kodla çizildi.
+Kara delik görüntüsü kodla çizildi. README'nin açılışındaki göz (`gorseller/goz.jpg`) bu filmden bir kare; fotoğraf [Amanda Dalbjörn](https://commons.wikimedia.org/wiki/File:Eyes_tell_no_lies_%28Unsplash%29.jpg), CC0.
 
 **Yazı tipleri:** Source Serif 4, Archivo, JetBrains Mono, Inter, Instrument Sans, Great Vibes, Cinzel ve Cinzel Decorative (SIL Open Font License).

@@ -1,12 +1,14 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="gorseller/o-koyu.svg"><img src="gorseller/o.svg" alt="Obscure logosu: içinde ışık noktası olan bir halka" width="72"></picture></p>
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/paylasim.jpg"><img src="gorseller/kapak.webp" alt="Karanlık bir oda. Duvardaki iğne deliğinden giren kırmızı, mavi ve kehribar ışık üç optik tezgâhtaki cam plakalardan geçiyor. Üstünde OBSCURE yazıyor." width="100%"></picture></p>
+<p align="center"><a href="https://omerbberk.github.io/obscure/"><img src="gorseller/goz.jpg" alt="Yakın planda mavi yeşil bir göz, gözbebeğinin yanında See yazıyor" width="100%"></a></p>
 
 <h3 align="center">Siber güvenlik, devre ve edebiyat için üç dil modeli.<br>Tarayıcında çalışır, çalışırken içini gösterir.</h3>
 
 <p align="center"><b><a href="https://omerbberk.github.io/obscure/">Sayfayı aç ve modelleri dene</a></b></p>
 
-Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*): küçük bir delikten ışık girer, içeride ne olduğu görünür. Her tezgâhtaki altı cam o modelin altı katmanı, üstlerindeki **16.064 noktanın her biri gerçek bir nöron**. Resimdeki ışıklar modellerin gerçek bir çalışmasından.
+Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*): küçük bir delikten ışık girer, içeride ne olduğu görünür. Her tezgâhtaki altı cam o modelin altı katmanı, üstlerindeki **16.064 noktanın her biri gerçek bir nöron**. Aşağıdaki ışıklar modellerin gerçek bir çalışmasından.
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/paylasim.jpg"><img src="gorseller/kapak.webp" alt="Karanlık bir oda. Duvardaki iğne deliğinden giren kırmızı, mavi ve kehribar ışık üç optik tezgâhtaki cam plakalardan geçiyor. Üstünde OBSCURE yazıyor." width="100%"></picture></p>
 
 Üç model de fansız bir MacBook Air'de sıfırdan, **toplam 37 dakikada** eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
 
