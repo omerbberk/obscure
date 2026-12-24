@@ -18,7 +18,7 @@ Anonim halk edebiyatı, Nutuk, Ömer Seyfettin'in hikâyeleri, Fuzûlî'nin Leyl
 |---|---:|---:|
 | Harf başına bit, görülmemiş metin | 2,15 | 2,48 |
 
-Eğitim: 1.000 adım, 5 dakika, MacBook Air M4. Görmediği metindeki kayıp son adıma kadar düştü, 4,30'a indi.
+Eğitim: 1.000 adım, macOS (Apple M4). Görmediği metindeki kayıp son adıma kadar düştü, 4,30'a indi.
 
 Üç başlangıç, düzeltilmemiş çıktı:
 

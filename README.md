@@ -10,7 +10,7 @@ Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*):
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="gorseller/paylasim.jpg"><img src="gorseller/kapak.webp" alt="Karanlık bir oda. Duvardaki iğne deliğinden giren kırmızı, mavi ve kehribar ışık üç optik tezgâhtaki cam plakalardan geçiyor. Üstünde OBSCURE yazıyor." width="100%"></picture></p>
 
-Üç model de fansız bir MacBook Air'de sıfırdan, **toplam 37 dakikada** eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
+Üç model de macOS'te sıfırdan eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
 
 <p align="center"><a href="https://omerbberk.github.io/obscure/#film"><img src="film/afis.jpg" alt="Türkçe filmin afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="49%"></a> <a href="https://omerbberk.github.io/obscure/#film-en"><img src="film/afis-en.jpg" alt="İngilizce filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="49%"></a><br><b><a href="https://omerbberk.github.io/obscure/#film">Filmi izle</a></b> · <b><a href="https://omerbberk.github.io/obscure/#film-en">İngilizce film</a></b>, ikisi de 72 saniye. Konsept filmler: Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu, küçük hâlleri bu depoda.</p>
 
@@ -43,7 +43,6 @@ Nutuk'tan türküye eski metinlerin sesini öğrendi; verdiğin başlangıcı o 
 | | Tattiana-mini | Lyra-mini | Fira-mini |
 |---|---:|---:|---:|
 | Parametre | 4.558.080 | 6.286.080 | 8.319.040 |
-| Eğitim | 11 dakika | 21 dakika | 5 dakika |
 | Yanıldığı yer | parola denemelerini kaçırma | büyük çarpma ve bölme | anlam |
 | Ayrıntı | [kart](modeller/tattiana.md) | [kart](modeller/lyra.md) | [kart](modeller/fira.md) |
 

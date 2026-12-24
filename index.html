@@ -24,9 +24,10 @@
 <!-- Logo: O. Halka iğne deliği, içindeki nokta ondan giren ışık. -->
 <svg hidden><symbol id="o" viewBox="0 0 100.8 100.8"><circle cx="50.4" cy="50.4" r="42.2" fill="none" stroke="currentColor" stroke-width="16.5"/><circle cx="50.4" cy="50.4" r="15.6" fill="currentColor"/></symbol></svg>
 <a class="amblem" href="#giris" aria-label="Obscure, başa dön"><svg class="o" aria-hidden="true"><use href="#o"/></svg></a>
+<nav class="menu" aria-label="Bölümler"><a href="#tattiana">Tattiana</a><a href="#lyra">Lyra</a><a href="#fira">Fira</a><a href="#filmler">Filmler</a><a href="#sonuclar">Sonuçlar</a></nav>
 
 <div class="oda">
-  <div class="tuval" aria-hidden="true"><canvas id="sahne"></canvas></div>
+  <div class="tuval" aria-hidden="true"><canvas id="sahne"></canvas><div class="goz"><img src="gorseller/goz-genis.webp" alt="" width="2100" height="1400" decoding="async" fetchpriority="low"></div></div>
 
   <main class="akis">
     <header class="giris" id="giris">
@@ -36,8 +37,6 @@
         <p class="eylem">
           <a class="dugme" href="#tattiana">Modelleri dene</a>
           <a class="filmi-ac" href="film/obscure.mp4" data-film="tr"><svg class="o" aria-hidden="true"><use href="#o"/></svg><span class="bag">Filmi izle</span></a>
-          <a class="bag" href="film/obscure-en.mp4" hreflang="en" data-film="en">İngilizce film</a>
-          <a class="bag" href="https://github.com/omerbberk/obscure">Kaynak kod</a>
         </p>
       </div>
       <p class="kunye">Camlardaki <span data-nokta>16.064</span> noktanın her biri gerçek bir nöron. Şu an izlediğin, modellerin gerçek bir çalışmasının kaydı.</p>
@@ -116,41 +115,55 @@
         <p class="sinir">Yazdıkları tarihî bilgi değildir. Kişi, tarih ve olay uydurur; anlam çoğu zaman dağılır.</p>
       </div>
     </section>
-    <div class="cikis" id="cikis"></div>
+    <section class="cikis" id="cikis" aria-labelledby="b-filmler">
+      <div class="durak" id="filmler"></div>
+      <div class="goz-yazi">
+        <h2 id="b-filmler">Göz de karanlık bir oda</h2>
+        <p class="ozet">Işık gözbebeğinden girer, görüntü içeride oluşur. Obscure'un 72 saniyelik iki filmi var. Anlattıkları kurgu, bu sayfadaki üç küçük model gerçek.</p>
+        <p class="eylem">
+          <a class="dugme" href="film/obscure.mp4" data-film="tr">Filmi izle</a>
+          <a class="bag" href="film/obscure-en.mp4" hreflang="en" data-film="en">İngilizce film</a>
+        </p>
+      </div>
+    </section>
     <p class="gizli" role="status" data-duyuru></p>
   </main>
 </div>
 
 <div class="disari">
-  <section class="bolum" aria-labelledby="b-sinav">
+  <section class="bolum" id="sonuclar" aria-labelledby="b-sinav">
     <h2 id="b-sinav">Sınav sonuçları</h2>
-    <p class="ozet">Üçü de fansız bir MacBook Air'de sıfırdan eğitildi, toplam 37 dakikada. Sınavda gördükleri hiçbir örnek eğitimde yoktu.</p>
+    <p class="ozet">Üçü de macOS'te sıfırdan eğitildi. Sınavda gördükleri hiçbir örnek eğitimde yoktu.</p>
     <div class="tablo">
       <table>
-        <thead><tr><th scope="col">Model</th><th scope="col">Sınav</th><th scope="col">Sonuç</th><th scope="col">Nerede yanılıyor</th></tr></thead>
+        <thead><tr><th scope="col">Model</th><th scope="col">Sonuç</th><th scope="col">Nerede yanılıyor</th></tr></thead>
         <tbody>
-          <tr class="tattiana"><th scope="row">Tattiana-mini<small><span data-parametre="tattiana-mini">4,56 M</span> parametre, <span data-dakika="tattiana">11</span> dakika eğitim</small></th>
-            <td>9.000 yeni günlük</td><td><b>%99,8</b> doğru karar</td><td>Yanıldığında çoğunlukla parola denemelerini kaçırıyor.</td></tr>
-          <tr class="lyra"><th scope="row">Lyra-mini<small><span data-parametre="lyra-mini">6,29 M</span> parametre, <span data-dakika="lyra">21</span> dakika eğitim</small></th>
-            <td>1.232 yeni soru</td><td><b>%90</b> baştan sona doğru çözüm</td><td>Çok basamaklı çarpma ve bölme.</td></tr>
-          <tr class="fira"><th scope="row">Fira-mini<small><span data-parametre="fira-mini">8,32 M</span> parametre, <span data-dakika="fira">5</span> dakika eğitim</small></th>
-            <td>168 bin harflik yeni metin</td><td>Harf başına <b>2,15</b> bit <small>düşük daha iyi; aynı metinleri gören xz sıkıştırıcısı 2,48</small></td><td>Ses tutuyor, anlam çoğu zaman tutmuyor.</td></tr>
+          <tr class="tattiana"><th scope="row">Tattiana-mini<small><span data-parametre="tattiana-mini">4,56 M</span> parametre</small></th>
+            <td><b>%99,8</b> 9.000 yeni günlükte doğru karar</td><td>Yanıldığında çoğunlukla parola denemelerini kaçırıyor.</td></tr>
+          <tr class="lyra"><th scope="row">Lyra-mini<small><span data-parametre="lyra-mini">6,29 M</span> parametre</small></th>
+            <td><b>%90</b> 1.232 yeni soruda baştan sona doğru çözüm</td><td>Çok basamaklı çarpma ve bölme.</td></tr>
+          <tr class="fira"><th scope="row">Fira-mini<small><span data-parametre="fira-mini">8,32 M</span> parametre</small></th>
+            <td><b>2,15</b> Harf başına bit, 168 bin harflik yeni metinde. Düşük daha iyi: aynı metinleri gören xz sıkıştırıcısı 2,48.</td><td>Ses tutuyor, anlam çoğu zaman tutmuyor.</td></tr>
         </tbody>
       </table>
     </div>
-    <h3>Lyra konu konu</h3>
-    <ul class="cubuklar" data-cubuklar></ul>
+    <div class="konular">
+      <h3>Lyra konu konu</h3>
+      <ul class="cubuklar" data-cubuklar></ul>
+    </div>
   </section>
 
   <section class="bolum kagit" aria-labelledby="b-kagit">
     <div class="olcek">
-      <div class="dev" aria-hidden="true"><i></i></div>
-      <div class="olcek-yazi">
-        <h2 id="b-kagit">Aynı kod, 160.997 kat büyük</h2>
-        <p class="ozet">Mavi alan Lyra 3: <span data-parametre="lyra-3">1,01 T</span> parametre. Köşedeki nokta, az önce çalıştırdığın Lyra-mini. Alanlar gerçek ölçekte.</p>
-        <p>Dev modeller yalnız kâğıt üstünde var. Aynı mimari dosyasından kurulurlar, tek fark ayar dosyasıdır. Bu boyda bir eğitim yapılmadı, ağırlıkları yok.</p>
+      <div class="olcek-sahne">
+        <div class="dev" aria-hidden="true"><i></i><p class="sayac"><b data-sayac>160.997</b> Lyra-mini<span> = Lyra 3</span></p></div>
+        <div class="olcek-yazi">
+          <h2 id="b-kagit">Aynı kod, 160.997 kat büyük</h2>
+          <p class="ozet">Her nokta, az önce çalıştırdığın Lyra-mini kadar. Lyra 3'ün <span data-parametre="lyra-3">1,01 T</span> parametresi bunlardan 160.997 tane eder.</p>
+        </div>
       </div>
     </div>
+    <p class="kagit-not">Dev modeller yalnız kâğıt üstünde var. Aynı mimari dosyasından kurulurlar, tek fark ayar dosyasıdır. Bu boyda bir eğitim yapılmadı, ağırlıkları yok.</p>
     <div class="uc-yil">
       <h3>Üç yıllık yol <span class="etiket">Senaryo</span></h3>
       <p>Obscure bir konsept proje. Bu takvim, üç modelin Aralık 2023'ten bugüne nasıl büyüdüğünü anlatan bir kurgu.</p>

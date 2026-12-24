@@ -38,7 +38,7 @@ def kayip():
         t.yaz(p[-1][0] + 15, p[-1][1] + 6, tr(son, 2 if son > 0.1 else 4), 17, agirlik=600)
         sol = 40 + i * 382
         t.ad(sol, 134, e["model"], PARLAK[a], 20)
-        t.yaz(sol, 160, f"{tr(e['parametre'] / 1e6, 1)} M parametre, {tr(e['sure_sn'] / 60)} dakika", 16, LOS)
+        t.yaz(sol, 160, f"{tr(e['parametre'] / 1e6, 1)} M parametre", 16, LOS)
         t.yaz(x0, y0 + 27, "0", 15, LOS)
         t.yaz(x0 + en, y0 + 27, f"{tr(e['adim'])} adım", 15, LOS, hiza="sag")
     return t.kaydet("mini-kayip")

@@ -18,7 +18,7 @@ Yedi satırlık bir günlük penceresi okur, altı karardan birini ve kaynak adr
 |---|---:|
 | Doğru karar | 8.982 / 9.000 (%99,8) |
 | Karar ve kaynak adresi birlikte doğru | 8.973 / 9.000 (%99,7) |
-| Eğitim | 1.600 adım, 11 dakika, MacBook Air M4 |
+| Eğitim | 1.600 adım, macOS (Apple M4) |
 
 Sınavdaki 9.000 pencerenin hiçbiri eğitimde yoktu. 18 yanlışın 10'u, parola denemelerine "temiz" demek.
 

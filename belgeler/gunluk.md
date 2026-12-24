@@ -32,4 +32,4 @@
 
 **Kasım.** Lyra 3 bitti: 1,01 trilyon parametre, belirteç başına 67 milyarı çalışıyor.
 
-**22 Aralık 2026 (gerçek).** Tattiana-mini, Lyra-mini ve Fira-mini fansız bir MacBook Air'de toplam 37 dakikada sıfırdan eğitildi. Kayıtları `olcumler/` altında.
+**22 Aralık 2026 (gerçek).** Tattiana-mini, Lyra-mini ve Fira-mini macOS'te sıfırdan eğitildi. Kayıtları `olcumler/` altında.

@@ -1,6 +1,7 @@
 // Sayfanın akışı: 3B oda, üç deney paneli ve ölçümler.
 import { EN_UZUN, KARARLAR, gunlukUret } from './gunluk.js';
 import { modelAc } from './motor/index.js';
+import { olcekKur } from './olcek.js';
 import { KONULAR, coz, denetle, gorulmemis, sema, soruUret } from './sorular.js';
 
 const $ = (s, k = document) => k.querySelector(s);
@@ -28,7 +29,7 @@ class Uyari extends Error {} // kullanıcıya söylenecek söz, sayfa hatası de
 
 // --- 3B oda -----------------------------------------------------------------
 const tuvalKutu = $('.tuval'), tuval = $('#sahne');
-let sahne = null, bolge = 'giris', odaEkranda = false;
+let sahne = null, bolge = 'giris', odaEkranda = false, gozAcik = false; // gozAcik: göz odayı tamamen örttü
 const CIKIS = { x: 0.5, y: 0.34 }; // çıkış pozunda deliğin ekrandaki yeri
 
 /** Logodaki O'nun odadaki yeri. O ekrandan çıkınca delik üst kenarda bekler, tezgâhlar görünür kalır. */
@@ -44,10 +45,10 @@ function pozVer(sure) {
   else sahne.poz('hepsi', { sure, delik: bolge === 'giris' ? logoDeligi() : CIKIS });
 }
 
-/** Oda ekrandan çıkınca ya da film açılınca çizim de kayıt da durur. */
+/** Oda ekrandan çıkınca, göz odayı örtünce ya da film açılınca çizim de kayıt da durur. */
 function odaIsle() {
   if (!sahne) return;
-  if (odaEkranda && !film.open) { sahne.baslat(); kayitCal(); } else { sahne.durdur(); kayitDur(); }
+  if (odaEkranda && !gozAcik && !film.open) { sahne.baslat(); kayitCal(); } else { sahne.durdur(); kayitDur(); }
 }
 
 async function odaKur() {
@@ -59,6 +60,7 @@ async function odaKur() {
     if (!sahne) return;
     sahne.boyut(tuvalKutu.clientWidth, tuvalKutu.clientHeight, Math.min(devicePixelRatio, kucukCihaz ? 1.5 : 1.75));
     pozVer(0);
+    gozAc();
   };
   new ResizeObserver(boyutla).observe(tuvalKutu);
   boyutla();
@@ -70,23 +72,38 @@ async function odaKur() {
 
 // Ekranın ortasından geçen bölüm kamerayı yönetir
 const bolgeler = new IntersectionObserver(g => {
-  for (const { isIntersecting, target } of g) if (isIntersecting && target.id !== bolge) { bolge = target.id; pozVer(1.6); kayitCal(); }
+  for (const { isIntersecting, target } of g) if (isIntersecting && target.id !== bolge) { bolge = target.id; pozVer(1.6); kayitCal(); if (bolge === 'cikis') gozIzle(performance.now() + 1700); }
 }, { rootMargin: '-50% 0px -50% 0px' });
 document.querySelectorAll('.giris, .model, .cikis').forEach(b => bolgeler.observe(b));
-const cikis = $('#cikis');
-/** Çıkışta kaydırdıkça ışık iğne deliğinden büyür, oda dolunca sayfanın aydınlık yarısı gelir. */
-function isikDoldur() {
-  const r = cikis.getBoundingClientRect(), en = tuvalKutu.clientWidth, boy = tuvalKutu.clientHeight, yol = r.height - boy;
-  const t = yol > 0 ? Math.min(1, Math.max(0, -r.top / yol)) : 0;
+const cikis = $('#cikis'), gozYazi = $('.goz-yazi'), gozResmi = $('.goz img');
+const BEBEK = { x: 0.4187, y: 0.525 }; // fotoğrafta gözbebeğinin yeri
+let gozde = null; // gözbebeğinin ekrandaki yeri; film oradan açılır
+const sikistir = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yumusak = x => x * x * (3 - 2 * x), ara = (a, b, t) => a + (b - a) * t;
+/** Çıkışta kaydırdıkça iğne deliği büyür: önce ışık, sonra içindeki göz. Göz ekranı kaplayınca filmlerin yazısı gelir. */
+function gozAc() {
+  if (azHareket) return;
+  const r = cikis.getBoundingClientRect(), en = tuvalKutu.clientWidth, boy = tuvalKutu.clientHeight;
+  const t = sikistir(-r.top / (0.72 * boy));
   tuvalKutu.classList.toggle('doluyor', t > 0);
+  gozYazi.classList.toggle('acildi', t > 0.86);
+  if (gozAcik !== t >= 1) { gozAcik = t >= 1; odaIsle(); }
   if (!t) return;
-  const { x, y } = sahne?.delik() ?? { x: CIKIS.x * en, y: CIKIS.y * boy }, R = 2.05 * Math.hypot(Math.max(x, en - x), Math.max(y, boy - y));
-  for (const [k, v] of [['--ix', x], ['--iy', y], ['--ir', R * t ** 2.2]]) tuvalKutu.style.setProperty(k, v.toFixed(1) + 'px');
+  const { x, y } = sahne?.delik() ?? { x: CIKIS.x * en, y: CIKIS.y * boy }, R = 1.03 * Math.hypot(Math.max(x, en - x), Math.max(y, boy - y));
+  // Göz, bebeği deliğin üstünde ve yakından başlar; fotoğraf hiçbir an ekranın kenarını açmaz
+  const W = gozResmi.width, H = gozResmi.height, kapla = Math.max(en / W, boy / H), k = yumusak(t);
+  const o = kapla * ara(2, dar.matches ? 1.28 : 1.15, k), son = dar.matches ? { x: 0.5, y: 0.36 } : { x: 0.48, y: 0.38 };
+  const sol = sikistir(ara(x, son.x * en, k) - BEBEK.x * W * o, en - W * o, 0), ust = sikistir(ara(y, son.y * boy, k) - BEBEK.y * H * o, boy - H * o, 0);
+  gozResmi.style.transform = `translate(${sol.toFixed(1)}px, ${ust.toFixed(1)}px) scale(${o.toFixed(4)})`;
+  gozde = { x: sol + BEBEK.x * W * o, y: ust + BEBEK.y * H * o };
+  for (const [ad, v] of [['--ix', `${x.toFixed(1)}px`], ['--iy', `${y.toFixed(1)}px`], ['--ir', `${(R * t ** 2.2).toFixed(1)}px`], ['--belir', yumusak(sikistir((t - 0.16) / 0.3)).toFixed(3)], ['--son', yumusak(sikistir((t - 0.7) / 0.3)).toFixed(3)]]) tuvalKutu.style.setProperty(ad, v);
 }
+/** Kamera odaya dönerken delik ekranda kayar; göz de kaydırma olmadan onu izler. */
+function gozIzle(son) { gozAc(); if (bolge === 'cikis' && performance.now() < son) requestAnimationFrame(() => gozIzle(son)); }
 // Girişte iğne deliği logodaki O harfinden ayrılmasın
 addEventListener('scroll', () => {
   if (bolge === 'giris') sahne?.poz('hepsi', { delik: logoDeligi(), surdur: true });
-  isikDoldur();
+  gozAc();
+  olcekCiz();
 }, { passive: true });
 
 // --- kayıt: canlı deney başlamadan camlarda dönen gerçek çalıştırma -------------
@@ -98,7 +115,7 @@ const kayitYukle = () => (kayitSozu ??= json('sayfa/kayit.json').then(k => {
 }).catch(h => { kayitSozu = null; throw h; }));
 async function kayitCal() {
   kayitDur();
-  if (!sahne || !odaEkranda || film.open) return;
+  if (!sahne || !odaEkranda || gozAcik || film.open) return;
   const k = (kayitDurdur = new AbortController()), adlar = (bolge in PANEL ? [bolge] : Object.keys(PANEL)).filter(a => !PANEL[a].canli);
   try {
     const kayit = await kayitYukle();
@@ -139,9 +156,9 @@ function filmAc(e, ad = e.currentTarget.dataset.film) {
   if (e?.metaKey || e?.ctrlKey || e?.shiftKey) return; // yeni sekmede açmak isteyen dosyayı görür
   e?.preventDefault();
   if (film.open) return;
-  const o = $(bolge === 'giris' ? '.logo circle' : '.amblem').getBoundingClientRect();
-  film.style.setProperty('--fx', `${o.x + o.width / 2}px`);
-  film.style.setProperty('--fy', `${o.y + o.height / 2}px`);
+  const o = $(bolge === 'giris' ? '.logo circle' : '.amblem').getBoundingClientRect(), n = bolge === 'cikis' && gozde ? gozde : { x: o.x + o.width / 2, y: o.y + o.height / 2 };
+  film.style.setProperty('--fx', `${n.x}px`);
+  film.style.setProperty('--fy', `${n.y}px`);
   filmTak(ad);
   film.showModal();
   film.getBoundingClientRect(); // kapalı hâli çizilsin ki geçiş oradan başlasın
@@ -180,10 +197,26 @@ video.addEventListener('error', async () => {
 });
 if (/^#film(-en)?$/.test(location.hash)) filmAc(null, location.hash === '#film' ? 'tr' : 'en');
 
-// Sabit logo: girişte gizli, aydınlık bölümde koyu
-const amblem = $('.amblem');
+// Sabit logo ve menü: logo girişte gizli, ikisi de aydınlık bölümde koyu
+const amblem = $('.amblem'), menu = $('.menu');
 new IntersectionObserver(([g]) => amblem.classList.toggle('gorunur', !g.isIntersecting), { rootMargin: '0px 0px -70% 0px' }).observe($('.giris'));
-new IntersectionObserver(([g]) => amblem.classList.toggle('gunduz', g.isIntersecting), { rootMargin: '0px 0px -95% 0px' }).observe($('.disari'));
+new IntersectionObserver(([g]) => { for (const e of [amblem, menu]) e.classList.toggle('gunduz', g.isIntersecting); }, { rootMargin: '0px 0px -95% 0px' }).observe($('.disari'));
+const menuYeri = new Map([...menu.children].map(m => { const h = m.getAttribute('href'); return [$({ '#filmler': '#cikis', '#sonuclar': '.disari' }[h] ?? h), m]; }));
+const menuGoz = new IntersectionObserver(g => { for (const { target, isIntersecting } of g) menuYeri.get(target).toggleAttribute('aria-current', isIntersecting); }, { rootMargin: '-50% 0px -50% 0px' });
+for (const b of menuYeri.keys()) menuGoz.observe(b);
+
+// --- ölçek: kaydırdıkça bir Lyra-mini'den Lyra 3'e uzaklaşır ---------------------
+const olcek = $('.olcek'), dev = $('.dev'), sayac = $('[data-sayac]');
+const olcekSur = olcekKur(dev, +sayac.textContent.replace('.', ''));
+function olcekCiz() {
+  if (!olcekSur || !dev.classList.contains('canli')) return;
+  const r = olcek.getBoundingClientRect(), yol = r.height - innerHeight;
+  if (r.top > innerHeight || r.bottom < 0) return;
+  const u = azHareket || yol <= 0 ? 1 : yumusak(sikistir((-r.top / yol - 0.04) / 0.8));
+  sayac.textContent = sayi(olcekSur(u));
+  dev.classList.toggle('uzak', u > 0.97);
+}
+new ResizeObserver(olcekCiz).observe(dev);
 
 // --- deney panelleri ---------------------------------------------------------
 const INDIRME = { tattiana: '9,1 MB', lyra: '12,6 MB', fira: '16,6 MB' };

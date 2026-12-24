@@ -150,20 +150,15 @@ class Sayfa(unittest.TestCase):
         cls.html, cls.readme = (KOK / "index.html").read_text(), (KOK / "README.md").read_text()
         cls.ayar = hepsi()
         cls.olc = {a: json.loads((KOK / "olcumler" / f"{a}-sinama.json").read_text()) for a in ("tattiana", "lyra", "fira")}
-        cls.egitim = {a: json.loads((KOK / "olcumler" / f"{a}-egitim.json").read_text()) for a in cls.olc}
 
     def ikisinde(self, *parcalar):
         for p in parcalar:
             for ad, metin in (("index.html", self.html), ("README.md", self.readme)):
                 self.assertTrue(p in metin, f"{ad} içinde yok: {p}")
 
-    def test_parametre_ve_sure(self):
+    def test_parametre(self):
         for ad, yazi in re.findall(r'data-parametre="([^"]+)">([^<]+)<', self.html):
             self.assertEqual(yazi, kisalt(self.ayar[ad].parametre()), ad)
-        for ad, yazi in re.findall(r'data-dakika="([^"]+)">([^<]+)<', self.html):
-            self.assertEqual(yazi, f"{self.egitim[ad]['sure_sn'] / 60:.0f}", ad)
-            self.assertIn(f"{yazi} dakika", self.readme)
-        self.ikisinde(f"{sum(e['sure_sn'] for e in self.egitim.values()) / 60:.0f} dakika")
         for ad in self.olc:
             self.assertIn(tr(self.ayar[f"{ad}-mini"].parametre()), self.readme)
             self.assertIn(tr(self.ayar[f"{ad}-3"].parametre()), self.readme)
