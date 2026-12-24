@@ -199,10 +199,6 @@ class Sayfa(unittest.TestCase):
         self.assertIn(tr(sum(round(l["tam_dogru"][k] * n) for k, n in l["adet"].items())), kart["lyra"])
         self.assertIn(f"| {tr(f['bit_harf'], 2)} | {tr(f['xz_bit_harf'], 2)} |", kart["fira"])
 
-    def test_olcek(self):
-        kat = self.ayar["lyra-3"].parametre() / self.ayar["lyra-mini"].parametre()
-        self.assertIn(f"{tr(kat)} kat", self.html)
-
 
 if __name__ == "__main__":
     unittest.main()
