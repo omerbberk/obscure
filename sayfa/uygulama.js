@@ -1,6 +1,6 @@
-// Sayfanın akışı: canlı O, üç deney paneli ve film.
+// Sayfanın akışı: gravürler, üç deney paneli ve film.
 import { EN_UZUN, KARARLAR, gunlukUret } from './gunluk.js';
-import { halkaKur } from './halka.js';
+import { gravurKur } from './gravur.js';
 import { modelAc } from './motor/index.js';
 import { KONULAR, coz, denetle, gorulmemis, sema, soruUret } from './sorular.js';
 
@@ -26,87 +26,67 @@ function bekle(ms, sinyal) {
 const iptalMi = h => h?.name === 'AbortError';
 class Uyari extends Error {} // kullanıcıya söylenecek söz, sayfa hatası değil
 
-// --- canlı O ------------------------------------------------------------------
-const ADLAR = ['tattiana', 'lyra', 'fira'], AD = { tattiana: 'Tattiana', lyra: 'Lyra', fira: 'Fira' };
-const ilk = $('.ilk'), oKutu = $('.halka'), harf = $('.harf'), yazilan = $('.yazilan');
-const halka = halkaKur($('#halka'), { hareket: !azHareket });
-let secili = 'tattiana', giriste = true, oEkranda = false;
-const denenen = new Set(); // ziyaretçinin çalıştırdığı modeller: onlarda kayıt dönmez
+// --- gravürler ----------------------------------------------------------------
+const ADLAR = ['tattiana', 'lyra', 'fira'];
+const giris = $('.giris'), dene = $('.dene'), oda = $('.oda'), goz = $('.goz');
+let secili = 'tattiana';
 
-/** O'nun ortasında, ışıkları yanan harf durur. */
-function harfYaz(s = '') {
-  s = s.trim();
-  harf.textContent = s;
-  harf.style.setProperty('--n', Math.max(1, [...s].length));
+/** Bir öğenin, tuvalin sol üstüne göre yeri. */
+const kutu = (e, tuval) => { const a = e.getBoundingClientRect(), b = tuval.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height]; };
+const orta = (e, tuval, x = 0.5, y = 0.5) => { const [l, t, w, h] = kutu(e, tuval); return [l + w * x, t + h * y]; };
+/** Görünür olunca bir kez çalışır. */
+const gorununce = (e, f) => new IntersectionObserver(([g], n) => { if (g.isIntersecting) { n.disconnect(); f(); } }).observe(e);
+
+// Giriş: üç heykel de logonun O'sundan çıkan tek çizgiyle çizilir
+const heykeller = [...giris.querySelectorAll('[data-gravur]')];
+let bakilan = null;
+const girisGravuru = gravurKur($('.gravur', giris), () => {
+  const t = $('.gravur', giris);
+  return { merkez: orta($('.ust .logo circle'), t), resimler: heykeller.map(e => ({ ad: e.dataset.gravur, kutu: kutu(e, t), pencere: kutu(e.parentElement, t), guc: !bakilan ? 0.8 : bakilan === e.parentElement ? 0.95 : 0.5 })) };
+}, { hareket: !azHareket });
+document.documentElement.classList.toggle('gravursuz', !girisGravuru);
+girisGravuru?.ilerle(1, 620);
+for (const { parentElement: e } of heykeller) {
+  const bak = v => () => { bakilan = v; girisGravuru?.canlan(); };
+  for (const [olay, v] of [['pointerenter', e], ['focus', e], ['pointerleave', null], ['blur', null]]) e.addEventListener(olay, bak(v));
 }
 
-/** Halka hangi modeli gösterecek: girişte üçü sırayla, denemede seçili olan. */
-function halkaDurum() {
-  const giris = giriste && !dar.matches;
-  ilk.dataset.altyazi = giris ? 'giris' : secili;
-  if (giris || (dar.matches && !denenen.has(secili))) return kayitCal();
-  kayitDur();
-  if (PANEL[secili].kontrol) return;
-  halka?.goster(secili);
-  halka?.sondur();
+// Deneme: seçili modelin heykeli. Çizgi her birinde anlamlı bir yerden başlar: Athena'nın gözü, lirin telleri, eldeki tomar
+const ODAK = { tattiana: [0.6, 0.47], lyra: [0.77, 0.27], fira: [0.47, 0.69] };
+const odaYeri = $('[data-gravur]', oda), odaTuvali = $('.gravur', oda);
+const odaGravuru = gravurKur(odaTuvali, () => ({ merkez: orta(odaYeri, odaTuvali, ...ODAK[odaYeri.dataset.gravur]), resimler: [{ ad: odaYeri.dataset.gravur, kutu: kutu(odaYeri, odaTuvali) }] }), { hareket: !azHareket });
+let resimYeri = 0, degisiyor = false;
+/** Model çalışırken resim de onunla birlikte ilerler. */
+function resimOrani(x, ms = 260) {
+  resimYeri = azHareket ? 1 : x;
+  if (!degisiyor) odaGravuru?.ilerle(resimYeri, ms);
+}
+/** Sekme değişti: eldeki çizgi geri sarılır, seçili modelinki başlar. */
+async function resmiDegistir() {
+  resimYeri = 1;
+  if (!odaGravuru) odaYeri.dataset.gravur = secili;
+  if (!odaGravuru || degisiyor) return;
+  degisiyor = true;
+  await odaGravuru.ilerle(0, 70);
+  odaYeri.dataset.gravur = secili;
+  degisiyor = false;
+  odaGravuru.ilerle(resimYeri, 520);
 }
 
-// Giriş kaydı: üç modelin gerçek birer çalıştırması
-let kayitSozu, kayitDurdur;
-function kayitDur() {
-  if (!kayitDurdur) return;
-  kayitDurdur.abort();
-  kayitDurdur = null;
-  harfYaz();
-  yazilan.textContent = '';
-}
-const kayitYukle = () => (kayitSozu ??= fetch(new URL('sayfa/kayit.json', kok)).then(c => { if (!c.ok) throw new Error(`kayit.json: ${c.status}`); return c.json(); }).then(k => {
-  for (const v of Object.values(k)) v.isik = Uint8Array.from(atob(v.veri), c => c.charCodeAt(0));
-  return k;
-}).catch(h => { kayitSozu = null; throw h; }));
-async function kayitCal() {
-  kayitDur();
-  if (!halka || !oEkranda || film.open) return;
-  const k = (kayitDurdur = new AbortController()), sirayla = !dar.matches;
-  try {
-    halka.goster(sirayla ? ADLAR[0] : secili);
-    const kayit = await kayitYukle();
-    for (let i = 0; !k.signal.aborted; i++) {
-      const ad = sirayla ? ADLAR[i % 3] : secili, { on, parca, nokta, isik } = kayit[ad];
-      const yaz = s => { yazilan.replaceChildren(Object.assign(document.createElement('b'), { textContent: AD[ad] }), ' ', s.split('\n').at(-1)); };
-      halka.goster(ad);
-      if (azHareket) { halka.yak(isik.subarray(-nokta)); return yaz(on + parca.join('')); }
-      yaz(on);
-      await bekle(700, k.signal);
-      let tam = on;
-      for (let t = 0; t < parca.length; t++) {
-        halka.yak(isik.subarray(t * nokta, (t + 1) * nokta));
-        harfYaz(parca[t]);
-        yaz(tam += parca[t]);
-        await bekle(170, k.signal);
-      }
-      harfYaz();
-      await bekle(1500, k.signal);
-      halka.sondur();
-      await bekle(700, k.signal);
-    }
-  } catch (h) { if (!iptalMi(h)) console.error(h); }
-}
-new IntersectionObserver(([g]) => { if (oEkranda !== g.isIntersecting) { oEkranda = g.isIntersecting; halkaDurum(); } }).observe(oKutu);
-new IntersectionObserver(([g]) => { if (giriste !== g.isIntersecting) { giriste = g.isIntersecting; halkaDurum(); } }, { rootMargin: '-45% 0px 0px 0px' }).observe($('.giris'));
-dar.addEventListener('change', halkaDurum);
+// Film: çizgi gözbebeğinden başlar
+const filmDugmesi = $('[data-film]'), gozYeri = $('[data-gravur]', goz), gozTuvali = $('.gravur', goz);
+const gozGravuru = gravurKur(gozTuvali, () => ({ merkez: orta(gozYeri, gozTuvali), resimler: [{ ad: 'goz', kutu: kutu(gozYeri, gozTuvali) }] }), { hareket: !azHareket });
+gorununce(goz, () => gozGravuru?.ilerle(1, 700));
 
 // --- film --------------------------------------------------------------------
-const film = $('.film'), video = $('video', film), gozResmi = $('.goz img');
+const film = $('.film'), video = $('video', film);
 const FILM = { genis: 'film/obscure-en.mp4', dar: 'film/obscure-en-720.mp4', afis: 'film/afis-en.jpg' };
-const BEBEK = { x: 0.4187, y: 0.525 }; // fotoğrafta gözbebeğinin yeri
 let kapaniyor = false;
 
 /** Film gözbebeğinden açılır; göz ekranda değilse ortadan. */
 function filmYeri() {
-  const r = gozResmi.getBoundingClientRect(), W = gozResmi.width / gozResmi.height, k = Math.max(r.width / 2100, r.height / 1400);
-  const x = r.left + r.width / 2 + (BEBEK.x - 0.5) * 2100 * k, y = r.top + r.height / 2 + (BEBEK.y - 0.5) * 1400 * k;
-  return W && y > 0 && y < innerHeight ? { x, y } : { x: innerWidth / 2, y: innerHeight / 2 };
+  const r = filmDugmesi.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  return y > 0 && y < innerHeight ? { x, y } : { x: innerWidth / 2, y: innerHeight / 2 };
 }
 function filmAc(e) {
   if (e?.metaKey || e?.ctrlKey || e?.shiftKey) return; // yeni sekmede açmak isteyen dosyayı görür
@@ -120,7 +100,6 @@ function filmAc(e) {
   video.focus({ preventScroll: true });
   film.getBoundingClientRect(); // kapalı hâli çizilsin ki geçiş oradan başlasın
   film.classList.add('acik');
-  halkaDurum();
   video.play().catch(() => { video.poster = new URL(FILM.afis, kok); }); // tarayıcı izin vermedi: afiş ve oynat düğmesi
 }
 async function filmKapat() {
@@ -133,9 +112,8 @@ async function filmKapat() {
   film.close();
   video.currentTime = 0;
   kapaniyor = false;
-  halkaDurum();
 }
-$('[data-film]').addEventListener('click', filmAc);
+filmDugmesi.addEventListener('click', filmAc);
 $('[data-kapat]', film).addEventListener('click', filmKapat);
 film.addEventListener('cancel', e => { e.preventDefault(); filmKapat(); });
 video.addEventListener('ended', filmKapat);
@@ -187,42 +165,39 @@ function panelKur(ad, { secenekler, secilince, calistir }) {
       k.signal.throwIfAborted();
       p.iniyor = false;
       form.classList.add('calisiyor');
-      denenen.add(ad);
-      kayitDur();
-      halka?.goster(ad);
+      resimOrani(0, 70);
       p.durum('');
       yazi.textContent = 'Durdur';
       duyuru.textContent = '';
-      // Dar ekranda O ile cevap birlikte görünsün
-      if (dar.matches && oKutu.getBoundingClientRect().top < 0) oKutu.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'start' });
+      // Dar ekranda resimle cevap birlikte görünsün
+      if (dar.matches && oda.getBoundingClientRect().top < 0) oda.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'start' });
       await calistir(m, k.signal);
       duyuru.textContent = sonuc.innerText;
     } catch (h) {
       if (iptalMi(h)) { if (p.iniyor) ilkSoz(); }
       else { if (!(h instanceof Uyari)) { console.error(h); delete acik[ad]; } p.durum(h.message, true); } // sonraki deneme modeli yeniden açar
     } finally {
-      if (ad === secili && !kayitDurdur) harfYaz();
+      if (ad === secili) resimOrani(1);
       if (p.kontrol === k || !p.kontrol) { p.kontrol = null; p.iniyor = false; form.classList.remove('calisiyor'); yazi.textContent = etiket; dugme.style.removeProperty('--oran'); }
     }
   });
   return p;
 }
 
-/** Motorun olaylarını gözle izlenecek hızda, geldikçe sırayla verir. */
-async function* izle(m, metin, secenek, sinyal) {
+/** Motorun olaylarını gözle izlenecek hızda, geldikçe sırayla verir. beklenen: cevabın aşağı yukarı kaç parça tuttuğu, resim ona göre ilerler. */
+async function* izle(m, metin, { beklenen, ...secenek }, sinyal) {
   const sira = [];
-  let bitti = false, okuma, uyandir = () => {};
+  let bitti = false, okuma, uyandir = () => {}, okumaPayi = 0;
   const soz = m.uret(metin, { ...secenek, sinyal, okuma: o => { okuma = o; uyandir(); }, adim: o => { sira.push(o); uyandir(); } });
   soz.then(() => { bitti = true; uyandir(); }, () => { bitti = true; uyandir(); });
   const olay = () => new Promise(r => { uyandir = r; });
   while (!okuma && !bitti) await olay();
-  if (okuma) yield { okuma };
+  if (okuma) { yield { okuma }; okumaPayi = resimYeri; }
   for (let i = 0; ; i++) {
     while (i >= sira.length && !bitti) await olay();
     sinyal.throwIfAborted(); // motor durdurulunca hata vermez, yarım sonuç döner
     if (i >= sira.length) break;
-    halka?.yak(sira[i].isik);
-    harfYaz(azHareket ? '' : sira[i].parca);
+    resimOrani(1 - (1 - okumaPayi) * Math.max(0.04, 1 - (i + 1) / beklenen));
     yield sira[i];
     if (!azHareket) await bekle(secenek.hiz, sinyal);
   }
@@ -264,13 +239,13 @@ const PANEL = {};
       // Bayt sırası → kutudaki karakter sırası (Türkçe harfler birden çok bayt tutar)
       const yer = []; [...metin].forEach((c, i) => { for (let n = new TextEncoder().encode(c).length; n--;) yer.push(bas + i); });
       const isi = new Float32Array(alan.value.length);
-      const akis = izle(m, metin, { enCok: 40, hiz: 62 }, sinyal);
+      const akis = izle(m, metin, { enCok: 40, hiz: 62, beklenen: 26 }, sinyal);
       let o, tam = '';
       while (!(o = await akis.next()).done) {
         const a = o.value;
         if (a.okuma) {
-          const { n, isik } = a.okuma, N = isik.length / n;
-          for (let i = 0; i < n && !azHareket; i += 3) { halka?.yak(isik.subarray(i * N, (i + 1) * N), { dalga: 14 }); boya(yer[i] ?? Infinity); await bekle(0, sinyal); }
+          const { n } = a.okuma;
+          for (let i = 0; i < n && !azHareket; i += 3) { resimOrani(0.7 * i / n); boya(yer[i] ?? Infinity); await bekle(0, sinyal); }
           boya();
           continue;
         }
@@ -315,7 +290,7 @@ const PANEL = {};
       p.sonuc.hidden = false;
       b.classList.remove('cozuldu');
       adimlar.innerHTML = aciklama.textContent = '';
-      const akis = izle(m, soru, { enCok: 80, hiz: 78 }, sinyal);
+      const akis = izle(m, soru, { enCok: 80, hiz: 78, beklenen: 26 }, sinyal);
       let o, tam = '';
       const yaz = s => { adimlar.replaceChildren(...s.split(';').map(q => { const li = document.createElement('li'); li.append(Object.assign(document.createElement('span'), { textContent: q })); return li; })); };
       while (!(o = await akis.next()).done) if (!o.value.okuma) yaz((tam = o.value.metin));
@@ -344,7 +319,7 @@ const PANEL = {};
       p.sonuc.hidden = false;
       const devam = document.createElement('span');
       cikis.replaceChildren(bas, devam);
-      const akis = izle(m, bas, { enCok: 130, sicaklik: +cosku.value, tohum: tohum++, hiz: 48 }, sinyal);
+      const akis = izle(m, bas, { enCok: 130, sicaklik: +cosku.value, tohum: tohum++, hiz: 48, beklenen: 130 }, sinyal);
       let o;
       while (!(o = await akis.next()).done) if (!o.value.okuma) devam.textContent = o.value.metin;
       p.durum(`${o.value.belirtec} parça, bu cihazda saniyede ${sayi(1000 * o.value.belirtec / o.value.ms)}.`);
@@ -357,14 +332,15 @@ const PANEL = {};
 // --- sekmeler ------------------------------------------------------------------
 const sekmeler = ADLAR.map(ad => $('#s-' + ad));
 function sec(ad) {
-  if (ad !== secili) PANEL[secili].dur(); // halka tek modeli gösterir
-  secili = ilk.dataset.model = ad;
+  const yeni = ad !== secili;
+  if (yeni) PANEL[secili].dur();
+  secili = dene.dataset.model = ad;
   ADLAR.forEach((d, i) => {
     sekmeler[i].setAttribute('aria-selected', d === ad);
     sekmeler[i].tabIndex = d === ad ? 0 : -1;
     PANEL[d].b.hidden = d !== ad;
   });
-  halkaDurum();
+  if (yeni) resmiDegistir();
 }
 sekmeler.forEach((s, i) => {
   s.addEventListener('click', () => { sec(ADLAR[i]); history.replaceState(null, '', '#' + ADLAR[i]); });
@@ -386,3 +362,4 @@ function adreseGit(e) {
 addEventListener('hashchange', adreseGit);
 sec('tattiana');
 adreseGit();
+gorununce(oda, () => resimOrani(1, 700));

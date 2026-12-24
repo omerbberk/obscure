@@ -164,14 +164,11 @@ class Sayfa(unittest.TestCase):
             self.assertIn(tr(self.ayar[f"{ad}-3"].parametre()), self.readme)
 
     def test_noron_sayisi(self):
-        """Halkadaki nokta = SwiGLU iç birimi, uzmanlı katmanda bütün uzmanlar dahil."""
-        toplam = 0
+        """Nöron = SwiGLU iç birimi, uzmanlı katmanda bütün uzmanlar dahil."""
         for ad in self.olc:
             a = self.ayar[f"{ad}-mini"]
             n = sum(a.ileri if not a.uzman else a.yogun_ileri if i < a.yogun_katman else a.uzman * a.ileri for i in range(a.katman))
-            self.ikisinde(f"{tr(n)} nöron")
-            toplam += n
-        self.ikisinde(tr(toplam))
+            self.assertIn(f"{tr(n)} nöron", self.readme)
 
     def test_sinav_sonuclari(self):
         g = self.olc["tattiana"]["genis"]

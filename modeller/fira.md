@@ -1,4 +1,4 @@
-<p align="center"><img src="../gorseller/fira.webp" alt="Fira'nın halkası: altı dilim altı katman, kehribar noktalar yanan nöronlar, ortada yazdığı gül sözcüğü" width="360"></p>
+<p align="center"><img src="../gorseller/fira.webp" alt="Fira: elinde tomar tutan kadın, tomardan başlayan tek bir çizgiyle kazınmış gibi" width="360"></p>
 
 # Fira
 
