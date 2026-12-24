@@ -22,10 +22,7 @@ Yedi satırlık bir günlük penceresi okur, altı karardan birini ve kaynak adr
 
 Sınavdaki 9.000 pencerenin hiçbiri eğitimde yoktu. 18 yanlışın 10'u, parola denemelerine "temiz" demek.
 
-```bash
-.venv/bin/python -m obscure.konus tattiana < ornekler/gunluk.txt
-# kaba_kuvvet 203.0.113.77
-```
+[Örnek günlüğe](../ornekler/gunluk.txt) verdiği cevap: `kaba_kuvvet 203.0.113.77`
 
 Adresi yazmadan hemen önce beşinci katmanın dikkatinin %72'si, saldırgan adresin geçtiği dört satırda:
 

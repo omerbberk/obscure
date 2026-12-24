@@ -178,10 +178,6 @@ td b { font-size: 25px; font-weight: 600; letter-spacing: -.02em; font-variant-n
 .fira .serit i { color: #15171b; }
 .yol ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 15px; }
 
-.kod { position: relative; margin-top: 30px; border-radius: 6px; background: var(--karanlik); color: var(--krem); --isik: var(--krem); }
-.kod pre { padding: 26px 28px; overflow-x: auto; font-size: 14.5px; line-height: 1.8; }
-.kod .bag { position: absolute; right: 22px; top: 8px; font-size: 14.5px; --cizgi: rgb(241 233 219 / .4); }
-.bolum p code { font-size: .9em; padding: 2px 6px; border-radius: 4px; background: #e6eaed; }
 footer { padding: clamp(80px, 14vh, 150px) var(--kenar) 48px; max-width: 1440px; margin: 0 auto; font-size: 15px; color: var(--gri); }
 footer .o { width: 44px; height: 44px; margin-bottom: 22px; color: #1b120b; }
 footer p + p { margin-top: 6px; }
@@ -224,7 +220,6 @@ html:has(.film[open]) { overflow: hidden; }
   tbody td { margin-top: 8px; }
   .serit i { padding: 0 7px; }
   .serit span { display: none; }
-  .kod pre { padding: 56px 20px 22px; font-size: 13px; }
   .cubuklar li { grid-template-columns: 8em 1fr 3.4em; gap: 10px; }
 }
 /* Yüksek karşıtlık kipi renkleri siler; anlam taşıyan biçimler kalsın */

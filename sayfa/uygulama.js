@@ -401,7 +401,3 @@ json('senaryo/takvim.json').then(t => {
     + t.kusaklar.filter(q => q.ayar.startsWith(k)).map(q => `<i style="grid-column:${ay(q.bas)} / ${ay(q.son) + 1}"><span>${ad} </span>${q.ayar.at(-1)}</i>`).join('') + '</div><ul>'
     + t.olaylar.filter(q => q.model === k).map(q => `<li><small>${olayAy(q.ay)}</small> ${q.kisa}</li>`).join('') + '</ul></div>').join('');
 }).catch(console.error);
-
-$('[data-kopyala]').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText($('.kod code').textContent); e.target.textContent = 'Kopyalandı'; } catch { getSelection().selectAllChildren($('.kod code')); e.target.textContent = 'Seçildi, kopyala'; }
-});

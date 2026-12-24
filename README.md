@@ -4,35 +4,13 @@
 
 <h3 align="center">Siber güvenlik, devre ve edebiyat için üç dil modeli.<br>Tarayıcında çalışır, çalışırken içini gösterir.</h3>
 
+<p align="center"><b><a href="https://omerbberk.github.io/obscure/">Sayfayı aç ve modelleri dene</a></b></p>
+
 Yapay zekâya kara kutu denir. Obscure ise bir karanlık oda (*camera obscura*): küçük bir delikten ışık girer, içeride ne olduğu görünür. Her tezgâhtaki altı cam o modelin altı katmanı, üstlerindeki **16.064 noktanın her biri gerçek bir nöron**. Resimdeki ışıklar modellerin gerçek bir çalışmasından.
 
 Üç model de fansız bir MacBook Air'de sıfırdan, **toplam 37 dakikada** eğitildi. Ağırlıkları bu depoda. Sayfada hesabı senin tarayıcın yapar, yazdıkların cihazından çıkmaz.
 
-<p align="center"><a href="film/obscure.mp4"><img src="film/afis.jpg" alt="Türkçe filmin afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="49%"></a> <a href="film/obscure-en.mp4"><img src="film/afis-en.jpg" alt="İngilizce filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="49%"></a><br><b><a href="film/obscure.mp4">Filmi izle</a></b> · <b><a href="film/obscure-en.mp4">İngilizce film</a></b>, ikisi de 72 saniye. Konsept filmler: Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu, küçük hâlleri bu depoda.</p>
-
-## Kullanım
-
-**Tarayıcıda.** Depoyu indir, klasörün içinde bir sunucu aç, `localhost:8000` adresine git:
-
-```bash
-git clone https://github.com/omerbberk/obscure && cd obscure
-python3 -m http.server
-```
-
-**Terminalde** (Apple Silicon, Python 3.11+):
-
-```bash
-uv venv && uv pip install -e .
-
-.venv/bin/python -m obscure.konus lyra "R1=12 R2=6 paralel=?"
-# 12*6=72;12+6=18;72/18=4ohm
-
-.venv/bin/python -m obscure.konus tattiana < ornekler/gunluk.txt
-# kaba_kuvvet 203.0.113.77
-
-.venv/bin/python -m obscure.konus fira "Efendiler," --uzunluk 40
-# Efendiler, İstanbul'a gelmiş olan bir gün, İstanbul'da, 25/26/1 Eylül tarihli bir telgrafnamede, bir gün sonra …
-```
+<p align="center"><a href="https://omerbberk.github.io/obscure/#film"><img src="film/afis.jpg" alt="Türkçe filmin afişi: Dünya'nın üstünden doğan güneşin önünde Obscure'un O'su" width="49%"></a> <a href="https://omerbberk.github.io/obscure/#film-en"><img src="film/afis-en.jpg" alt="İngilizce filmin afişi: 1950'lerden bir bilgisayar odası, üstünde Tattiana, cybersecurity yazıyor" width="49%"></a><br><b><a href="https://omerbberk.github.io/obscure/#film">Filmi izle</a></b> · <b><a href="https://omerbberk.github.io/obscure/#film-en">İngilizce film</a></b>, ikisi de 72 saniye. Konsept filmler: Tattiana, Lyra ve Fira'nın orada yaptıkları kurgu, küçük hâlleri bu depoda.</p>
 
 ## Üç model
 
@@ -107,19 +85,6 @@ Dev ve mini modeller aynı dosyadan kurulur: [`obscure/model.py`](obscure/model.
 <img src="gorseller/lyra-uzman.svg" alt="Lyra-mini'de konulara göre uzman payı" width="100%">
 <img src="gorseller/tattiana-karar.svg" alt="Tattiana-mini'nin altı sınıflı karar tablosu" width="100%">
 
-### Yeniden üret
-
-```bash
-.venv/bin/python -m obscure.egit lyra        # sıfırdan eğit (tattiana, fira)
-.venv/bin/python -m obscure.olc              # son ölçümler
-.venv/bin/python -m unittest discover testler
-node --test testler/*.test.mjs               # tarayıcı motoru ve sayfa
-
-uv pip install -e ".[gorsel]"                # grafikleri yeniden çiz
-for f in senaryo olcum; do PYTHONPATH=.:araclar .venv/bin/python araclar/gorsel_$f.py; done
-node araclar/resim_al.mjs                    # 3B görseller, kurulumu dosyanın başında
-```
-
 | Klasör | İçinde ne var |
 |---|---|
 | [`obscure/`](obscure) | Mimari, belirteçleyici, eğitim, ölçüm, sohbet, veri üreticileri |
@@ -130,11 +95,3 @@ node araclar/resim_al.mjs                    # 3B görseller, kurulumu dosyanın
 | [`senaryo/`](senaryo) | Kurgu takvim, tek dosya |
 | [`film/`](film) | İki konsept film ve [kaynakları](film/KAYNAKLAR.md) |
 | [`araclar/`](araclar) | Görselleri ve sayfa verisini üreten kod |
-
-## Veri
-
-- **Tattiana:** tamamen üretilmiş günlükler. Dış adresler belgeleme için ayrılmış RFC 5737 aralıklarından; gerçek sistem ya da kişi yok. Gerçek bir sunucuda denenmedi.
-- **Lyra:** cevabı hesaplanarak üretilen sorular. Eğitim ve sınama soruları ayrık, test bunu denetler.
-- **Fira:** [Vikikaynak](https://tr.wikisource.org)'taki telif süresi dolmuş eserler ve anonim halk edebiyatı, 3,8 milyon karakter. Metinler depoda değil; `python -m obscure.veri.fira` indirip kurar. Yazdıkları tarihî bilgi değildir.
-
-Yazı tipleri Instrument Sans, Archivo ve IBM Plex Mono (SIL Open Font License). 3B sahne [Three.js](https://threejs.org) (MIT), dokuları [Poly Haven](https://polyhaven.com) ve [ambientCG](https://ambientcg.com) (CC0).

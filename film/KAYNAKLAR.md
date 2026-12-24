@@ -55,12 +55,12 @@
 | Görüntü | Kimden | Lisans |
 |---|---|---|
 | [Hekim muayenesi, eğitim filmi TF8-4903, 1974](https://archive.org/details/gov.dod.dimoc.65023) | ABD Ordusu | CC0 |
-| [Mercan resifi](https://www.usgs.gov/media/videos) | U.S. Geological Survey | Kamu malı |
+| [Mercan resifi](https://www.usgs.gov/media/videos/coral-reef-b-roll) | U.S. Geological Survey | USGS yayını; sayfasına göre içindeki ek görüntüler Envato Elements'in izniyle kullanılmış |
 | [Yosun ormanı ve fok, Channel Islands](https://www.channelislands.noaa.gov/media/videos/cinms-broll-no-logos.mp4) | NOAA | Kamu malı |
 | [Kambur balina](https://videos.fisheries.noaa.gov/detail/video/3911325489001/b-roll:-humpback-whales-and-behavior) | NOAA Fisheries | Kamu malı |
 | [Kayıt yazıcısı, devre panosu ve gün ağacı, "The Power to Serve", 1957](https://archive.org/details/PowertoS1957) | Prelinger Arşivi | Kamu malı |
 | [Sarsıntı, martılar, kent ve fırtınalı deniz, San Fernando depremi filmi](https://archive.org/details/car_000104) | Internet Archive | Kamu malı |
-| [Alaska depremi, "Magnitude 9.2"](https://www.usgs.gov/media/videos) | U.S. Geological Survey | Kamu malı |
+| [Alaska depremi, "Magnitude 9.2"](https://www.usgs.gov/media/videos/magnitude-92-1964-great-alaska-earthquake) | U.S. Geological Survey | Kamu malı |
 | [San Francisco depreminden sonra, 1906](https://archive.org/details/chi_000029) | Internet Archive | Kamu malı |
 | [Kumsalda koşan çocuk, Carmel, 1955](https://archive.org/details/cubanc_000043) | Brower ailesinin ev filmi | Kamu malı |
 | Aile sahneleri: [1](https://archive.org/details/castaoca_000129), [2](https://archive.org/details/castaoca_000157), [3](https://archive.org/details/castaoca_000130), [4](https://archive.org/details/castaoca_000144), [5](https://archive.org/details/castaoca_000147) | Clark ailesinin ev filmleri | Kamu malı |
