@@ -1,5 +1,5 @@
 // Gravür: resim tek bir çizgi. Bir noktadan başlar, dışa doğru döner; tonu çizginin kalınlığı taşır.
-// Claude Mellan 1649'da bir yüzü böyle kazımıştı. Ton haritalarını araclar/gravur.py hazırlar.
+// Gravürcü Mellan 1649'da bir yüzü böyle kazımıştı. Ton haritalarını araclar/gravur.py hazırlar.
 
 const UC = 18; // çizginin ucu bu kadar turda incelir
 const KOSE = `attribute vec2 k; uniform vec4 kutu; uniform vec2 boy;

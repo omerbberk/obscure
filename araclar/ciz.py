@@ -9,9 +9,9 @@ import uharfbuzz as hb
 KOK = Path(__file__).resolve().parent.parent
 GORSEL = KOK / "gorseller"
 
-# sayfadaki halkayla aynı siyah: grafik levhasının zemini, ışığı ve ikisinin arası
-ZEMIN, ISIK, LOS = "#0B0B0D", "#F4F4F5", "#A3A5AC"
-IZGARA, KENAR, CAM = "#26272B", "#3A3B41", "#18191C"
+# sayfanın mavisi: grafik levhasının zemini, ışığı ve ikisinin arası
+ZEMIN, ISIK, LOS = "#12304A", "#EEF1EF", "#A9BCC8"
+IZGARA, KENAR, CAM = "#28455E", "#45617A", "#1C3C58"
 PARLAK = {"tattiana": "#DB4630", "lyra": "#4F7BEA", "fira": "#C99400"}  # model renklerinin koyu zemin basamağı
 AD = {"tattiana": "Tattiana", "lyra": "Lyra", "fira": "Fira"}
 

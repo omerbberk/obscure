@@ -35,7 +35,7 @@ small { display: block; font-size: 15px; color: var(--gri); }
 
 /* Gravürler: tuval bölümün altında, resimlerin yerini data-gravur kutuları verir */
 .gravur { position: absolute; inset: 0; width: 100%; height: 100%; color: #cbd9df; background: var(--mavi); }
-[data-gravur] { position: absolute; bottom: 0; background: center / 100% 100% no-repeat; }
+[data-gravur] { position: absolute; bottom: 0; background: center / 100% 100% no-repeat; pointer-events: none; }
 [data-gravur=tattiana] { aspect-ratio: 780 / 1200; }
 [data-gravur=lyra] { aspect-ratio: 670 / 1500; }
 [data-gravur=fira] { aspect-ratio: 700 / 1200; }
@@ -53,7 +53,7 @@ small { display: block; font-size: 15px; color: var(--gri); }
 .ust a:last-child { justify-self: end; }
 .ust a:hover { text-decoration-color: currentColor; }
 .logo { line-height: 0; }
-.logo svg { width: 150px; height: auto; }
+.logo svg { width: clamp(96px, 30vw, 150px); height: auto; }
 .soz { text-align: center; padding: 3.5svh var(--kenar) 0; }
 h1 { font-size: clamp(64px, 11.4vw, 240px); white-space: nowrap; }
 .soz p { max-width: 21em; margin: 26px auto 0; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; }
@@ -64,6 +64,8 @@ h1 { font-size: clamp(64px, 11.4vw, 240px); white-space: nowrap; }
 .heykeller a { position: absolute; bottom: 0; text-decoration: none; }
 .heykeller [data-gravur] { height: 100%; }
 .heykeller span { position: absolute; left: 0; top: 0; }
+.heykeller [href="#tattiana"] span { left: auto; right: 78%; }
+.heykeller [href="#fira"] span { left: auto; right: 88%; }
 .heykeller [href="#lyra"] { left: 7vw; height: 55vw; aspect-ratio: 670 / 1500; }
 .heykeller [href="#fira"] { right: 6vw; height: 48vw; aspect-ratio: 700 / 1200; }
 .heykeller [href="#tattiana"] { left: 50%; translate: -50%; height: 100%; aspect-ratio: 780 / 1200; }
@@ -172,20 +174,22 @@ footer svg { display: block; width: 100%; height: auto; margin: clamp(56px, 10vh
 .film video { display: block; width: 100%; height: 100%; object-fit: contain; outline: 0; }
 html:has(.film[open]) { overflow: hidden; }
 
-@media (max-width: 899px) {
+@media (max-width: 599px) {
   .ust { padding-block: 10px; }
-  .logo svg { width: 118px; }
-  h1 { white-space: normal; font-size: clamp(64px, 20vw, 150px); }
+  .logo svg { width: clamp(96px, 30vw, 118px); }
+  h1 { white-space: normal; font-size: 20vw; }
   .soz p { margin-top: 18px; }
   /* Telefonda üç dar pencere: her birinde heykelin yüzü */
   .heykeller { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 10px; margin-top: 40px; }
   .heykeller a, .heykeller a[href] { position: relative; inset: auto; translate: none; height: 124vw; aspect-ratio: auto; }
-  .heykeller span { top: -30px; }
+  .heykeller a[href] span { left: 0; right: auto; top: -30px; }
   .heykeller [data-gravur] { left: 50%; translate: -50%; }
-  .heykeller [data-gravur=tattiana] { height: 112%; bottom: -6%; margin-left: -4vw; }
+  .heykeller [data-gravur=tattiana] { height: 108%; bottom: -8%; margin-left: -10vw; }
   .heykeller [data-gravur=lyra] { height: 160%; bottom: -60%; }
-  .heykeller [data-gravur=fira] { height: 108%; }
-
+  .heykeller [data-gravur=fira] { height: 108%; bottom: -8%; margin-left: 14vw; }
+  .gravursuz .heykeller a { clip-path: inset(-36px 0 0); }
+}
+@media (max-width: 899px) {
   /* Tek sütun: sekmeler, resim, cevap, form */
   .dene { display: flex; flex-direction: column; padding: 48px var(--kenar) 72px; overflow-anchor: none; }
   .panel, .model { display: contents; }
@@ -198,7 +202,7 @@ html:has(.film[open]) { overflow: hidden; }
   .deney { order: 5; margin-top: 24px; }
   .secim label { min-height: 44px; }
   .defter textarea, .vurgu { font-size: 12.5px; }
-  .goz { height: 92vw; }
+  .goz { height: min(92vw, 92svh); }
   .sonuclar ul { grid-template-columns: minmax(0, 1fr); }
 }
 /* Yüksek karşıtlık kipi renkleri siler; anlam taşıyan biçimler kalsın */

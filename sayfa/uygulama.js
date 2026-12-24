@@ -49,6 +49,7 @@ girisGravuru?.ilerle(1, 620);
 for (const { parentElement: e } of heykeller) {
   const bak = v => () => { bakilan = v; girisGravuru?.canlan(); };
   for (const [olay, v] of [['pointerenter', e], ['focus', e], ['pointerleave', null], ['blur', null]]) e.addEventListener(olay, bak(v));
+  e.addEventListener('click', o => { if (e.hash === location.hash) { o.preventDefault(); adreseGit(o); } }); // adres değişmeyince hashchange gelmez
 }
 
 // Deneme: seçili modelin heykeli. Çizgi her birinde anlamlı bir yerden başlar: Athena'nın gözü, lirin telleri, eldeki tomar
